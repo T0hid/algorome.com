@@ -1,0 +1,689 @@
+/* ---------- Design tokens ---------- */
+        :root {
+            --paper: #ffffff;
+            --surface: #ffffff;
+            --surface-2: #f3f3f4;
+            --ink: #13202b;
+            --ink-2: #33424e;
+            --muted: #5d6a75;
+            --line: #e3e4e6;
+            --line-strong: #c6c8cc;
+            --accent: #0b6e7f;
+            --accent-hover: #095b69;
+            --accent-fill: #0b6e7f;
+            --accent-fill-hover: #095b69;
+            --accent-ink: #ffffff;
+            --accent-soft: #e2eff0;
+            --ok: #1f7a4d;
+            --ok-soft: #e3f1e9;
+            --warn: #8a5a00;
+            --warn-soft: #f6ecd7;
+            --danger: #a4372a;
+            --nav-bg: rgba(255, 255, 255, 0.86);
+            --shadow: 0 1px 2px rgba(19, 32, 43, 0.04), 0 8px 24px rgba(19, 32, 43, 0.06);
+            --shadow-lg: 0 2px 4px rgba(19, 32, 43, 0.05), 0 24px 48px rgba(19, 32, 43, 0.12);
+
+            --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+            --radius: 10px;
+            --radius-sm: 6px;
+            --max: 1200px;
+            --section: 120px;
+        }
+
+        [data-theme="dark"] {
+            --paper: #0e1317;
+            --surface: #151b20;
+            --surface-2: #1b2329;
+            --ink: #eef1f3;
+            --ink-2: #c4ccd2;
+            --muted: #919ca4;
+            --line: #263038;
+            --line-strong: #34404a;
+            --accent: #5bbac6;
+            --accent-hover: #7ccbd5;
+            /* Buttons use a calmer fill than the link colour so they don't glow on near-black. */
+            --accent-fill: #42a0ad;
+            --accent-fill-hover: #4aaab7;
+            --accent-ink: #0e1317;
+            --accent-soft: #15323a;
+            --ok: #7cc4a0;
+            --ok-soft: #15291f;
+            --warn: #e5b566;
+            --warn-soft: #2c2212;
+            --danger: #e7966f;
+            --nav-bg: rgba(14, 19, 23, 0.86);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--paper);
+            color: var(--ink-2);
+            font-family: var(--sans);
+            font-size: 17px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { color: var(--accent-hover); }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+        ::selection { background: var(--accent-soft); color: var(--ink); }
+
+        h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
+        h1 em, h2 em { font-style: italic; color: var(--accent); }
+
+        .container { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+        section { scroll-margin-top: 72px; }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: var(--sans); font-size: 12.5px; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+        }
+        .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+
+        .section { padding: var(--section) 0; border-top: 1px solid var(--line); }
+        .section-head { max-width: 720px; margin-bottom: 56px; }
+        .section-head h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.015em; margin-top: 16px; }
+        .section-head p { margin-top: 16px; font-size: 19px; color: var(--muted); max-width: 620px; }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            font-family: var(--sans); font-size: 15px; font-weight: 500; line-height: 1;
+            padding: 13px 20px; border-radius: var(--radius-sm); border: 1px solid transparent;
+            cursor: pointer; transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 160ms ease-out;
+            white-space: nowrap;
+        }
+        .btn:active { transform: translateY(1px); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary { background: var(--accent-fill); color: var(--accent-ink); }
+        .btn-primary:hover { background: var(--accent-fill-hover); color: var(--accent-ink); }
+        .btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+        .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
+        .btn svg { width: 16px; height: 16px; flex: none; }
+
+        /* ---------- Navigation ---------- */
+        #navbar {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--nav-bg);
+            backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 200ms ease-out;
+        }
+        #navbar.scrolled { border-bottom-color: var(--line); }
+        .nav-content { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
+        .brand:hover { color: var(--ink); }
+        .brand img { width: 34px; height: 34px; }
+        [data-theme="dark"] .brand img { filter: brightness(1.5) saturate(0.9); }
+        /* The app screenshots are light UIs; dim them slightly so they don't glare on a dark page. */
+        [data-theme="dark"] .frame img,
+        [data-theme="dark"] .product-preview img { filter: brightness(0.88) contrast(1.02); }
+        .brand span { font-family: var(--serif); font-size: 25px; letter-spacing: -0.01em; line-height: 1; }
+
+        .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+        .nav-links > li > a:not(.btn-login) {
+            display: block; padding: 8px 14px; font-size: 15px; font-weight: 500; color: var(--ink-2);
+            border-radius: var(--radius-sm); transition: color 150ms ease-out, background-color 150ms ease-out;
+        }
+        .nav-links > li > a:not(.btn-login):hover { color: var(--ink); background: var(--surface-2); }
+        .nav-links > li > a:not(.btn-login) { position: relative; }
+        .nav-links > li > a.active-link { color: var(--ink); }
+        .nav-links > li > a.active-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+        .nav-user-wrap { position: relative; margin-left: 12px; }
+        .btn-login {
+            display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px;
+            font-size: 15px; font-weight: 500; color: var(--ink);
+            border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface);
+            transition: border-color 150ms ease-out;
+        }
+        .btn-login:hover { border-color: var(--ink); color: var(--ink); }
+        .btn-login svg { width: 16px; height: 16px; }
+        .nav-avatar {
+            display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+            background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 600; letter-spacing: 0.02em;
+        }
+        .nav-user-menu {
+            position: absolute; right: 0; top: calc(100% + 8px); min-width: 260px; padding: 6px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+            opacity: 0; visibility: hidden; transform: translateY(-4px);
+            transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms;
+        }
+        .nav-user-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav-user-menu-email { padding: 10px 12px 12px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 6px; word-break: break-all; }
+        .nav-menu-item {
+            display: block; width: 100%; text-align: left; padding: 9px 12px; font: 500 14.5px var(--sans);
+            color: var(--ink-2); background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+        }
+        .nav-menu-item:hover { background: var(--surface-2); color: var(--ink); }
+        .nav-menu-item.danger { color: var(--danger); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius-sm) var(--radius-sm); margin-top: 6px; }
+
+        .theme-toggle {
+            display: grid; place-items: center; width: 40px; height: 40px; margin-left: 6px;
+            background: none; border: 1px solid transparent; border-radius: 50%; color: var(--ink-2); cursor: pointer;
+            transition: background-color 150ms ease-out, color 150ms ease-out;
+        }
+        .theme-toggle:hover { background: var(--surface-2); color: var(--ink); }
+        .theme-toggle svg { width: 18px; height: 18px; }
+        .theme-toggle .sun-icon { display: none; }
+        [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
+        [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+        .mobile-menu-btn {
+            display: none; width: 44px; height: 44px; place-items: center;
+            background: none; border: 0; color: var(--ink); cursor: pointer; border-radius: var(--radius-sm);
+        }
+        .mobile-menu-btn svg { width: 22px; height: 22px; }
+        .mobile-menu-btn .icon-close { display: none; }
+        .mobile-menu-btn[aria-expanded="true"] .icon-open { display: none; }
+        .mobile-menu-btn[aria-expanded="true"] .icon-close { display: block; }
+
+        /* ---------- Hero ---------- */
+        .hero { padding: 88px 0 104px; overflow: hidden; }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 64px; align-items: center; }
+        .hero h1 {
+            margin-top: 22px;
+            font-size: clamp(44px, 5.6vw, 76px); line-height: 1.03; letter-spacing: -0.025em;
+        }
+        .hero-lead { margin-top: 26px; font-size: 19.5px; line-height: 1.6; color: var(--ink-2); max-width: 540px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+        .hero-facts { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 540px; }
+        .hero-facts dt { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .hero-facts dd { margin-top: 4px; font-size: 15.5px; color: var(--ink); font-weight: 500; }
+
+        .hero-visual { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+        .hero-switch { order: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+        .hero-switch button {
+            font: 500 12.5px var(--sans); letter-spacing: 0.02em; color: var(--muted);
+            background: transparent; border: 1px solid var(--line); border-radius: 999px;
+            padding: 7px 15px; cursor: pointer; transition: color 180ms, border-color 180ms, background 180ms;
+        }
+        .hero-switch button:hover { color: var(--ink); border-color: var(--line-strong); }
+        .hero-switch button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+        .hero-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .hero-shot[hidden] { display: none; }
+        .hero-shot img { display: block; width: 100%; height: auto; }
+        .frame {
+            width: 100%; overflow: hidden; background: var(--surface);
+            border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+        }
+        .frame-bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+        .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
+        .frame-bar span { margin-left: 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+        .frame img { width: 100%; height: auto; }
+
+        .integrations { border-top: 1px solid var(--line); padding: 22px 0; }
+        .integrations .container { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; font-size: 14px; color: var(--muted); }
+        .integrations strong { font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+
+        /* ---------- Products ---------- */
+        .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .product-card {
+            display: flex; flex-direction: column; background: var(--surface);
+            border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+            transition: border-color 200ms ease-out, box-shadow 200ms ease-out, transform 200ms ease-out;
+        }
+        .product-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+        .product-preview { aspect-ratio: 16 / 10; background: var(--surface-2); border-bottom: 1px solid var(--line); overflow: hidden; position: relative; }
+        .product-preview img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .product-body { display: flex; flex-direction: column; flex: 1; padding: 28px; }
+        .product-tag { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+        .product-card h3 { margin-top: 10px; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+        .product-card p { margin-top: 12px; font-size: 16px; color: var(--ink-2); }
+        .io { margin: 20px 0 26px; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13.5px; }
+        .io dt { font-family: var(--mono); color: var(--muted); }
+        .io dd { color: var(--ink); }
+        .product-card .btn { margin-top: auto; align-self: flex-start; }
+        .product-card .product-note { margin: -12px 0 22px; font-size: 13px; color: var(--muted); }
+
+        /* ---------- Technology ---------- */
+        .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+        .tech-item { padding-top: 22px; border-top: 2px solid var(--ink); }
+        .tech-item .label { font-family: var(--mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0.02em; }
+        .tech-item h3 { margin-top: 14px; font-size: 26px; line-height: 1.2; }
+        .tech-item p { margin-top: 10px; font-size: 16px; color: var(--ink-2); }
+
+        .trust { margin-top: 80px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+        .trust-row { display: grid; grid-template-columns: 220px 1fr auto; gap: 24px; align-items: center; padding: 22px 28px; }
+        .trust-row + .trust-row { border-top: 1px solid var(--line); }
+        .trust-row h4 { font-family: var(--sans); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+        .trust-row p { font-size: 15px; color: var(--muted); }
+        .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+        .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+        .pill-ok { background: var(--accent-soft); color: var(--accent); }
+        .pill-warn { background: var(--surface-2); color: var(--muted); }
+
+        /* ---------- About ---------- */
+        .about-grid .section-head { margin-bottom: 40px; }
+        .about-text { max-width: 680px; }
+        .about-text > p { font-size: 18px; margin-bottom: 20px; }
+        .about-text > p:first-child { font-family: var(--serif); font-size: 24px; line-height: 1.45; color: var(--ink); }
+        .about-text h3 { margin: 44px 0 16px; font-size: 26px; }
+        .focus-list { list-style: none; display: grid; gap: 0; margin-top: 8px; }
+        .focus-list li { display: grid; grid-template-columns: 180px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 16px; }
+        .focus-list li:last-child { border-bottom: 1px solid var(--line); }
+        .focus-list strong { color: var(--ink); font-weight: 600; }
+
+        /* ---------- Contact ---------- */
+        .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: start; }
+        .contact-points { list-style: none; margin-top: 32px; display: grid; gap: 14px; font-size: 16px; }
+        .contact-points li { display: flex; gap: 12px; }
+        .contact-points svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--accent); }
+        .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label, .auth-field label { display: block; margin-bottom: 8px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+        input, textarea {
+            width: 100%; padding: 12px 14px; font: 400 16px/1.4 var(--sans); color: var(--ink);
+            background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+            transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+        }
+        textarea { resize: vertical; min-height: 130px; }
+        input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .contact-feedback { display: none; margin-top: 16px; padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14.5px; }
+        .contact-feedback.success { background: var(--ok-soft); color: var(--ok); }
+        .contact-feedback.error { background: var(--warn-soft); color: var(--warn); }
+
+        /* ---------- Footer ---------- */
+        footer { border-top: 1px solid var(--line); padding: 72px 0 40px; font-size: 15px; }
+        .footer-cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
+        .footer-col p { margin-top: 14px; color: var(--muted); max-width: 400px; }
+        .footer-col h4 { font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin-bottom: 14px; }
+        .footer-col ul { list-style: none; display: grid; gap: 10px; }
+        .footer-col ul a { color: var(--ink-2); }
+        .footer-col ul a:hover { color: var(--accent); }
+        .social-links { display: flex; gap: 12px; margin-top: 20px; }
+        .social-links a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-2); }
+        .social-links a:hover { border-color: var(--ink); color: var(--ink); }
+        .social-icon { width: 15px; height: 15px; fill: currentColor; }
+        .footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+
+        /* ---------- Auth modal ---------- */
+        .auth-overlay {
+            position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+            background: rgba(10, 16, 21, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            opacity: 0; visibility: hidden; transition: opacity 180ms ease-out, visibility 180ms;
+        }
+        .auth-overlay.active { opacity: 1; visibility: visible; }
+        .auth-box {
+            width: 100%; max-width: 420px; max-height: calc(100vh - 40px); overflow-y: auto;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg);
+            transform: translateY(8px); transition: transform 200ms ease-out;
+        }
+        .auth-overlay.active .auth-box { transform: translateY(0); }
+        .auth-header { padding: 26px 28px 0; }
+        .auth-logo-row { display: flex; align-items: center; justify-content: space-between; }
+        .auth-logo-text { display: inline-flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 21px; color: var(--ink); }
+        .auth-logo-text img { width: 24px; height: 24px; }
+        [data-theme="dark"] .auth-logo-text img { filter: brightness(1.5) saturate(0.9); }
+        .auth-close { display: grid; place-items: center; width: 34px; height: 34px; background: none; border: 0; border-radius: 50%; color: var(--muted); cursor: pointer; }
+        .auth-close:hover { background: var(--surface-2); color: var(--ink); }
+        .auth-close svg { width: 18px; height: 18px; }
+        .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 20px; padding: 4px; background: var(--surface-2); border-radius: 8px; }
+        .auth-tab { padding: 9px; font: 500 14.5px var(--sans); color: var(--muted); background: none; border: 0; border-radius: 6px; cursor: pointer; transition: background-color 150ms ease-out, color 150ms ease-out; }
+        .auth-tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+        .auth-body { padding: 24px 28px 28px; }
+        .auth-panel { display: none; }
+        .auth-panel.active { display: block; }
+        .auth-field { margin-bottom: 16px; }
+        .pw-wrap { position: relative; }
+        .pw-wrap input { padding-right: 44px; }
+        .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 32px; height: 32px; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 4px; }
+        .pw-toggle:hover { color: var(--ink); }
+        .auth-forgot { text-align: right; margin: -4px 0 16px; font-size: 13.5px; }
+        .auth-submit { position: relative; width: 100%; margin-top: 4px; }
+        .auth-spinner { display: none; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+        .auth-submit.loading .auth-submit-text { display: none; }
+        .auth-submit.loading .auth-spinner { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .auth-msg { display: none; margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 14px; }
+        .auth-msg.error { background: var(--warn-soft); color: var(--warn); }
+        .auth-msg.success { background: var(--ok-soft); color: var(--ok); }
+        .auth-msg.info { background: var(--accent-soft); color: var(--accent); }
+        .auth-email-sent { display: none; text-align: center; padding: 8px 0; }
+        .auth-email-sent svg { width: 40px; height: 40px; color: var(--accent); margin: 0 auto 14px; }
+        .auth-email-sent h4 { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--ink); }
+        .auth-email-sent p { margin-top: 10px; font-size: 15px; }
+        .resend-link { display: inline-block; margin-top: 16px; color: var(--accent); cursor: pointer; font-weight: 500; }
+        .auth-legal { margin-top: 18px; font-size: 12.5px; color: var(--muted); text-align: center; }
+
+        /* ---------- Cookie notice ---------- */
+        .cookie-banner {
+            position: fixed; left: 20px; bottom: 20px; z-index: 60; max-width: 360px; padding: 18px 20px;
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
+            font-size: 14px; color: var(--ink-2);
+            opacity: 0; visibility: hidden; transform: translateY(12px);
+            transition: opacity 220ms ease-out, transform 220ms ease-out, visibility 220ms;
+        }
+        .cookie-banner.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .cookie-buttons { display: flex; gap: 8px; margin-top: 14px; }
+        .cookie-buttons .btn { padding: 9px 14px; font-size: 14px; }
+
+
+        /* ---------- Dark band ---------- */
+        .band {
+            --band-bg: #0d1418;
+            --band-ink: #eef1f3;
+            --band-ink-2: #bac5cc;
+            --band-line: #2a363e;
+            --band-accent: #7fd0da;
+            background: var(--band-bg);
+            color: var(--band-ink-2);
+            border-top: none;
+        }
+        [data-theme="dark"] .band { --band-bg: #121a20; --band-line: #2f3c45; }
+        .band h2, .band h3, .band h4 { color: var(--band-ink); }
+        .band .eyebrow { color: var(--band-accent); }
+        .band .section-head p { color: var(--band-ink-2); }
+        .band .tech-item { border-top-color: var(--band-ink); }
+        .band .tech-item .label { color: var(--band-accent); }
+        .band .tech-item p { color: var(--band-ink-2); }
+        .band .trust { background: rgba(255, 255, 255, 0.035); border-color: var(--band-line); }
+        .band .trust-row + .trust-row { border-top-color: var(--band-line); }
+        .band .trust-row p { color: var(--band-ink-2); }
+        .band .io { border-top-color: var(--band-line); }
+        .band .io dt { color: var(--band-ink-2); }
+        .band .io dd { color: var(--band-ink); }
+        .band .pill-ok { background: rgba(108, 198, 209, 0.15); color: var(--band-accent); }
+        .band .pill-warn { background: rgba(255, 255, 255, 0.07); color: var(--band-ink-2); }
+
+        /* ---------- Dynamic band background ---------- */
+        .band { position: relative; overflow: hidden; isolation: isolate; }
+        .band > .container { position: relative; z-index: 1; }
+        /* Double helix, drawn once as an SVG tile and scrolled. A helix translated
+           along its own axis is indistinguishable from one rotating, so one tile
+           and a background-position animation give a seamless turn with no DOM
+           nodes, no canvas and no JS. */
+        .band::before {
+            content: ""; position: absolute; inset: -14% -10%; z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22260%22%20viewBox%3D%220%200%20320%20260%22%3E%3Cline%20x1%3D%22160.0%22%20y1%3D%22130.0%22%20x2%3D%22160.0%22%20y2%3D%22130.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.08%22%2F%3E%3Cline%20x1%3D%22150.0%22%20y1%3D%22148.7%22%20x2%3D%22150.0%22%20y2%3D%22111.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.27%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.086%22%2F%3E%3Cline%20x1%3D%22170.0%22%20y1%3D%22111.3%22%20x2%3D%22170.0%22%20y2%3D%22148.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.27%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.086%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2293.3%22%20x2%3D%22180.0%22%20y2%3D%22166.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.47%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.104%22%2F%3E%3Cline%20x1%3D%22140.0%22%20y1%3D%22166.7%22%20x2%3D%22140.0%22%20y2%3D%2293.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.47%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.104%22%2F%3E%3Cline%20x1%3D%22190.0%22%20y1%3D%2276.7%22%20x2%3D%22190.0%22%20y2%3D%22183.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.132%22%2F%3E%3Cline%20x1%3D%22130.0%22%20y1%3D%22183.3%22%20x2%3D%22130.0%22%20y2%3D%2276.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.132%22%2F%3E%3Cline%20x1%3D%22200.0%22%20y1%3D%2262.1%22%20x2%3D%22200.0%22%20y2%3D%22197.9%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.23%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.171%22%2F%3E%3Cline%20x1%3D%22120.0%22%20y1%3D%22197.9%22%20x2%3D%22120.0%22%20y2%3D%2262.1%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.23%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.171%22%2F%3E%3Cline%20x1%3D%22210.0%22%20y1%3D%2250.2%22%20x2%3D%22210.0%22%20y2%3D%22209.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.218%22%2F%3E%3Cline%20x1%3D%22110.0%22%20y1%3D%22209.8%22%20x2%3D%22110.0%22%20y2%3D%2250.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.218%22%2F%3E%3Cline%20x1%3D%22220.0%22%20y1%3D%2241.3%22%20x2%3D%22220.0%22%20y2%3D%22218.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%224.36%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.271%22%2F%3E%3Cline%20x1%3D%22219.0%22%20y1%3D%2241.3%22%20x2%3D%22219.0%22%20y2%3D%22218.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.159%22%2F%3E%3Cline%20x1%3D%22100.0%22%20y1%3D%22218.7%22%20x2%3D%22100.0%22%20y2%3D%2241.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%224.36%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.271%22%2F%3E%3Cline%20x1%3D%2299.0%22%20y1%3D%22218.7%22%20x2%3D%2299.0%22%20y2%3D%2241.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.159%22%2F%3E%3Cline%20x1%3D%22230.0%22%20y1%3D%2235.8%22%20x2%3D%22230.0%22%20y2%3D%22224.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.02%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%22228.9%22%20y1%3D%2235.8%22%20x2%3D%22228.9%22%20y2%3D%22224.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.31%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.252%22%2F%3E%3Cline%20x1%3D%2290.0%22%20y1%3D%22224.2%22%20x2%3D%2290.0%22%20y2%3D%2235.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.02%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%2288.9%22%20y1%3D%22224.2%22%20x2%3D%2288.9%22%20y2%3D%2235.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.31%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.252%22%2F%3E%3Cline%20x1%3D%22240.0%22%20y1%3D%2234.0%22%20x2%3D%22240.0%22%20y2%3D%22226.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.39%22%2F%3E%3Cline%20x1%3D%22238.7%22%20y1%3D%2234.0%22%20x2%3D%22238.7%22%20y2%3D%22226.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.35%22%2F%3E%3Cline%20x1%3D%2280.0%22%20y1%3D%22226.0%22%20x2%3D%2280.0%22%20y2%3D%2234.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.39%22%2F%3E%3Cline%20x1%3D%2278.7%22%20y1%3D%22226.0%22%20x2%3D%2278.7%22%20y2%3D%2234.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.35%22%2F%3E%3Cline%20x1%3D%22250.0%22%20y1%3D%2235.8%22%20x2%3D%22250.0%22%20y2%3D%22224.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%226.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%3Cline%20x1%3D%22248.6%22%20y1%3D%2235.8%22%20x2%3D%22248.6%22%20y2%3D%22224.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.66%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.448%22%2F%3E%3Cline%20x1%3D%2270.0%22%20y1%3D%22224.2%22%20x2%3D%2270.0%22%20y2%3D%2235.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%226.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%3Cline%20x1%3D%2268.6%22%20y1%3D%22224.2%22%20x2%3D%2268.6%22%20y2%3D%2235.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.66%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.448%22%2F%3E%3Cline%20x1%3D%2260.0%22%20y1%3D%22218.7%22%20x2%3D%2260.0%22%20y2%3D%2241.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.04%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.509%22%2F%3E%3Cline%20x1%3D%2258.5%22%20y1%3D%22218.7%22%20x2%3D%2258.5%22%20y2%3D%2241.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.83%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.541%22%2F%3E%3Cline%20x1%3D%22260.0%22%20y1%3D%2241.3%22%20x2%3D%22260.0%22%20y2%3D%22218.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.04%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.509%22%2F%3E%3Cline%20x1%3D%22258.5%22%20y1%3D%2241.3%22%20x2%3D%22258.5%22%20y2%3D%22218.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.83%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.541%22%2F%3E%3Cline%20x1%3D%22270.0%22%20y1%3D%2250.2%22%20x2%3D%22270.0%22%20y2%3D%22209.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.562%22%2F%3E%3Cline%20x1%3D%22268.3%22%20y1%3D%2250.2%22%20x2%3D%22268.3%22%20y2%3D%22209.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.628%22%2F%3E%3Cline%20x1%3D%2250.0%22%20y1%3D%22209.8%22%20x2%3D%2250.0%22%20y2%3D%2250.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.562%22%2F%3E%3Cline%20x1%3D%2248.3%22%20y1%3D%22209.8%22%20x2%3D%2248.3%22%20y2%3D%2250.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.628%22%2F%3E%3Cline%20x1%3D%22280.0%22%20y1%3D%2262.1%22%20x2%3D%22280.0%22%20y2%3D%22197.9%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.17%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.609%22%2F%3E%3Cline%20x1%3D%22278.2%22%20y1%3D%2262.1%22%20x2%3D%22278.2%22%20y2%3D%22197.9%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.12%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.704%22%2F%3E%3Cline%20x1%3D%2240.0%22%20y1%3D%22197.9%22%20x2%3D%2240.0%22%20y2%3D%2262.1%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.17%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.609%22%2F%3E%3Cline%20x1%3D%2238.2%22%20y1%3D%22197.9%22%20x2%3D%2238.2%22%20y2%3D%2262.1%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.12%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.704%22%2F%3E%3Cline%20x1%3D%2230.0%22%20y1%3D%22183.3%22%20x2%3D%2230.0%22%20y2%3D%2276.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.61%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.648%22%2F%3E%3Cline%20x1%3D%2228.1%22%20y1%3D%22183.3%22%20x2%3D%2228.1%22%20y2%3D%2276.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.24%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.766%22%2F%3E%3Cline%20x1%3D%22290.0%22%20y1%3D%2276.7%22%20x2%3D%22290.0%22%20y2%3D%22183.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.61%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.648%22%2F%3E%3Cline%20x1%3D%22288.1%22%20y1%3D%2276.7%22%20x2%3D%22288.1%22%20y2%3D%22183.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.24%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.766%22%2F%3E%3Cline%20x1%3D%22300.0%22%20y1%3D%2293.3%22%20x2%3D%22300.0%22%20y2%3D%22166.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.676%22%2F%3E%3Cline%20x1%3D%22298.0%22%20y1%3D%2293.3%22%20x2%3D%22298.0%22%20y2%3D%22166.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.812%22%2F%3E%3Cline%20x1%3D%2220.0%22%20y1%3D%22166.7%22%20x2%3D%2220.0%22%20y2%3D%2293.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.676%22%2F%3E%3Cline%20x1%3D%2218.0%22%20y1%3D%22166.7%22%20x2%3D%2218.0%22%20y2%3D%2293.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.812%22%2F%3E%3Cline%20x1%3D%22310.0%22%20y1%3D%22111.3%22%20x2%3D%22310.0%22%20y2%3D%22148.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.694%22%2F%3E%3Cline%20x1%3D%22308.0%22%20y1%3D%22111.3%22%20x2%3D%22308.0%22%20y2%3D%22148.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.37%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.84%22%2F%3E%3Cline%20x1%3D%2210.0%22%20y1%3D%22148.7%22%20x2%3D%2210.0%22%20y2%3D%22111.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.694%22%2F%3E%3Cline%20x1%3D%228.0%22%20y1%3D%22148.7%22%20x2%3D%228.0%22%20y2%3D%22111.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.37%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.84%22%2F%3E%3Cline%20x1%3D%220.0%22%20y1%3D%22130.0%22%20x2%3D%220.0%22%20y2%3D%22130.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22%2F%3E%3Cline%20x1%3D%22-2.0%22%20y1%3D%22130.0%22%20x2%3D%22-2.0%22%20y2%3D%22130.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.39%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3Cpolyline%20points%3D%220.0%2C130.0%205.0%2C139.4%2010.0%2C148.7%2015.0%2C157.9%2020.0%2C166.7%2025.0%2C175.3%2030.0%2C183.3%2035.0%2C190.9%2040.0%2C197.9%2045.0%2C204.2%2050.0%2C209.8%2055.0%2C214.7%2060.0%2C218.7%2065.0%2C221.9%2070.0%2C224.2%2075.0%2C225.5%2080.0%2C226.0%2085.0%2C225.5%2090.0%2C224.2%2095.0%2C221.9%20100.0%2C218.7%20105.0%2C214.7%20110.0%2C209.8%20115.0%2C204.2%20120.0%2C197.9%20125.0%2C190.9%20130.0%2C183.3%20135.0%2C175.3%20140.0%2C166.7%20145.0%2C157.9%20150.0%2C148.7%20155.0%2C139.4%20160.0%2C130.0%20165.0%2C120.6%20170.0%2C111.3%20175.0%2C102.1%20180.0%2C93.3%20185.0%2C84.7%20190.0%2C76.7%20195.0%2C69.1%20200.0%2C62.1%20205.0%2C55.8%20210.0%2C50.2%20215.0%2C45.3%20220.0%2C41.3%20225.0%2C38.1%20230.0%2C35.8%20235.0%2C34.5%20240.0%2C34.0%20245.0%2C34.5%20250.0%2C35.8%20255.0%2C38.1%20260.0%2C41.3%20265.0%2C45.3%20270.0%2C50.2%20275.0%2C55.8%20280.0%2C62.1%20285.0%2C69.1%20290.0%2C76.7%20295.0%2C84.7%20300.0%2C93.3%20305.0%2C102.1%20310.0%2C111.3%20315.0%2C120.6%20320.0%2C130.0%22%20fill%3D%22none%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.75%22%2F%3E%3Cpolyline%20points%3D%220.0%2C130.0%205.0%2C120.6%2010.0%2C111.3%2015.0%2C102.1%2020.0%2C93.3%2025.0%2C84.7%2030.0%2C76.7%2035.0%2C69.1%2040.0%2C62.1%2045.0%2C55.8%2050.0%2C50.2%2055.0%2C45.3%2060.0%2C41.3%2065.0%2C38.1%2070.0%2C35.8%2075.0%2C34.5%2080.0%2C34.0%2085.0%2C34.5%2090.0%2C35.8%2095.0%2C38.1%20100.0%2C41.3%20105.0%2C45.3%20110.0%2C50.2%20115.0%2C55.8%20120.0%2C62.1%20125.0%2C69.1%20130.0%2C76.7%20135.0%2C84.7%20140.0%2C93.3%20145.0%2C102.1%20150.0%2C111.3%20155.0%2C120.6%20160.0%2C130.0%20165.0%2C139.4%20170.0%2C148.7%20175.0%2C157.9%20180.0%2C166.7%20185.0%2C175.3%20190.0%2C183.3%20195.0%2C190.9%20200.0%2C197.9%20205.0%2C204.2%20210.0%2C209.8%20215.0%2C214.7%20220.0%2C218.7%20225.0%2C221.9%20230.0%2C224.2%20235.0%2C225.5%20240.0%2C226.0%20245.0%2C225.5%20250.0%2C224.2%20255.0%2C221.9%20260.0%2C218.7%20265.0%2C214.7%20270.0%2C209.8%20275.0%2C204.2%20280.0%2C197.9%20285.0%2C190.9%20290.0%2C183.3%20295.0%2C175.3%20300.0%2C166.7%20305.0%2C157.9%20310.0%2C148.7%20315.0%2C139.4%20320.0%2C130.0%22%20fill%3D%22none%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.3%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: repeat-x; background-size: auto 38%; background-position: 0 30%;
+            opacity: 0.24; transform: rotate(-7deg);
+            /* fade it out before the text panels below, so nothing sits on top of it */
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%);
+            animation: band-helix 26s linear infinite;
+        }
+        @keyframes band-helix { to { background-position-x: -320px; } }
+        .band::after {
+            content: ""; position: absolute; inset: -10%; z-index: 0;
+            background:
+                radial-gradient(42% 52% at 20% 28%, rgba(108, 198, 209, 0.13), transparent 70%),
+                radial-gradient(38% 48% at 80% 74%, rgba(108, 198, 209, 0.10), transparent 70%);
+            animation: band-glow 28s ease-in-out infinite alternate;
+        }
+        @keyframes band-glow {
+            from { transform: translate3d(-2%, -1%, 0) scale(1); }
+            to   { transform: translate3d(2%, 1%, 0) scale(1.07); }
+        }
+
+        /* a single slow glow behind the hero screenshot */
+        .hero { position: relative; isolation: isolate; }
+        .hero::before {
+            content: ""; position: absolute; z-index: 0; pointer-events: none;
+            inset: 0 0 0 40%;
+            background: radial-gradient(50% 50% at 60% 45%, var(--accent-soft), transparent 70%);
+            opacity: 0.7; animation: hero-glow 22s ease-in-out infinite alternate;
+        }
+        .hero > .container { position: relative; z-index: 1; }
+        /* Fine hatched helix across the hero. Same tile-and-scroll trick as the band,
+           drawn in ink so it reads on the light background; inverted under the dark theme. */
+        .hero::after {
+            content: ""; position: absolute; inset: -12% -6%; z-index: 0; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22264%22%20viewBox%3D%220%200%20320%20264%22%3E%3Cline%20x1%3D%22160.00%22%20y1%3D%22132.00%22%20x2%3D%22160.00%22%20y2%3D%22132.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.1%22%2F%3E%3Cline%20x1%3D%22156.36%22%20y1%3D%22139.13%22%20x2%3D%22156.36%22%20y2%3D%22124.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.101%22%2F%3E%3Cline%20x1%3D%22163.64%22%20y1%3D%22124.87%22%20x2%3D%22163.64%22%20y2%3D%22139.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.101%22%2F%3E%3Cline%20x1%3D%22167.27%22%20y1%3D%22117.77%22%20x2%3D%22167.27%22%20y2%3D%22146.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.102%22%2F%3E%3Cline%20x1%3D%22152.73%22%20y1%3D%22146.23%22%20x2%3D%22152.73%22%20y2%3D%22117.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.102%22%2F%3E%3Cline%20x1%3D%22170.91%22%20y1%3D%22110.74%22%20x2%3D%22170.91%22%20y2%3D%22153.26%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.91%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.105%22%2F%3E%3Cline%20x1%3D%22149.09%22%20y1%3D%22153.26%22%20x2%3D%22149.09%22%20y2%3D%22110.74%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.91%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.105%22%2F%3E%3Cline%20x1%3D%22174.55%22%20y1%3D%22103.83%22%20x2%3D%22174.55%22%20y2%3D%22160.17%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.92%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.109%22%2F%3E%3Cline%20x1%3D%22145.45%22%20y1%3D%22160.17%22%20x2%3D%22145.45%22%20y2%3D%22103.83%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.92%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.109%22%2F%3E%3Cline%20x1%3D%22178.18%22%20y1%3D%2297.05%22%20x2%3D%22178.18%22%20y2%3D%22166.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.115%22%2F%3E%3Cline%20x1%3D%22141.82%22%20y1%3D%22166.95%22%20x2%3D%22141.82%22%20y2%3D%2297.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.115%22%2F%3E%3Cline%20x1%3D%22181.82%22%20y1%3D%2290.46%22%20x2%3D%22181.82%22%20y2%3D%22173.54%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.94%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.121%22%2F%3E%3Cline%20x1%3D%22138.18%22%20y1%3D%22173.54%22%20x2%3D%22138.18%22%20y2%3D%2290.46%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.94%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.121%22%2F%3E%3Cline%20x1%3D%22185.45%22%20y1%3D%2284.08%22%20x2%3D%22185.45%22%20y2%3D%22179.92%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.96%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.128%22%2F%3E%3Cline%20x1%3D%22134.55%22%20y1%3D%22179.92%22%20x2%3D%22134.55%22%20y2%3D%2284.08%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.96%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.128%22%2F%3E%3Cline%20x1%3D%22189.09%22%20y1%3D%2277.94%22%20x2%3D%22189.09%22%20y2%3D%22186.06%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.97%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.137%22%2F%3E%3Cline%20x1%3D%22130.91%22%20y1%3D%22186.06%22%20x2%3D%22130.91%22%20y2%3D%2277.94%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.97%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.137%22%2F%3E%3Cline%20x1%3D%22192.73%22%20y1%3D%2272.07%22%20x2%3D%22192.73%22%20y2%3D%22191.93%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.146%22%2F%3E%3Cline%20x1%3D%22127.27%22%20y1%3D%22191.93%22%20x2%3D%22127.27%22%20y2%3D%2272.07%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.146%22%2F%3E%3Cline%20x1%3D%22196.36%22%20y1%3D%2266.51%22%20x2%3D%22196.36%22%20y2%3D%22197.49%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.01%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.156%22%2F%3E%3Cline%20x1%3D%22123.64%22%20y1%3D%22197.49%22%20x2%3D%22123.64%22%20y2%3D%2266.51%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.01%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.156%22%2F%3E%3Cline%20x1%3D%22120.00%22%20y1%3D%22202.71%22%20x2%3D%22120.00%22%20y2%3D%2261.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.03%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.167%22%2F%3E%3Cline%20x1%3D%22200.00%22%20y1%3D%2261.29%22%20x2%3D%22200.00%22%20y2%3D%22202.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.03%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.167%22%2F%3E%3Cline%20x1%3D%22203.64%22%20y1%3D%2256.43%22%20x2%3D%22203.64%22%20y2%3D%22207.57%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.06%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.179%22%2F%3E%3Cline%20x1%3D%22116.36%22%20y1%3D%22207.57%22%20x2%3D%22116.36%22%20y2%3D%2256.43%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.06%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.179%22%2F%3E%3Cline%20x1%3D%22207.27%22%20y1%3D%2251.95%22%20x2%3D%22207.27%22%20y2%3D%22212.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.08%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.192%22%2F%3E%3Cline%20x1%3D%22112.73%22%20y1%3D%22212.05%22%20x2%3D%22112.73%22%20y2%3D%2251.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.08%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.192%22%2F%3E%3Cline%20x1%3D%22210.91%22%20y1%3D%2247.87%22%20x2%3D%22210.91%22%20y2%3D%22216.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.11%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.206%22%2F%3E%3Cline%20x1%3D%22109.09%22%20y1%3D%22216.13%22%20x2%3D%22109.09%22%20y2%3D%2247.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.11%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.206%22%2F%3E%3Cline%20x1%3D%22214.55%22%20y1%3D%2244.23%22%20x2%3D%22214.55%22%20y2%3D%22219.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.22%22%2F%3E%3Cline%20x1%3D%22105.45%22%20y1%3D%22219.77%22%20x2%3D%22105.45%22%20y2%3D%2244.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.22%22%2F%3E%3Cline%20x1%3D%22218.18%22%20y1%3D%2241.04%22%20x2%3D%22218.18%22%20y2%3D%22222.96%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.16%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.234%22%2F%3E%3Cline%20x1%3D%22101.82%22%20y1%3D%22222.96%22%20x2%3D%22101.82%22%20y2%3D%2241.04%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.16%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.234%22%2F%3E%3Cline%20x1%3D%22221.82%22%20y1%3D%2238.31%22%20x2%3D%22221.82%22%20y2%3D%22225.69%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.19%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.25%22%2F%3E%3Cline%20x1%3D%2298.18%22%20y1%3D%22225.69%22%20x2%3D%2298.18%22%20y2%3D%2238.31%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.19%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.25%22%2F%3E%3Cline%20x1%3D%22225.45%22%20y1%3D%2236.05%22%20x2%3D%22225.45%22%20y2%3D%22227.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.22%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.265%22%2F%3E%3Cline%20x1%3D%2294.55%22%20y1%3D%22227.95%22%20x2%3D%2294.55%22%20y2%3D%2236.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.22%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.265%22%2F%3E%3Cline%20x1%3D%2290.91%22%20y1%3D%22229.71%22%20x2%3D%2290.91%22%20y2%3D%2234.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.281%22%2F%3E%3Cline%20x1%3D%22229.09%22%20y1%3D%2234.29%22%20x2%3D%22229.09%22%20y2%3D%22229.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.281%22%2F%3E%3Cline%20x1%3D%22232.73%22%20y1%3D%2233.02%22%20x2%3D%22232.73%22%20y2%3D%22230.98%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.29%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.297%22%2F%3E%3Cline%20x1%3D%2287.27%22%20y1%3D%22230.98%22%20x2%3D%2287.27%22%20y2%3D%2233.02%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.29%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.297%22%2F%3E%3Cline%20x1%3D%22236.36%22%20y1%3D%2232.25%22%20x2%3D%22236.36%22%20y2%3D%22231.75%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.314%22%2F%3E%3Cline%20x1%3D%2283.64%22%20y1%3D%22231.75%22%20x2%3D%2283.64%22%20y2%3D%2232.25%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.314%22%2F%3E%3Cline%20x1%3D%22240.00%22%20y1%3D%2232.00%22%20x2%3D%22240.00%22%20y2%3D%22232.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%2280.00%22%20y1%3D%22232.00%22%20x2%3D%2280.00%22%20y2%3D%2232.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%22243.64%22%20y1%3D%2232.25%22%20x2%3D%22243.64%22%20y2%3D%22231.75%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.346%22%2F%3E%3Cline%20x1%3D%2276.36%22%20y1%3D%22231.75%22%20x2%3D%2276.36%22%20y2%3D%2232.25%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.346%22%2F%3E%3Cline%20x1%3D%22247.27%22%20y1%3D%2233.02%22%20x2%3D%22247.27%22%20y2%3D%22230.98%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.41%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.363%22%2F%3E%3Cline%20x1%3D%2272.73%22%20y1%3D%22230.98%22%20x2%3D%2272.73%22%20y2%3D%2233.02%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.41%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.363%22%2F%3E%3Cline%20x1%3D%22250.91%22%20y1%3D%2234.29%22%20x2%3D%22250.91%22%20y2%3D%22229.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.379%22%2F%3E%3Cline%20x1%3D%2269.09%22%20y1%3D%22229.71%22%20x2%3D%2269.09%22%20y2%3D%2234.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.379%22%2F%3E%3Cline%20x1%3D%22254.55%22%20y1%3D%2236.05%22%20x2%3D%22254.55%22%20y2%3D%22227.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.395%22%2F%3E%3Cline%20x1%3D%2265.45%22%20y1%3D%22227.95%22%20x2%3D%2265.45%22%20y2%3D%2236.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.395%22%2F%3E%3Cline%20x1%3D%22258.18%22%20y1%3D%2238.31%22%20x2%3D%22258.18%22%20y2%3D%22225.69%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.51%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.41%22%2F%3E%3Cline%20x1%3D%2261.82%22%20y1%3D%22225.69%22%20x2%3D%2261.82%22%20y2%3D%2238.31%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.51%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.41%22%2F%3E%3Cline%20x1%3D%22261.82%22%20y1%3D%2241.04%22%20x2%3D%22261.82%22%20y2%3D%22222.96%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.54%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.426%22%2F%3E%3Cline%20x1%3D%2258.18%22%20y1%3D%22222.96%22%20x2%3D%2258.18%22%20y2%3D%2241.04%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.54%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.426%22%2F%3E%3Cline%20x1%3D%22265.45%22%20y1%3D%2244.23%22%20x2%3D%22265.45%22%20y2%3D%22219.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.57%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.44%22%2F%3E%3Cline%20x1%3D%2254.55%22%20y1%3D%22219.77%22%20x2%3D%2254.55%22%20y2%3D%2244.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.57%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.44%22%2F%3E%3Cline%20x1%3D%2250.91%22%20y1%3D%22216.13%22%20x2%3D%2250.91%22%20y2%3D%2247.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.59%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.454%22%2F%3E%3Cline%20x1%3D%22269.09%22%20y1%3D%2247.87%22%20x2%3D%22269.09%22%20y2%3D%22216.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.59%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.454%22%2F%3E%3Cline%20x1%3D%22272.73%22%20y1%3D%2251.95%22%20x2%3D%22272.73%22%20y2%3D%22212.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.62%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.468%22%2F%3E%3Cline%20x1%3D%2247.27%22%20y1%3D%22212.05%22%20x2%3D%2247.27%22%20y2%3D%2251.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.62%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.468%22%2F%3E%3Cline%20x1%3D%22276.36%22%20y1%3D%2256.43%22%20x2%3D%22276.36%22%20y2%3D%22207.57%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.481%22%2F%3E%3Cline%20x1%3D%2243.64%22%20y1%3D%22207.57%22%20x2%3D%2243.64%22%20y2%3D%2256.43%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.481%22%2F%3E%3Cline%20x1%3D%22280.00%22%20y1%3D%2261.29%22%20x2%3D%22280.00%22%20y2%3D%22202.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.67%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.493%22%2F%3E%3Cline%20x1%3D%2240.00%22%20y1%3D%22202.71%22%20x2%3D%2240.00%22%20y2%3D%2261.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.67%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.493%22%2F%3E%3Cline%20x1%3D%22283.64%22%20y1%3D%2266.51%22%20x2%3D%22283.64%22%20y2%3D%22197.49%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.69%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.504%22%2F%3E%3Cline%20x1%3D%2236.36%22%20y1%3D%22197.49%22%20x2%3D%2236.36%22%20y2%3D%2266.51%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.69%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.504%22%2F%3E%3Cline%20x1%3D%22287.27%22%20y1%3D%2272.07%22%20x2%3D%22287.27%22%20y2%3D%22191.93%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.71%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.514%22%2F%3E%3Cline%20x1%3D%2232.73%22%20y1%3D%22191.93%22%20x2%3D%2232.73%22%20y2%3D%2272.07%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.71%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.514%22%2F%3E%3Cline%20x1%3D%2229.09%22%20y1%3D%22186.06%22%20x2%3D%2229.09%22%20y2%3D%2277.94%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.73%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.523%22%2F%3E%3Cline%20x1%3D%22290.91%22%20y1%3D%2277.94%22%20x2%3D%22290.91%22%20y2%3D%22186.06%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.73%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.523%22%2F%3E%3Cline%20x1%3D%22294.55%22%20y1%3D%2284.08%22%20x2%3D%22294.55%22%20y2%3D%22179.92%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.74%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.532%22%2F%3E%3Cline%20x1%3D%2225.45%22%20y1%3D%22179.92%22%20x2%3D%2225.45%22%20y2%3D%2284.08%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.74%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.532%22%2F%3E%3Cline%20x1%3D%22298.18%22%20y1%3D%2290.46%22%20x2%3D%22298.18%22%20y2%3D%22173.54%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.539%22%2F%3E%3Cline%20x1%3D%2221.82%22%20y1%3D%22173.54%22%20x2%3D%2221.82%22%20y2%3D%2290.46%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.539%22%2F%3E%3Cline%20x1%3D%2218.18%22%20y1%3D%22166.95%22%20x2%3D%2218.18%22%20y2%3D%2297.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.77%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.545%22%2F%3E%3Cline%20x1%3D%22301.82%22%20y1%3D%2297.05%22%20x2%3D%22301.82%22%20y2%3D%22166.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.77%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.545%22%2F%3E%3Cline%20x1%3D%2214.55%22%20y1%3D%22160.17%22%20x2%3D%2214.55%22%20y2%3D%22103.83%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.78%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.551%22%2F%3E%3Cline%20x1%3D%22305.45%22%20y1%3D%22103.83%22%20x2%3D%22305.45%22%20y2%3D%22160.17%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.78%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.551%22%2F%3E%3Cline%20x1%3D%22309.09%22%20y1%3D%22110.74%22%20x2%3D%22309.09%22%20y2%3D%22153.26%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.555%22%2F%3E%3Cline%20x1%3D%2210.91%22%20y1%3D%22153.26%22%20x2%3D%2210.91%22%20y2%3D%22110.74%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.555%22%2F%3E%3Cline%20x1%3D%227.27%22%20y1%3D%22146.23%22%20x2%3D%227.27%22%20y2%3D%22117.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.558%22%2F%3E%3Cline%20x1%3D%22312.73%22%20y1%3D%22117.77%22%20x2%3D%22312.73%22%20y2%3D%22146.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.558%22%2F%3E%3Cline%20x1%3D%223.64%22%20y1%3D%22139.13%22%20x2%3D%223.64%22%20y2%3D%22124.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.559%22%2F%3E%3Cline%20x1%3D%22316.36%22%20y1%3D%22124.87%22%20x2%3D%22316.36%22%20y2%3D%22139.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.559%22%2F%3E%3Cline%20x1%3D%220.00%22%20y1%3D%22132.00%22%20x2%3D%220.00%22%20y2%3D%22132.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.56%22%2F%3E%3Cpolyline%20points%3D%220.00%2C132.00%203.64%2C139.13%207.27%2C146.23%2010.91%2C153.26%2014.55%2C160.17%2018.18%2C166.95%2021.82%2C173.54%2025.45%2C179.92%2029.09%2C186.06%2032.73%2C191.93%2036.36%2C197.49%2040.00%2C202.71%2043.64%2C207.57%2047.27%2C212.05%2050.91%2C216.13%2054.55%2C219.77%2058.18%2C222.96%2061.82%2C225.69%2065.45%2C227.95%2069.09%2C229.71%2072.73%2C230.98%2076.36%2C231.75%2080.00%2C232.00%2083.64%2C231.75%2087.27%2C230.98%2090.91%2C229.71%2094.55%2C227.95%2098.18%2C225.69%20101.82%2C222.96%20105.45%2C219.77%20109.09%2C216.13%20112.73%2C212.05%20116.36%2C207.57%20120.00%2C202.71%20123.64%2C197.49%20127.27%2C191.93%20130.91%2C186.06%20134.55%2C179.92%20138.18%2C173.54%20141.82%2C166.95%20145.45%2C160.17%20149.09%2C153.26%20152.73%2C146.23%20156.36%2C139.13%20160.00%2C132.00%20163.64%2C124.87%20167.27%2C117.77%20170.91%2C110.74%20174.55%2C103.83%20178.18%2C97.05%20181.82%2C90.46%20185.45%2C84.08%20189.09%2C77.94%20192.73%2C72.07%20196.36%2C66.51%20200.00%2C61.29%20203.64%2C56.43%20207.27%2C51.95%20210.91%2C47.87%20214.55%2C44.23%20218.18%2C41.04%20221.82%2C38.31%20225.45%2C36.05%20229.09%2C34.29%20232.73%2C33.02%20236.36%2C32.25%20240.00%2C32.00%20243.64%2C32.25%20247.27%2C33.02%20250.91%2C34.29%20254.55%2C36.05%20258.18%2C38.31%20261.82%2C41.04%20265.45%2C44.23%20269.09%2C47.87%20272.73%2C51.95%20276.36%2C56.43%20280.00%2C61.29%20283.64%2C66.51%20287.27%2C72.07%20290.91%2C77.94%20294.55%2C84.08%20298.18%2C90.46%20301.82%2C97.05%20305.45%2C103.83%20309.09%2C110.74%20312.73%2C117.77%20316.36%2C124.87%20320.00%2C132.00%22%20fill%3D%22none%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.1%22%20opacity%3D%220.42%22%2F%3E%3Cpolyline%20points%3D%220.00%2C132.00%203.64%2C124.87%207.27%2C117.77%2010.91%2C110.74%2014.55%2C103.83%2018.18%2C97.05%2021.82%2C90.46%2025.45%2C84.08%2029.09%2C77.94%2032.73%2C72.07%2036.36%2C66.51%2040.00%2C61.29%2043.64%2C56.43%2047.27%2C51.95%2050.91%2C47.87%2054.55%2C44.23%2058.18%2C41.04%2061.82%2C38.31%2065.45%2C36.05%2069.09%2C34.29%2072.73%2C33.02%2076.36%2C32.25%2080.00%2C32.00%2083.64%2C32.25%2087.27%2C33.02%2090.91%2C34.29%2094.55%2C36.05%2098.18%2C38.31%20101.82%2C41.04%20105.45%2C44.23%20109.09%2C47.87%20112.73%2C51.95%20116.36%2C56.43%20120.00%2C61.29%20123.64%2C66.51%20127.27%2C72.07%20130.91%2C77.94%20134.55%2C84.08%20138.18%2C90.46%20141.82%2C97.05%20145.45%2C103.83%20149.09%2C110.74%20152.73%2C117.77%20156.36%2C124.87%20160.00%2C132.00%20163.64%2C139.13%20167.27%2C146.23%20170.91%2C153.26%20174.55%2C160.17%20178.18%2C166.95%20181.82%2C173.54%20185.45%2C179.92%20189.09%2C186.06%20192.73%2C191.93%20196.36%2C197.49%20200.00%2C202.71%20203.64%2C207.57%20207.27%2C212.05%20210.91%2C216.13%20214.55%2C219.77%20218.18%2C222.96%20221.82%2C225.69%20225.45%2C227.95%20229.09%2C229.71%20232.73%2C230.98%20236.36%2C231.75%20240.00%2C232.00%20243.64%2C231.75%20247.27%2C230.98%20250.91%2C229.71%20254.55%2C227.95%20258.18%2C225.69%20261.82%2C222.96%20265.45%2C219.77%20269.09%2C216.13%20272.73%2C212.05%20276.36%2C207.57%20280.00%2C202.71%20283.64%2C197.49%20287.27%2C191.93%20290.91%2C186.06%20294.55%2C179.92%20298.18%2C173.54%20301.82%2C166.95%20305.45%2C160.17%20309.09%2C153.26%20312.73%2C146.23%20316.36%2C139.13%20320.00%2C132.00%22%20fill%3D%22none%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.1%22%20opacity%3D%220.2%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: repeat-x; background-size: auto 58%; background-position: 0 48%;
+            opacity: 0.5; transform: rotate(-10deg);
+            /* keep it clear of the headline column; it runs across the right of the hero */
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 62%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 62%, #000 100%);
+            animation: hero-helix 34s linear infinite;
+        }
+        [data-theme="dark"] .hero::after { filter: invert(1); opacity: 0.26; }
+        @keyframes hero-helix { to { background-position-x: -320px; } }
+        @keyframes hero-glow {
+            from { transform: translate3d(-3%, 2%, 0) scale(1); }
+            to   { transform: translate3d(3%, -2%, 0) scale(1.12); }
+        }
+
+        /* ---------- Clinical path: a case moving through the tools ---------- */
+        .path-wrap { margin-bottom: 80px; }
+        .path-svg { width: 100%; height: auto; overflow: visible; display: block; }
+
+        .path-track { stroke: var(--band-line); stroke-width: 1.5; }
+        .path-track-live {
+            stroke: var(--band-accent); stroke-width: 1.5; opacity: 0.5;
+            stroke-dasharray: 3 10; stroke-linecap: round;
+            animation: path-dash 14s linear infinite;
+        }
+        @keyframes path-dash { to { stroke-dashoffset: -130; } }
+        .path-cap { fill: var(--band-line); }
+        .path-arrow { fill: var(--band-line); }
+        .path-end { fill: var(--band-ink-2); font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+
+        .path-pulse-g { transform-box: view-box; animation: path-travel 9s linear infinite; }
+        @keyframes path-travel { from { transform: translateX(0); } to { transform: translateX(880px); } }
+        .path-pulse { fill: var(--band-accent); }
+
+        .path-riser { stroke: var(--band-line); stroke-width: 1.5; }
+        .path-node  { fill: var(--band-bg); stroke: var(--band-line); stroke-width: 2; }
+        .path-stage { fill: var(--band-ink-2); font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-anchor: middle; }
+        .path-tool  { fill: var(--band-ink-2); font: 500 16px var(--sans); text-anchor: middle; }
+
+        .path-halo {
+            fill: none; stroke: var(--band-accent); stroke-width: 1.5; opacity: 0;
+            transform-box: fill-box; transform-origin: center;
+            animation: path-halo 9s ease-in-out infinite;
+        }
+        @keyframes path-halo {
+            0%, 21%   { opacity: 0;    transform: scale(0.7); }
+            24%       { opacity: 0.85; transform: scale(1); }
+            42%       { opacity: 0.85; transform: scale(1); }
+            45%, 100% { opacity: 0;    transform: scale(1.7); }
+        }
+        .path-g .path-riser, .path-g .path-node, .path-g .path-tool {
+            animation: path-lit 9s ease-in-out infinite;
+        }
+        .path-g .path-stage { animation: path-lit-stage 9s ease-in-out infinite; }
+        @keyframes path-lit-stage {
+            0%, 21%   { fill: var(--band-ink-2); }
+            24%, 42%  { fill: var(--band-accent); }
+            45%, 100% { fill: var(--band-ink-2); }
+        }
+        @keyframes path-lit {
+            0%, 21%   { stroke: var(--band-line); fill: var(--band-ink-2); }
+            24%, 42%  { stroke: var(--band-accent); fill: var(--band-ink); }
+            45%, 100% { stroke: var(--band-line); fill: var(--band-ink-2); }
+        }
+        .path-g .path-node { animation-name: path-lit-node; }
+        @keyframes path-lit-node {
+            0%, 21%   { stroke: var(--band-line); }
+            24%, 42%  { stroke: var(--band-accent); }
+            45%, 100% { stroke: var(--band-line); }
+        }
+        .path-g--2 .path-halo, .path-g--2 .path-riser, .path-g--2 .path-node,
+        .path-g--2 .path-stage, .path-g--2 .path-tool { animation-delay: 2.25s; }
+        .path-g--3 .path-halo, .path-g--3 .path-riser, .path-g--3 .path-node,
+        .path-g--3 .path-stage, .path-g--3 .path-tool { animation-delay: 4.5s; }
+
+        .path-steps { display: none; list-style: none; }
+        .path-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 14px; padding: 15px 0; }
+        .path-step + .path-step { border-top: 1px solid var(--band-line); }
+        .path-step-dot {
+            grid-row: 1 / span 2; width: 11px; height: 11px; margin-top: 7px; border-radius: 50%;
+            border: 2px solid var(--band-line); animation: step-dot 9s ease-in-out infinite;
+        }
+        @keyframes step-dot {
+            0%, 21%   { border-color: var(--band-line); box-shadow: none; }
+            24%, 42%  { border-color: var(--band-accent); box-shadow: 0 0 0 5px rgba(108, 198, 209, 0.16); }
+            45%, 100% { border-color: var(--band-line); box-shadow: none; }
+        }
+        .path-step-stage {
+            font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--band-ink-2); animation: step-stage 9s ease-in-out infinite;
+        }
+        @keyframes step-stage {
+            0%, 21%   { color: var(--band-ink-2); }
+            24%, 42%  { color: var(--band-accent); }
+            45%, 100% { color: var(--band-ink-2); }
+        }
+        .path-step-tool { font: 500 17px var(--sans); color: var(--band-ink-2); animation: step-tool 9s ease-in-out infinite; }
+        @keyframes step-tool {
+            0%, 21%   { color: var(--band-ink-2); }
+            24%, 42%  { color: var(--band-ink); }
+            45%, 100% { color: var(--band-ink-2); }
+        }
+        .path-step--2 .path-step-dot, .path-step--2 .path-step-stage, .path-step--2 .path-step-tool { animation-delay: 2.25s; }
+        .path-step--3 .path-step-dot, .path-step--3 .path-step-stage, .path-step--3 .path-step-tool { animation-delay: 4.5s; }
+
+        /* Once JS runs, the cycle is driven by a class instead of keyframes, so
+           hovering or focusing a step can pin it. Without JS the keyframes above
+           still run, so the diagram works either way. */
+        .js-path .path-g .path-riser, .js-path .path-g .path-node,
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool,
+        .js-path .path-halo, .js-path .path-cap-item,
+        .js-path .path-step-dot, .js-path .path-step-stage, .js-path .path-step-tool { animation: none; }
+
+        .js-path .path-halo { opacity: 0; transform: scale(0.75); transition: opacity 300ms, transform 300ms; }
+        .js-path .path-cap-item { opacity: 0; transform: translateY(8px); transition: opacity 300ms, transform 300ms; pointer-events: none; }
+        .js-path .path-g .path-riser, .js-path .path-g .path-node { stroke: var(--band-line); transition: stroke 300ms; }
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool { fill: var(--band-ink-2); transition: fill 300ms; }
+        .js-path .path-g { cursor: pointer; }
+        .js-path .path-g:focus-visible .path-node { outline: none; stroke: var(--band-accent); }
+        .js-path .path-g:focus-visible { outline: 2px solid var(--band-accent); outline-offset: 4px; border-radius: 4px; }
+
+        .js-path .path-g.is-on .path-halo { opacity: 0.85; transform: scale(1); }
+        .js-path .path-g.is-on .path-riser, .js-path .path-g.is-on .path-node { stroke: var(--band-accent); }
+        .js-path .path-g.is-on .path-stage { fill: var(--band-accent); }
+        .js-path .path-g.is-on .path-tool { fill: var(--band-ink); }
+        .js-path .path-cap-item.is-on { opacity: 1; transform: none; pointer-events: auto; }
+
+        .js-path .path-step { cursor: pointer; }
+        .js-path .path-step-dot { border-color: var(--band-line); box-shadow: none; transition: border-color 300ms, box-shadow 300ms; }
+        .js-path .path-step-stage, .js-path .path-step-tool { transition: color 300ms; }
+        .js-path .path-step-stage { color: var(--band-ink-2); }
+        .js-path .path-step-tool { color: var(--band-ink-2); }
+        .js-path .path-step.is-on .path-step-dot { border-color: var(--band-accent); box-shadow: 0 0 0 5px rgba(127, 208, 218, 0.16); }
+        .js-path .path-step.is-on .path-step-stage { color: var(--band-accent); }
+        .js-path .path-step.is-on .path-step-tool { color: var(--band-ink); }
+
+        .path-caps { position: relative; min-height: 190px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--band-line); }
+        .path-cap-item { position: absolute; left: 0; right: 0; top: 32px; opacity: 0; animation: path-capfade 9s ease-in-out infinite; }
+        .path-cap-item--2 { animation-delay: 2.25s; }
+        .path-cap-item--3 { animation-delay: 4.5s; }
+        @keyframes path-capfade {
+            0%, 21%   { opacity: 0; transform: translateY(8px); }
+            24%, 42%  { opacity: 1; transform: none; }
+            45%, 100% { opacity: 0; transform: translateY(-8px); }
+        }
+        .path-cap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+        .path-cap-item .product-tag { color: var(--band-accent); }
+        .path-cap-item h3 { margin-top: 10px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; }
+        .path-cap-item > .path-cap-grid > div > p { margin-top: 12px; font-size: 16.5px; color: var(--band-ink-2); }
+        .path-cap-item .io { margin: 0; border-top: none; padding-top: 0; }
+
+        /* ---------- Scroll reveal (only when JS is on) ---------- */
+        .js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 620ms ease-out, transform 620ms ease-out; }
+        .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+        .js-reveal [data-reveal-delay="1"] { transition-delay: 90ms; }
+        .js-reveal [data-reveal-delay="2"] { transition-delay: 180ms; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1080px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+            .hero-visual { max-width: 640px; }
+            .product-grid { grid-template-columns: 1fr; max-width: 640px; }
+            .tech-grid { grid-template-columns: 1fr; gap: 36px; max-width: 640px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .path-cap-grid { grid-template-columns: 1fr; gap: 20px; }
+            .path-caps { min-height: 260px; }
+        }
+        @media (max-width: 900px) {
+            :root { --section: 80px; }
+            .path-svg { display: none; }
+            .path-steps { display: block; }
+            .mobile-menu-btn { display: grid; }
+            .nav-links {
+                position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+                padding: 12px 20px 20px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+                display: none;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links > li > a:not(.btn-login) { padding: 14px 4px; border-bottom: 1px solid var(--line); border-radius: 0; }
+            .nav-links > li > a.active-link::after { display: none; }
+            .nav-user-wrap { margin: 16px 0 0; }
+            .btn-login { width: 100%; justify-content: center; padding: 12px; }
+            .nav-user-menu { position: static; margin-top: 8px; display: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+            .nav-user-menu.open { display: block; }
+            .theme-toggle { margin: 12px auto 0; }
+            .trust-row { grid-template-columns: 1fr; gap: 8px; }
+            .trust-row .pill { justify-self: start; }
+            .footer-cols { grid-template-columns: 1fr 1fr; }
+            .footer-cols .footer-col:first-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 600px) {
+            .container { padding: 0 20px; }
+            body { font-size: 16px; }
+            .hero { padding: 48px 0 64px; }
+            .hero-lead { font-size: 17.5px; }
+            .hero-actions .btn { flex: 1; }
+            .hero-facts { gap: 24px; }
+            .section-head { margin-bottom: 40px; }
+            .section-head p { font-size: 17px; }
+            .product-body { padding: 22px; }
+            .focus-list li { grid-template-columns: 1fr; gap: 4px; }
+            .form-card { padding: 24px; }
+            .path-cap-item h3 { font-size: 24px; }
+            .path-caps { min-height: 300px; }
+            .hero::before { inset: 40% 0 0 0; }
+            .footer-cols { grid-template-columns: 1fr; gap: 32px; }
+            .cookie-banner { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+            /* With the animations off, show the diagram and all three captions at rest. */
+            .path-track-live { opacity: 0.35; }
+            .path-halo { opacity: 0.45; }
+            .path-node { stroke: var(--band-accent); }
+            .path-riser { stroke: var(--band-accent); }
+            .path-tool { fill: var(--band-ink); }
+            .path-step-dot { border-color: var(--band-accent); }
+            .path-step-stage { color: var(--band-accent); }
+            .path-step-tool { color: var(--band-ink); }
+            .path-caps { min-height: 0; }
+            .path-cap-item { position: static; opacity: 1; transform: none; }
+            .path-cap-item + .path-cap-item { margin-top: 36px; }
+            .js-reveal [data-reveal] { opacity: 1; transform: none; }
+        }
+
+/* ---- Multi-page additions ---- */
+.pub-list { list-style: none; padding: 0; margin: 18px 0 34px; display: grid; gap: 12px; }
+.pub-list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+.pub-list li em { font-style: italic; }
+.pub-list li a { font-weight: 600; white-space: nowrap; margin-left: 6px; }
+.ph-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 10px; }
+.ph-slot { aspect-ratio: 4 / 3; border: 1.5px dashed var(--line); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; color: var(--muted); }
+.ph-slot svg { width: 26px; height: 26px; opacity: 0.55; }
+.partner-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+.partner-slot { height: 64px; flex: 1 1 150px; max-width: 190px; border: 1.5px dashed var(--line); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; }
+.partner-slot img { max-height: 44px; max-width: 80%; object-fit: contain; }
+.partner-slot span { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.news-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.news-card .news-shot { background: #ffffff; border-bottom: 1px solid var(--line); height: 200px; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.news-card .news-shot img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.news-card .news-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1; }
+.news-card h4 { font-size: 16px; }
+.news-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; flex-grow: 1; }
+.news-card .pill { align-self: flex-start; }
+@media (max-width: 700px) { .ph-row { grid-template-columns: 1fr 1fr; } }

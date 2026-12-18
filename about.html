@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Algorome</title>
+    <meta name="description" content="About Algorome Pty Ltd: what we build, how we build it, the company and its partners.">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <script>
+        // Apply a saved theme before first paint so the page doesn't flash.
+        try { var t = localStorage.getItem('algorome-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav id="navbar" aria-label="Main">
+        <div class="container nav-content">
+            <a href="/" class="brand" aria-label="Algorome home">
+                <img src="assets/logo-mark.svg" alt="" width="34" height="34">
+                <span>Algorome</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/#technology">Technology</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="about.html" class="active-link">About</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="nav-user-wrap" id="nav-user-wrap">
+                    <a href="#" id="nav-portal-link" class="btn-login" onclick="handlePortalClick(event)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        <span id="nav-portal-text">Portal</span>
+                    </a>
+                    <div class="nav-user-menu" id="nav-user-menu">
+                        <div class="nav-user-menu-email" id="nav-user-email"></div>
+                        <button class="nav-menu-item" onclick="launchApp('https://severity.algorome.com/')">Open OntoSeverity Score</button>
+                        <button class="nav-menu-item" onclick="launchApp('https://finder.algorome.com/')">Open Association Finder</button>
+                        <button class="nav-menu-item" onclick="launchApp('https://fetal.algorome.com/')">Open Fetal Genetic Triage</button>
+                        <button class="nav-menu-item danger" onclick="handleLogout()">Sign out</button>
+                    </div>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== ABOUT ==================== -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <div class="section-head">
+                    <span class="eyebrow">About</span>
+                    <h2>About Algorome.</h2>
+                </div>
+                <div class="about-text" data-reveal>
+                    <p>Algorome builds decision-support software for clinical genetics that starts from the patient's phenotype.</p>
+                    <p>A case runs through the same steps whoever is working it: describe what was found, judge how severe it is, check what the published evidence says, decide what to order next. We build software for those steps, one at a time.</p>
+                    <p>There are three of them. OntoSeverity Score rates how severe a presentation is from its HPO terms. Association Finder searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one. Fetal Genetic Triage reads an imaging report, codes the findings in HPO and estimates the chance of a single-gene cause.</p>
+
+                    <h3>How we build it</h3>
+                    <p>The three tools share one vocabulary and one rule about what a result has to show.</p>
+                    <ul class="focus-list">
+                        <li><strong>One path</strong><span>Each tool covers a step of the same case. The three built so far all work in Human Phenotype Ontology terms, so the result of one can be the input to the next without translation.</span></li>
+                        <li><strong>Checkable evidence</strong><span>Each result shows what it was built from: the terms that contributed to a score, the papers behind an association, the reasoning behind a suggested test.</span></li>
+                        <li><strong>A clinician in the loop</strong><span>These are decision-support tools. A clinician reviews every result before it informs care.</span></li>
+                    </ul>
+
+                    <h3>Our mission</h3>
+                    <p>The name says what we do: Algorome is a combination of <em>algorithms</em> and <em>omics</em>. We apply algorithms to omics and phenotype data so that genetic assessment is quicker to carry out and easier to check, and clinicians and researchers can spend their time on the cases that need judgement.</p>
+
+                    <h3>Company</h3>
+                    <p>Algorome Pty Ltd is an Australian company based in Sydney. It was founded by Dr Tohid Ghasemnejad, whose industrial PhD in Biomedical Engineering at UNSW Sydney produced the research behind the tools: benchmarking of ACMG/AMP variant classification tools, machine-learning models for disease severity, and LLM agents for evidence-based gene classification.</p>
+                    <div class="ph-row" aria-hidden="true">
+                        <div class="ph-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+                        <div class="ph-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+                        <div class="ph-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+                    </div>
+
+                    <h3>Partners</h3>
+                    <div class="partner-row">
+                        <div class="partner-slot" aria-label="UNSW Sydney"><span>logo</span></div>
+                        <div class="partner-slot" aria-label="Monash University"><span>logo</span></div>
+                        <div class="partner-slot" aria-label="University of Pittsburgh"><span>logo</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+            </main>
+
+<!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <a href="#home" class="brand" aria-label="Algorome home">
+                        <img src="assets/logo-mark.svg" alt="" width="30" height="30" style="width:30px;height:30px">
+                        <span>Algorome</span>
+                    </a>
+                    <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">System Status (Alpha)</a></li>
+                        <li><a href="#">Security Overview</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal and privacy</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy (Draft)</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Terms of Service</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-box" id="auth-box">
+            <div class="auth-header">
+                <div class="auth-logo-row">
+                    <span class="auth-logo-text" id="auth-title"><img src="assets/logo-mark.svg" alt="">Algorome portal</span>
+                    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="auth-tabs" role="tablist">
+                    <button class="auth-tab active" id="tab-signup" role="tab" onclick="switchTab('signup')">Create account</button>
+                    <button class="auth-tab" id="tab-login" role="tab" onclick="switchTab('login')">Sign in</button>
+                </div>
+            </div>
+
+            <div class="auth-body">
+                <!-- SIGN UP PANEL -->
+                <div class="auth-panel active" id="panel-signup">
+                    <div id="signup-form-view">
+                        <div class="auth-field">
+                            <label for="su-name">Full name</label>
+                            <input type="text" id="su-name" placeholder="Dr Jane Smith" autocomplete="name">
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-email">Institutional email</label>
+                            <input type="email" id="su-email" placeholder="researcher@institute.edu.au" autocomplete="email">
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-password">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('su-password', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-password2">Confirm password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="su-password2" placeholder="Repeat password" autocomplete="new-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('su-password2', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary auth-submit" id="su-btn" onclick="handleSignUp()">
+                            <span class="auth-submit-text">Create account</span>
+                            <span class="auth-spinner" aria-hidden="true"></span>
+                        </button>
+                        <div class="auth-msg" id="su-msg" role="status"></div>
+                    </div>
+                    <!-- Email sent confirmation -->
+                    <div class="auth-email-sent" id="signup-email-sent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                        <h4>Check your inbox</h4>
+                        <p>We sent a verification link to <strong id="su-sent-email" style="color:var(--accent)"></strong>.<br>Click the link to activate your account, then sign in.</p>
+                        <span class="resend-link" onclick="switchTab('login')">Go to sign in</span>
+                    </div>
+                </div>
+
+                <!-- SIGN IN PANEL -->
+                <div class="auth-panel" id="panel-login">
+                    <div id="login-form-view">
+                        <div class="auth-field">
+                            <label for="li-email">Email</label>
+                            <input type="email" id="li-email" placeholder="researcher@institute.edu.au" autocomplete="email">
+                        </div>
+                        <div class="auth-field">
+                            <label for="li-password">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="li-password" placeholder="Your password" autocomplete="current-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('li-password', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="auth-forgot">
+                            <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+                        </div>
+                        <button class="btn btn-primary auth-submit" id="li-btn" onclick="handleSignIn()">
+                            <span class="auth-submit-text">Sign in</span>
+                            <span class="auth-spinner" aria-hidden="true"></span>
+                        </button>
+                        <div class="auth-msg" id="li-msg" role="status"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+<!-- ==================== COOKIE NOTICE ==================== -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-text">This site uses cookies to analyze traffic and improve your experience, in line with our Privacy Policy.</div>
+        <div class="cookie-buttons">
+            <button class="btn btn-primary" onclick="acceptCookies(true)">Accept</button>
+            <button class="btn btn-secondary" onclick="acceptCookies(false)">Decline</button>
+        </div>
+    </div>
+
+    <script src="assets/site.js"></script>
+</body>
+</html>
