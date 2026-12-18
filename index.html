@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algorome | Phenotype-first software for clinical genetics</title>
-    <meta name="description" content="Algorome builds decision-support tools for clinical genetics that work from Human Phenotype Ontology terms: severity scoring, literature evidence and fetal genetic triage.">
-    <meta name="theme-color" content="#f6f5f1">
+    <title>Algorome | Decision-support software for clinical genetics</title>
+    <meta name="description" content="Algorome builds decision-support software for clinical genetics: severity scoring, literature evidence and fetal genetic triage, each covering one step between a patient's findings and a decision a clinician can check.">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -23,14 +23,14 @@
     <style>
         /* ---------- Design tokens ---------- */
         :root {
-            --paper: #f6f5f1;
+            --paper: #ffffff;
             --surface: #ffffff;
-            --surface-2: #eeece6;
+            --surface-2: #f3f3f4;
             --ink: #13202b;
             --ink-2: #33424e;
             --muted: #5d6a75;
-            --line: #dfdcd3;
-            --line-strong: #c9c5ba;
+            --line: #e3e4e6;
+            --line-strong: #c6c8cc;
             --accent: #0b6e7f;
             --accent-hover: #095b69;
             --accent-fill: #0b6e7f;
@@ -42,7 +42,7 @@
             --warn: #8a5a00;
             --warn-soft: #f6ecd7;
             --danger: #a4372a;
-            --nav-bg: rgba(246, 245, 241, 0.86);
+            --nav-bg: rgba(255, 255, 255, 0.86);
             --shadow: 0 1px 2px rgba(19, 32, 43, 0.04), 0 8px 24px rgba(19, 32, 43, 0.06);
             --shadow-lg: 0 2px 4px rgba(19, 32, 43, 0.05), 0 24px 48px rgba(19, 32, 43, 0.12);
 
@@ -224,7 +224,18 @@
         .hero-facts dt { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
         .hero-facts dd { margin-top: 4px; font-size: 15.5px; color: var(--ink); font-weight: 500; }
 
-        .hero-visual { display: flex; align-items: center; }
+        .hero-visual { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+        .hero-switch { order: 2; display: flex; gap: 6px; flex-wrap: wrap; }
+        .hero-switch button {
+            font: 500 12.5px var(--sans); letter-spacing: 0.02em; color: var(--muted);
+            background: transparent; border: 1px solid var(--line); border-radius: 999px;
+            padding: 7px 15px; cursor: pointer; transition: color 180ms, border-color 180ms, background 180ms;
+        }
+        .hero-switch button:hover { color: var(--ink); border-color: var(--line-strong); }
+        .hero-switch button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+        .hero-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .hero-shot[hidden] { display: none; }
+        .hero-shot img { display: block; width: 100%; height: auto; }
         .frame {
             width: 100%; overflow: hidden; background: var(--surface);
             border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
@@ -381,6 +392,234 @@
         .cookie-buttons { display: flex; gap: 8px; margin-top: 14px; }
         .cookie-buttons .btn { padding: 9px 14px; font-size: 14px; }
 
+
+        /* ---------- Dark band ---------- */
+        .band {
+            --band-bg: #0d1418;
+            --band-ink: #eef1f3;
+            --band-ink-2: #bac5cc;
+            --band-line: #2a363e;
+            --band-accent: #7fd0da;
+            background: var(--band-bg);
+            color: var(--band-ink-2);
+            border-top: none;
+        }
+        [data-theme="dark"] .band { --band-bg: #121a20; --band-line: #2f3c45; }
+        .band h2, .band h3, .band h4 { color: var(--band-ink); }
+        .band .eyebrow { color: var(--band-accent); }
+        .band .section-head p { color: var(--band-ink-2); }
+        .band .tech-item { border-top-color: var(--band-ink); }
+        .band .tech-item .label { color: var(--band-accent); }
+        .band .tech-item p { color: var(--band-ink-2); }
+        .band .trust { background: rgba(255, 255, 255, 0.035); border-color: var(--band-line); }
+        .band .trust-row + .trust-row { border-top-color: var(--band-line); }
+        .band .trust-row p { color: var(--band-ink-2); }
+        .band .io { border-top-color: var(--band-line); }
+        .band .io dt { color: var(--band-ink-2); }
+        .band .io dd { color: var(--band-ink); }
+        .band .pill-ok { background: rgba(108, 198, 209, 0.15); color: var(--band-accent); }
+        .band .pill-warn { background: rgba(255, 255, 255, 0.07); color: var(--band-ink-2); }
+
+        /* ---------- Dynamic band background ---------- */
+        .band { position: relative; overflow: hidden; isolation: isolate; }
+        .band > .container { position: relative; z-index: 1; }
+        /* Double helix, drawn once as an SVG tile and scrolled. A helix translated
+           along its own axis is indistinguishable from one rotating, so one tile
+           and a background-position animation give a seamless turn with no DOM
+           nodes, no canvas and no JS. */
+        .band::before {
+            content: ""; position: absolute; inset: -14% -10%; z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22260%22%20viewBox%3D%220%200%20320%20260%22%3E%3Cline%20x1%3D%22160.0%22%20y1%3D%22130.0%22%20x2%3D%22160.0%22%20y2%3D%22130.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.08%22%2F%3E%3Cline%20x1%3D%22150.0%22%20y1%3D%22148.7%22%20x2%3D%22150.0%22%20y2%3D%22111.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.27%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.086%22%2F%3E%3Cline%20x1%3D%22170.0%22%20y1%3D%22111.3%22%20x2%3D%22170.0%22%20y2%3D%22148.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.27%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.086%22%2F%3E%3Cline%20x1%3D%22180.0%22%20y1%3D%2293.3%22%20x2%3D%22180.0%22%20y2%3D%22166.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.47%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.104%22%2F%3E%3Cline%20x1%3D%22140.0%22%20y1%3D%22166.7%22%20x2%3D%22140.0%22%20y2%3D%2293.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.47%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.104%22%2F%3E%3Cline%20x1%3D%22190.0%22%20y1%3D%2276.7%22%20x2%3D%22190.0%22%20y2%3D%22183.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.132%22%2F%3E%3Cline%20x1%3D%22130.0%22%20y1%3D%22183.3%22%20x2%3D%22130.0%22%20y2%3D%2276.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.132%22%2F%3E%3Cline%20x1%3D%22200.0%22%20y1%3D%2262.1%22%20x2%3D%22200.0%22%20y2%3D%22197.9%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.23%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.171%22%2F%3E%3Cline%20x1%3D%22120.0%22%20y1%3D%22197.9%22%20x2%3D%22120.0%22%20y2%3D%2262.1%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.23%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.171%22%2F%3E%3Cline%20x1%3D%22210.0%22%20y1%3D%2250.2%22%20x2%3D%22210.0%22%20y2%3D%22209.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.218%22%2F%3E%3Cline%20x1%3D%22110.0%22%20y1%3D%22209.8%22%20x2%3D%22110.0%22%20y2%3D%2250.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%223.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.218%22%2F%3E%3Cline%20x1%3D%22220.0%22%20y1%3D%2241.3%22%20x2%3D%22220.0%22%20y2%3D%22218.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%224.36%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.271%22%2F%3E%3Cline%20x1%3D%22219.0%22%20y1%3D%2241.3%22%20x2%3D%22219.0%22%20y2%3D%22218.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.159%22%2F%3E%3Cline%20x1%3D%22100.0%22%20y1%3D%22218.7%22%20x2%3D%22100.0%22%20y2%3D%2241.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%224.36%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.271%22%2F%3E%3Cline%20x1%3D%2299.0%22%20y1%3D%22218.7%22%20x2%3D%2299.0%22%20y2%3D%2241.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.159%22%2F%3E%3Cline%20x1%3D%22230.0%22%20y1%3D%2235.8%22%20x2%3D%22230.0%22%20y2%3D%22224.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.02%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%22228.9%22%20y1%3D%2235.8%22%20x2%3D%22228.9%22%20y2%3D%22224.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.31%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.252%22%2F%3E%3Cline%20x1%3D%2290.0%22%20y1%3D%22224.2%22%20x2%3D%2290.0%22%20y2%3D%2235.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.02%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%2288.9%22%20y1%3D%22224.2%22%20x2%3D%2288.9%22%20y2%3D%2235.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.31%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.252%22%2F%3E%3Cline%20x1%3D%22240.0%22%20y1%3D%2234.0%22%20x2%3D%22240.0%22%20y2%3D%22226.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.39%22%2F%3E%3Cline%20x1%3D%22238.7%22%20y1%3D%2234.0%22%20x2%3D%22238.7%22%20y2%3D%22226.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.35%22%2F%3E%3Cline%20x1%3D%2280.0%22%20y1%3D%22226.0%22%20x2%3D%2280.0%22%20y2%3D%2234.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%225.7%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.39%22%2F%3E%3Cline%20x1%3D%2278.7%22%20y1%3D%22226.0%22%20x2%3D%2278.7%22%20y2%3D%2234.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.35%22%2F%3E%3Cline%20x1%3D%22250.0%22%20y1%3D%2235.8%22%20x2%3D%22250.0%22%20y2%3D%22224.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%226.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%3Cline%20x1%3D%22248.6%22%20y1%3D%2235.8%22%20x2%3D%22248.6%22%20y2%3D%22224.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.66%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.448%22%2F%3E%3Cline%20x1%3D%2270.0%22%20y1%3D%22224.2%22%20x2%3D%2270.0%22%20y2%3D%2235.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%226.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.45%22%2F%3E%3Cline%20x1%3D%2268.6%22%20y1%3D%22224.2%22%20x2%3D%2268.6%22%20y2%3D%2235.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.66%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.448%22%2F%3E%3Cline%20x1%3D%2260.0%22%20y1%3D%22218.7%22%20x2%3D%2260.0%22%20y2%3D%2241.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.04%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.509%22%2F%3E%3Cline%20x1%3D%2258.5%22%20y1%3D%22218.7%22%20x2%3D%2258.5%22%20y2%3D%2241.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.83%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.541%22%2F%3E%3Cline%20x1%3D%22260.0%22%20y1%3D%2241.3%22%20x2%3D%22260.0%22%20y2%3D%22218.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.04%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.509%22%2F%3E%3Cline%20x1%3D%22258.5%22%20y1%3D%2241.3%22%20x2%3D%22258.5%22%20y2%3D%22218.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.83%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.541%22%2F%3E%3Cline%20x1%3D%22270.0%22%20y1%3D%2250.2%22%20x2%3D%22270.0%22%20y2%3D%22209.8%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.562%22%2F%3E%3Cline%20x1%3D%22268.3%22%20y1%3D%2250.2%22%20x2%3D%22268.3%22%20y2%3D%22209.8%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.628%22%2F%3E%3Cline%20x1%3D%2250.0%22%20y1%3D%22209.8%22%20x2%3D%2250.0%22%20y2%3D%2250.2%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%227.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.562%22%2F%3E%3Cline%20x1%3D%2248.3%22%20y1%3D%22209.8%22%20x2%3D%2248.3%22%20y2%3D%2250.2%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%221.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.628%22%2F%3E%3Cline%20x1%3D%22280.0%22%20y1%3D%2262.1%22%20x2%3D%22280.0%22%20y2%3D%22197.9%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.17%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.609%22%2F%3E%3Cline%20x1%3D%22278.2%22%20y1%3D%2262.1%22%20x2%3D%22278.2%22%20y2%3D%22197.9%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.12%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.704%22%2F%3E%3Cline%20x1%3D%2240.0%22%20y1%3D%22197.9%22%20x2%3D%2240.0%22%20y2%3D%2262.1%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.17%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.609%22%2F%3E%3Cline%20x1%3D%2238.2%22%20y1%3D%22197.9%22%20x2%3D%2238.2%22%20y2%3D%2262.1%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.12%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.704%22%2F%3E%3Cline%20x1%3D%2230.0%22%20y1%3D%22183.3%22%20x2%3D%2230.0%22%20y2%3D%2276.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.61%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.648%22%2F%3E%3Cline%20x1%3D%2228.1%22%20y1%3D%22183.3%22%20x2%3D%2228.1%22%20y2%3D%2276.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.24%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.766%22%2F%3E%3Cline%20x1%3D%22290.0%22%20y1%3D%2276.7%22%20x2%3D%22290.0%22%20y2%3D%22183.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.61%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.648%22%2F%3E%3Cline%20x1%3D%22288.1%22%20y1%3D%2276.7%22%20x2%3D%22288.1%22%20y2%3D%22183.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.24%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.766%22%2F%3E%3Cline%20x1%3D%22300.0%22%20y1%3D%2293.3%22%20x2%3D%22300.0%22%20y2%3D%22166.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.676%22%2F%3E%3Cline%20x1%3D%22298.0%22%20y1%3D%2293.3%22%20x2%3D%22298.0%22%20y2%3D%22166.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.812%22%2F%3E%3Cline%20x1%3D%2220.0%22%20y1%3D%22166.7%22%20x2%3D%2220.0%22%20y2%3D%2293.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%228.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.676%22%2F%3E%3Cline%20x1%3D%2218.0%22%20y1%3D%22166.7%22%20x2%3D%2218.0%22%20y2%3D%2293.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.812%22%2F%3E%3Cline%20x1%3D%22310.0%22%20y1%3D%22111.3%22%20x2%3D%22310.0%22%20y2%3D%22148.7%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.694%22%2F%3E%3Cline%20x1%3D%22308.0%22%20y1%3D%22111.3%22%20x2%3D%22308.0%22%20y2%3D%22148.7%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.37%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.84%22%2F%3E%3Cline%20x1%3D%2210.0%22%20y1%3D%22148.7%22%20x2%3D%2210.0%22%20y2%3D%22111.3%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.694%22%2F%3E%3Cline%20x1%3D%228.0%22%20y1%3D%22148.7%22%20x2%3D%228.0%22%20y2%3D%22111.3%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.37%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.84%22%2F%3E%3Cline%20x1%3D%220.0%22%20y1%3D%22130.0%22%20x2%3D%220.0%22%20y2%3D%22130.0%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%229.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.7%22%2F%3E%3Cline%20x1%3D%22-2.0%22%20y1%3D%22130.0%22%20x2%3D%22-2.0%22%20y2%3D%22130.0%22%20stroke%3D%22%23d8f3f6%22%20stroke-width%3D%222.39%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3Cpolyline%20points%3D%220.0%2C130.0%205.0%2C139.4%2010.0%2C148.7%2015.0%2C157.9%2020.0%2C166.7%2025.0%2C175.3%2030.0%2C183.3%2035.0%2C190.9%2040.0%2C197.9%2045.0%2C204.2%2050.0%2C209.8%2055.0%2C214.7%2060.0%2C218.7%2065.0%2C221.9%2070.0%2C224.2%2075.0%2C225.5%2080.0%2C226.0%2085.0%2C225.5%2090.0%2C224.2%2095.0%2C221.9%20100.0%2C218.7%20105.0%2C214.7%20110.0%2C209.8%20115.0%2C204.2%20120.0%2C197.9%20125.0%2C190.9%20130.0%2C183.3%20135.0%2C175.3%20140.0%2C166.7%20145.0%2C157.9%20150.0%2C148.7%20155.0%2C139.4%20160.0%2C130.0%20165.0%2C120.6%20170.0%2C111.3%20175.0%2C102.1%20180.0%2C93.3%20185.0%2C84.7%20190.0%2C76.7%20195.0%2C69.1%20200.0%2C62.1%20205.0%2C55.8%20210.0%2C50.2%20215.0%2C45.3%20220.0%2C41.3%20225.0%2C38.1%20230.0%2C35.8%20235.0%2C34.5%20240.0%2C34.0%20245.0%2C34.5%20250.0%2C35.8%20255.0%2C38.1%20260.0%2C41.3%20265.0%2C45.3%20270.0%2C50.2%20275.0%2C55.8%20280.0%2C62.1%20285.0%2C69.1%20290.0%2C76.7%20295.0%2C84.7%20300.0%2C93.3%20305.0%2C102.1%20310.0%2C111.3%20315.0%2C120.6%20320.0%2C130.0%22%20fill%3D%22none%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.75%22%2F%3E%3Cpolyline%20points%3D%220.0%2C130.0%205.0%2C120.6%2010.0%2C111.3%2015.0%2C102.1%2020.0%2C93.3%2025.0%2C84.7%2030.0%2C76.7%2035.0%2C69.1%2040.0%2C62.1%2045.0%2C55.8%2050.0%2C50.2%2055.0%2C45.3%2060.0%2C41.3%2065.0%2C38.1%2070.0%2C35.8%2075.0%2C34.5%2080.0%2C34.0%2085.0%2C34.5%2090.0%2C35.8%2095.0%2C38.1%20100.0%2C41.3%20105.0%2C45.3%20110.0%2C50.2%20115.0%2C55.8%20120.0%2C62.1%20125.0%2C69.1%20130.0%2C76.7%20135.0%2C84.7%20140.0%2C93.3%20145.0%2C102.1%20150.0%2C111.3%20155.0%2C120.6%20160.0%2C130.0%20165.0%2C139.4%20170.0%2C148.7%20175.0%2C157.9%20180.0%2C166.7%20185.0%2C175.3%20190.0%2C183.3%20195.0%2C190.9%20200.0%2C197.9%20205.0%2C204.2%20210.0%2C209.8%20215.0%2C214.7%20220.0%2C218.7%20225.0%2C221.9%20230.0%2C224.2%20235.0%2C225.5%20240.0%2C226.0%20245.0%2C225.5%20250.0%2C224.2%20255.0%2C221.9%20260.0%2C218.7%20265.0%2C214.7%20270.0%2C209.8%20275.0%2C204.2%20280.0%2C197.9%20285.0%2C190.9%20290.0%2C183.3%20295.0%2C175.3%20300.0%2C166.7%20305.0%2C157.9%20310.0%2C148.7%20315.0%2C139.4%20320.0%2C130.0%22%20fill%3D%22none%22%20stroke%3D%22%236cc6d1%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.3%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: repeat-x; background-size: auto 38%; background-position: 0 30%;
+            opacity: 0.24; transform: rotate(-7deg);
+            /* fade it out before the text panels below, so nothing sits on top of it */
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 70%);
+            animation: band-helix 26s linear infinite;
+        }
+        @keyframes band-helix { to { background-position-x: -320px; } }
+        .band::after {
+            content: ""; position: absolute; inset: -10%; z-index: 0;
+            background:
+                radial-gradient(42% 52% at 20% 28%, rgba(108, 198, 209, 0.13), transparent 70%),
+                radial-gradient(38% 48% at 80% 74%, rgba(108, 198, 209, 0.10), transparent 70%);
+            animation: band-glow 28s ease-in-out infinite alternate;
+        }
+        @keyframes band-glow {
+            from { transform: translate3d(-2%, -1%, 0) scale(1); }
+            to   { transform: translate3d(2%, 1%, 0) scale(1.07); }
+        }
+
+        /* a single slow glow behind the hero screenshot */
+        .hero { position: relative; isolation: isolate; }
+        .hero::before {
+            content: ""; position: absolute; z-index: 0; pointer-events: none;
+            inset: 0 0 0 40%;
+            background: radial-gradient(50% 50% at 60% 45%, var(--accent-soft), transparent 70%);
+            opacity: 0.7; animation: hero-glow 22s ease-in-out infinite alternate;
+        }
+        .hero > .container { position: relative; z-index: 1; }
+        /* Fine hatched helix across the hero. Same tile-and-scroll trick as the band,
+           drawn in ink so it reads on the light background; inverted under the dark theme. */
+        .hero::after {
+            content: ""; position: absolute; inset: -12% -6%; z-index: 0; pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22264%22%20viewBox%3D%220%200%20320%20264%22%3E%3Cline%20x1%3D%22160.00%22%20y1%3D%22132.00%22%20x2%3D%22160.00%22%20y2%3D%22132.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.1%22%2F%3E%3Cline%20x1%3D%22156.36%22%20y1%3D%22139.13%22%20x2%3D%22156.36%22%20y2%3D%22124.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.101%22%2F%3E%3Cline%20x1%3D%22163.64%22%20y1%3D%22124.87%22%20x2%3D%22163.64%22%20y2%3D%22139.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.101%22%2F%3E%3Cline%20x1%3D%22167.27%22%20y1%3D%22117.77%22%20x2%3D%22167.27%22%20y2%3D%22146.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.102%22%2F%3E%3Cline%20x1%3D%22152.73%22%20y1%3D%22146.23%22%20x2%3D%22152.73%22%20y2%3D%22117.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.9%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.102%22%2F%3E%3Cline%20x1%3D%22170.91%22%20y1%3D%22110.74%22%20x2%3D%22170.91%22%20y2%3D%22153.26%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.91%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.105%22%2F%3E%3Cline%20x1%3D%22149.09%22%20y1%3D%22153.26%22%20x2%3D%22149.09%22%20y2%3D%22110.74%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.91%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.105%22%2F%3E%3Cline%20x1%3D%22174.55%22%20y1%3D%22103.83%22%20x2%3D%22174.55%22%20y2%3D%22160.17%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.92%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.109%22%2F%3E%3Cline%20x1%3D%22145.45%22%20y1%3D%22160.17%22%20x2%3D%22145.45%22%20y2%3D%22103.83%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.92%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.109%22%2F%3E%3Cline%20x1%3D%22178.18%22%20y1%3D%2297.05%22%20x2%3D%22178.18%22%20y2%3D%22166.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.115%22%2F%3E%3Cline%20x1%3D%22141.82%22%20y1%3D%22166.95%22%20x2%3D%22141.82%22%20y2%3D%2297.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.93%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.115%22%2F%3E%3Cline%20x1%3D%22181.82%22%20y1%3D%2290.46%22%20x2%3D%22181.82%22%20y2%3D%22173.54%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.94%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.121%22%2F%3E%3Cline%20x1%3D%22138.18%22%20y1%3D%22173.54%22%20x2%3D%22138.18%22%20y2%3D%2290.46%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.94%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.121%22%2F%3E%3Cline%20x1%3D%22185.45%22%20y1%3D%2284.08%22%20x2%3D%22185.45%22%20y2%3D%22179.92%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.96%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.128%22%2F%3E%3Cline%20x1%3D%22134.55%22%20y1%3D%22179.92%22%20x2%3D%22134.55%22%20y2%3D%2284.08%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.96%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.128%22%2F%3E%3Cline%20x1%3D%22189.09%22%20y1%3D%2277.94%22%20x2%3D%22189.09%22%20y2%3D%22186.06%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.97%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.137%22%2F%3E%3Cline%20x1%3D%22130.91%22%20y1%3D%22186.06%22%20x2%3D%22130.91%22%20y2%3D%2277.94%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.97%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.137%22%2F%3E%3Cline%20x1%3D%22192.73%22%20y1%3D%2272.07%22%20x2%3D%22192.73%22%20y2%3D%22191.93%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.146%22%2F%3E%3Cline%20x1%3D%22127.27%22%20y1%3D%22191.93%22%20x2%3D%22127.27%22%20y2%3D%2272.07%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%220.99%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.146%22%2F%3E%3Cline%20x1%3D%22196.36%22%20y1%3D%2266.51%22%20x2%3D%22196.36%22%20y2%3D%22197.49%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.01%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.156%22%2F%3E%3Cline%20x1%3D%22123.64%22%20y1%3D%22197.49%22%20x2%3D%22123.64%22%20y2%3D%2266.51%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.01%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.156%22%2F%3E%3Cline%20x1%3D%22120.00%22%20y1%3D%22202.71%22%20x2%3D%22120.00%22%20y2%3D%2261.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.03%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.167%22%2F%3E%3Cline%20x1%3D%22200.00%22%20y1%3D%2261.29%22%20x2%3D%22200.00%22%20y2%3D%22202.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.03%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.167%22%2F%3E%3Cline%20x1%3D%22203.64%22%20y1%3D%2256.43%22%20x2%3D%22203.64%22%20y2%3D%22207.57%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.06%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.179%22%2F%3E%3Cline%20x1%3D%22116.36%22%20y1%3D%22207.57%22%20x2%3D%22116.36%22%20y2%3D%2256.43%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.06%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.179%22%2F%3E%3Cline%20x1%3D%22207.27%22%20y1%3D%2251.95%22%20x2%3D%22207.27%22%20y2%3D%22212.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.08%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.192%22%2F%3E%3Cline%20x1%3D%22112.73%22%20y1%3D%22212.05%22%20x2%3D%22112.73%22%20y2%3D%2251.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.08%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.192%22%2F%3E%3Cline%20x1%3D%22210.91%22%20y1%3D%2247.87%22%20x2%3D%22210.91%22%20y2%3D%22216.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.11%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.206%22%2F%3E%3Cline%20x1%3D%22109.09%22%20y1%3D%22216.13%22%20x2%3D%22109.09%22%20y2%3D%2247.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.11%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.206%22%2F%3E%3Cline%20x1%3D%22214.55%22%20y1%3D%2244.23%22%20x2%3D%22214.55%22%20y2%3D%22219.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.22%22%2F%3E%3Cline%20x1%3D%22105.45%22%20y1%3D%22219.77%22%20x2%3D%22105.45%22%20y2%3D%2244.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.13%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.22%22%2F%3E%3Cline%20x1%3D%22218.18%22%20y1%3D%2241.04%22%20x2%3D%22218.18%22%20y2%3D%22222.96%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.16%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.234%22%2F%3E%3Cline%20x1%3D%22101.82%22%20y1%3D%22222.96%22%20x2%3D%22101.82%22%20y2%3D%2241.04%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.16%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.234%22%2F%3E%3Cline%20x1%3D%22221.82%22%20y1%3D%2238.31%22%20x2%3D%22221.82%22%20y2%3D%22225.69%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.19%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.25%22%2F%3E%3Cline%20x1%3D%2298.18%22%20y1%3D%22225.69%22%20x2%3D%2298.18%22%20y2%3D%2238.31%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.19%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.25%22%2F%3E%3Cline%20x1%3D%22225.45%22%20y1%3D%2236.05%22%20x2%3D%22225.45%22%20y2%3D%22227.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.22%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.265%22%2F%3E%3Cline%20x1%3D%2294.55%22%20y1%3D%22227.95%22%20x2%3D%2294.55%22%20y2%3D%2236.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.22%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.265%22%2F%3E%3Cline%20x1%3D%2290.91%22%20y1%3D%22229.71%22%20x2%3D%2290.91%22%20y2%3D%2234.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.281%22%2F%3E%3Cline%20x1%3D%22229.09%22%20y1%3D%2234.29%22%20x2%3D%22229.09%22%20y2%3D%22229.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.281%22%2F%3E%3Cline%20x1%3D%22232.73%22%20y1%3D%2233.02%22%20x2%3D%22232.73%22%20y2%3D%22230.98%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.29%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.297%22%2F%3E%3Cline%20x1%3D%2287.27%22%20y1%3D%22230.98%22%20x2%3D%2287.27%22%20y2%3D%2233.02%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.29%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.297%22%2F%3E%3Cline%20x1%3D%22236.36%22%20y1%3D%2232.25%22%20x2%3D%22236.36%22%20y2%3D%22231.75%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.314%22%2F%3E%3Cline%20x1%3D%2283.64%22%20y1%3D%22231.75%22%20x2%3D%2283.64%22%20y2%3D%2232.25%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.32%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.314%22%2F%3E%3Cline%20x1%3D%22240.00%22%20y1%3D%2232.00%22%20x2%3D%22240.00%22%20y2%3D%22232.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%2280.00%22%20y1%3D%22232.00%22%20x2%3D%2280.00%22%20y2%3D%2232.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.35%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.33%22%2F%3E%3Cline%20x1%3D%22243.64%22%20y1%3D%2232.25%22%20x2%3D%22243.64%22%20y2%3D%22231.75%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.346%22%2F%3E%3Cline%20x1%3D%2276.36%22%20y1%3D%22231.75%22%20x2%3D%2276.36%22%20y2%3D%2232.25%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.38%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.346%22%2F%3E%3Cline%20x1%3D%22247.27%22%20y1%3D%2233.02%22%20x2%3D%22247.27%22%20y2%3D%22230.98%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.41%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.363%22%2F%3E%3Cline%20x1%3D%2272.73%22%20y1%3D%22230.98%22%20x2%3D%2272.73%22%20y2%3D%2233.02%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.41%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.363%22%2F%3E%3Cline%20x1%3D%22250.91%22%20y1%3D%2234.29%22%20x2%3D%22250.91%22%20y2%3D%22229.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.379%22%2F%3E%3Cline%20x1%3D%2269.09%22%20y1%3D%22229.71%22%20x2%3D%2269.09%22%20y2%3D%2234.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.45%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.379%22%2F%3E%3Cline%20x1%3D%22254.55%22%20y1%3D%2236.05%22%20x2%3D%22254.55%22%20y2%3D%22227.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.395%22%2F%3E%3Cline%20x1%3D%2265.45%22%20y1%3D%22227.95%22%20x2%3D%2265.45%22%20y2%3D%2236.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.48%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.395%22%2F%3E%3Cline%20x1%3D%22258.18%22%20y1%3D%2238.31%22%20x2%3D%22258.18%22%20y2%3D%22225.69%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.51%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.41%22%2F%3E%3Cline%20x1%3D%2261.82%22%20y1%3D%22225.69%22%20x2%3D%2261.82%22%20y2%3D%2238.31%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.51%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.41%22%2F%3E%3Cline%20x1%3D%22261.82%22%20y1%3D%2241.04%22%20x2%3D%22261.82%22%20y2%3D%22222.96%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.54%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.426%22%2F%3E%3Cline%20x1%3D%2258.18%22%20y1%3D%22222.96%22%20x2%3D%2258.18%22%20y2%3D%2241.04%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.54%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.426%22%2F%3E%3Cline%20x1%3D%22265.45%22%20y1%3D%2244.23%22%20x2%3D%22265.45%22%20y2%3D%22219.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.57%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.44%22%2F%3E%3Cline%20x1%3D%2254.55%22%20y1%3D%22219.77%22%20x2%3D%2254.55%22%20y2%3D%2244.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.57%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.44%22%2F%3E%3Cline%20x1%3D%2250.91%22%20y1%3D%22216.13%22%20x2%3D%2250.91%22%20y2%3D%2247.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.59%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.454%22%2F%3E%3Cline%20x1%3D%22269.09%22%20y1%3D%2247.87%22%20x2%3D%22269.09%22%20y2%3D%22216.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.59%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.454%22%2F%3E%3Cline%20x1%3D%22272.73%22%20y1%3D%2251.95%22%20x2%3D%22272.73%22%20y2%3D%22212.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.62%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.468%22%2F%3E%3Cline%20x1%3D%2247.27%22%20y1%3D%22212.05%22%20x2%3D%2247.27%22%20y2%3D%2251.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.62%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.468%22%2F%3E%3Cline%20x1%3D%22276.36%22%20y1%3D%2256.43%22%20x2%3D%22276.36%22%20y2%3D%22207.57%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.481%22%2F%3E%3Cline%20x1%3D%2243.64%22%20y1%3D%22207.57%22%20x2%3D%2243.64%22%20y2%3D%2256.43%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.64%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.481%22%2F%3E%3Cline%20x1%3D%22280.00%22%20y1%3D%2261.29%22%20x2%3D%22280.00%22%20y2%3D%22202.71%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.67%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.493%22%2F%3E%3Cline%20x1%3D%2240.00%22%20y1%3D%22202.71%22%20x2%3D%2240.00%22%20y2%3D%2261.29%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.67%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.493%22%2F%3E%3Cline%20x1%3D%22283.64%22%20y1%3D%2266.51%22%20x2%3D%22283.64%22%20y2%3D%22197.49%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.69%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.504%22%2F%3E%3Cline%20x1%3D%2236.36%22%20y1%3D%22197.49%22%20x2%3D%2236.36%22%20y2%3D%2266.51%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.69%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.504%22%2F%3E%3Cline%20x1%3D%22287.27%22%20y1%3D%2272.07%22%20x2%3D%22287.27%22%20y2%3D%22191.93%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.71%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.514%22%2F%3E%3Cline%20x1%3D%2232.73%22%20y1%3D%22191.93%22%20x2%3D%2232.73%22%20y2%3D%2272.07%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.71%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.514%22%2F%3E%3Cline%20x1%3D%2229.09%22%20y1%3D%22186.06%22%20x2%3D%2229.09%22%20y2%3D%2277.94%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.73%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.523%22%2F%3E%3Cline%20x1%3D%22290.91%22%20y1%3D%2277.94%22%20x2%3D%22290.91%22%20y2%3D%22186.06%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.73%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.523%22%2F%3E%3Cline%20x1%3D%22294.55%22%20y1%3D%2284.08%22%20x2%3D%22294.55%22%20y2%3D%22179.92%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.74%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.532%22%2F%3E%3Cline%20x1%3D%2225.45%22%20y1%3D%22179.92%22%20x2%3D%2225.45%22%20y2%3D%2284.08%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.74%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.532%22%2F%3E%3Cline%20x1%3D%22298.18%22%20y1%3D%2290.46%22%20x2%3D%22298.18%22%20y2%3D%22173.54%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.539%22%2F%3E%3Cline%20x1%3D%2221.82%22%20y1%3D%22173.54%22%20x2%3D%2221.82%22%20y2%3D%2290.46%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.76%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.539%22%2F%3E%3Cline%20x1%3D%2218.18%22%20y1%3D%22166.95%22%20x2%3D%2218.18%22%20y2%3D%2297.05%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.77%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.545%22%2F%3E%3Cline%20x1%3D%22301.82%22%20y1%3D%2297.05%22%20x2%3D%22301.82%22%20y2%3D%22166.95%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.77%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.545%22%2F%3E%3Cline%20x1%3D%2214.55%22%20y1%3D%22160.17%22%20x2%3D%2214.55%22%20y2%3D%22103.83%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.78%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.551%22%2F%3E%3Cline%20x1%3D%22305.45%22%20y1%3D%22103.83%22%20x2%3D%22305.45%22%20y2%3D%22160.17%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.78%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.551%22%2F%3E%3Cline%20x1%3D%22309.09%22%20y1%3D%22110.74%22%20x2%3D%22309.09%22%20y2%3D%22153.26%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.555%22%2F%3E%3Cline%20x1%3D%2210.91%22%20y1%3D%22153.26%22%20x2%3D%2210.91%22%20y2%3D%22110.74%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.79%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.555%22%2F%3E%3Cline%20x1%3D%227.27%22%20y1%3D%22146.23%22%20x2%3D%227.27%22%20y2%3D%22117.77%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.558%22%2F%3E%3Cline%20x1%3D%22312.73%22%20y1%3D%22117.77%22%20x2%3D%22312.73%22%20y2%3D%22146.23%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.558%22%2F%3E%3Cline%20x1%3D%223.64%22%20y1%3D%22139.13%22%20x2%3D%223.64%22%20y2%3D%22124.87%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.559%22%2F%3E%3Cline%20x1%3D%22316.36%22%20y1%3D%22124.87%22%20x2%3D%22316.36%22%20y2%3D%22139.13%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.559%22%2F%3E%3Cline%20x1%3D%220.00%22%20y1%3D%22132.00%22%20x2%3D%220.00%22%20y2%3D%22132.00%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.56%22%2F%3E%3Cpolyline%20points%3D%220.00%2C132.00%203.64%2C139.13%207.27%2C146.23%2010.91%2C153.26%2014.55%2C160.17%2018.18%2C166.95%2021.82%2C173.54%2025.45%2C179.92%2029.09%2C186.06%2032.73%2C191.93%2036.36%2C197.49%2040.00%2C202.71%2043.64%2C207.57%2047.27%2C212.05%2050.91%2C216.13%2054.55%2C219.77%2058.18%2C222.96%2061.82%2C225.69%2065.45%2C227.95%2069.09%2C229.71%2072.73%2C230.98%2076.36%2C231.75%2080.00%2C232.00%2083.64%2C231.75%2087.27%2C230.98%2090.91%2C229.71%2094.55%2C227.95%2098.18%2C225.69%20101.82%2C222.96%20105.45%2C219.77%20109.09%2C216.13%20112.73%2C212.05%20116.36%2C207.57%20120.00%2C202.71%20123.64%2C197.49%20127.27%2C191.93%20130.91%2C186.06%20134.55%2C179.92%20138.18%2C173.54%20141.82%2C166.95%20145.45%2C160.17%20149.09%2C153.26%20152.73%2C146.23%20156.36%2C139.13%20160.00%2C132.00%20163.64%2C124.87%20167.27%2C117.77%20170.91%2C110.74%20174.55%2C103.83%20178.18%2C97.05%20181.82%2C90.46%20185.45%2C84.08%20189.09%2C77.94%20192.73%2C72.07%20196.36%2C66.51%20200.00%2C61.29%20203.64%2C56.43%20207.27%2C51.95%20210.91%2C47.87%20214.55%2C44.23%20218.18%2C41.04%20221.82%2C38.31%20225.45%2C36.05%20229.09%2C34.29%20232.73%2C33.02%20236.36%2C32.25%20240.00%2C32.00%20243.64%2C32.25%20247.27%2C33.02%20250.91%2C34.29%20254.55%2C36.05%20258.18%2C38.31%20261.82%2C41.04%20265.45%2C44.23%20269.09%2C47.87%20272.73%2C51.95%20276.36%2C56.43%20280.00%2C61.29%20283.64%2C66.51%20287.27%2C72.07%20290.91%2C77.94%20294.55%2C84.08%20298.18%2C90.46%20301.82%2C97.05%20305.45%2C103.83%20309.09%2C110.74%20312.73%2C117.77%20316.36%2C124.87%20320.00%2C132.00%22%20fill%3D%22none%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.1%22%20opacity%3D%220.42%22%2F%3E%3Cpolyline%20points%3D%220.00%2C132.00%203.64%2C124.87%207.27%2C117.77%2010.91%2C110.74%2014.55%2C103.83%2018.18%2C97.05%2021.82%2C90.46%2025.45%2C84.08%2029.09%2C77.94%2032.73%2C72.07%2036.36%2C66.51%2040.00%2C61.29%2043.64%2C56.43%2047.27%2C51.95%2050.91%2C47.87%2054.55%2C44.23%2058.18%2C41.04%2061.82%2C38.31%2065.45%2C36.05%2069.09%2C34.29%2072.73%2C33.02%2076.36%2C32.25%2080.00%2C32.00%2083.64%2C32.25%2087.27%2C33.02%2090.91%2C34.29%2094.55%2C36.05%2098.18%2C38.31%20101.82%2C41.04%20105.45%2C44.23%20109.09%2C47.87%20112.73%2C51.95%20116.36%2C56.43%20120.00%2C61.29%20123.64%2C66.51%20127.27%2C72.07%20130.91%2C77.94%20134.55%2C84.08%20138.18%2C90.46%20141.82%2C97.05%20145.45%2C103.83%20149.09%2C110.74%20152.73%2C117.77%20156.36%2C124.87%20160.00%2C132.00%20163.64%2C139.13%20167.27%2C146.23%20170.91%2C153.26%20174.55%2C160.17%20178.18%2C166.95%20181.82%2C173.54%20185.45%2C179.92%20189.09%2C186.06%20192.73%2C191.93%20196.36%2C197.49%20200.00%2C202.71%20203.64%2C207.57%20207.27%2C212.05%20210.91%2C216.13%20214.55%2C219.77%20218.18%2C222.96%20221.82%2C225.69%20225.45%2C227.95%20229.09%2C229.71%20232.73%2C230.98%20236.36%2C231.75%20240.00%2C232.00%20243.64%2C231.75%20247.27%2C230.98%20250.91%2C229.71%20254.55%2C227.95%20258.18%2C225.69%20261.82%2C222.96%20265.45%2C219.77%20269.09%2C216.13%20272.73%2C212.05%20276.36%2C207.57%20280.00%2C202.71%20283.64%2C197.49%20287.27%2C191.93%20290.91%2C186.06%20294.55%2C179.92%20298.18%2C173.54%20301.82%2C166.95%20305.45%2C160.17%20309.09%2C153.26%20312.73%2C146.23%20316.36%2C139.13%20320.00%2C132.00%22%20fill%3D%22none%22%20stroke%3D%22%2313202b%22%20stroke-width%3D%221.1%22%20opacity%3D%220.2%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: repeat-x; background-size: auto 58%; background-position: 0 48%;
+            opacity: 0.5; transform: rotate(-10deg);
+            /* keep it clear of the headline column; it runs across the right of the hero */
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 62%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, #000 62%, #000 100%);
+            animation: hero-helix 34s linear infinite;
+        }
+        [data-theme="dark"] .hero::after { filter: invert(1); opacity: 0.26; }
+        @keyframes hero-helix { to { background-position-x: -320px; } }
+        @keyframes hero-glow {
+            from { transform: translate3d(-3%, 2%, 0) scale(1); }
+            to   { transform: translate3d(3%, -2%, 0) scale(1.12); }
+        }
+
+        /* ---------- Clinical path: a case moving through the tools ---------- */
+        .path-wrap { margin-bottom: 80px; }
+        .path-svg { width: 100%; height: auto; overflow: visible; display: block; }
+
+        .path-track { stroke: var(--band-line); stroke-width: 1.5; }
+        .path-track-live {
+            stroke: var(--band-accent); stroke-width: 1.5; opacity: 0.5;
+            stroke-dasharray: 3 10; stroke-linecap: round;
+            animation: path-dash 14s linear infinite;
+        }
+        @keyframes path-dash { to { stroke-dashoffset: -130; } }
+        .path-cap { fill: var(--band-line); }
+        .path-arrow { fill: var(--band-line); }
+        .path-end { fill: var(--band-ink-2); font: 500 10.5px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; }
+
+        .path-pulse-g { transform-box: view-box; animation: path-travel 9s linear infinite; }
+        @keyframes path-travel { from { transform: translateX(0); } to { transform: translateX(880px); } }
+        .path-pulse { fill: var(--band-accent); }
+
+        .path-riser { stroke: var(--band-line); stroke-width: 1.5; }
+        .path-node  { fill: var(--band-bg); stroke: var(--band-line); stroke-width: 2; }
+        .path-stage { fill: var(--band-ink-2); font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; text-anchor: middle; }
+        .path-tool  { fill: var(--band-ink-2); font: 500 16px var(--sans); text-anchor: middle; }
+
+        .path-halo {
+            fill: none; stroke: var(--band-accent); stroke-width: 1.5; opacity: 0;
+            transform-box: fill-box; transform-origin: center;
+            animation: path-halo 9s ease-in-out infinite;
+        }
+        @keyframes path-halo {
+            0%, 21%   { opacity: 0;    transform: scale(0.7); }
+            24%       { opacity: 0.85; transform: scale(1); }
+            42%       { opacity: 0.85; transform: scale(1); }
+            45%, 100% { opacity: 0;    transform: scale(1.7); }
+        }
+        .path-g .path-riser, .path-g .path-node, .path-g .path-tool {
+            animation: path-lit 9s ease-in-out infinite;
+        }
+        .path-g .path-stage { animation: path-lit-stage 9s ease-in-out infinite; }
+        @keyframes path-lit-stage {
+            0%, 21%   { fill: var(--band-ink-2); }
+            24%, 42%  { fill: var(--band-accent); }
+            45%, 100% { fill: var(--band-ink-2); }
+        }
+        @keyframes path-lit {
+            0%, 21%   { stroke: var(--band-line); fill: var(--band-ink-2); }
+            24%, 42%  { stroke: var(--band-accent); fill: var(--band-ink); }
+            45%, 100% { stroke: var(--band-line); fill: var(--band-ink-2); }
+        }
+        .path-g .path-node { animation-name: path-lit-node; }
+        @keyframes path-lit-node {
+            0%, 21%   { stroke: var(--band-line); }
+            24%, 42%  { stroke: var(--band-accent); }
+            45%, 100% { stroke: var(--band-line); }
+        }
+        .path-g--2 .path-halo, .path-g--2 .path-riser, .path-g--2 .path-node,
+        .path-g--2 .path-stage, .path-g--2 .path-tool { animation-delay: 2.25s; }
+        .path-g--3 .path-halo, .path-g--3 .path-riser, .path-g--3 .path-node,
+        .path-g--3 .path-stage, .path-g--3 .path-tool { animation-delay: 4.5s; }
+
+        .path-steps { display: none; list-style: none; }
+        .path-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 14px; padding: 15px 0; }
+        .path-step + .path-step { border-top: 1px solid var(--band-line); }
+        .path-step-dot {
+            grid-row: 1 / span 2; width: 11px; height: 11px; margin-top: 7px; border-radius: 50%;
+            border: 2px solid var(--band-line); animation: step-dot 9s ease-in-out infinite;
+        }
+        @keyframes step-dot {
+            0%, 21%   { border-color: var(--band-line); box-shadow: none; }
+            24%, 42%  { border-color: var(--band-accent); box-shadow: 0 0 0 5px rgba(108, 198, 209, 0.16); }
+            45%, 100% { border-color: var(--band-line); box-shadow: none; }
+        }
+        .path-step-stage {
+            font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase;
+            color: var(--band-ink-2); animation: step-stage 9s ease-in-out infinite;
+        }
+        @keyframes step-stage {
+            0%, 21%   { color: var(--band-ink-2); }
+            24%, 42%  { color: var(--band-accent); }
+            45%, 100% { color: var(--band-ink-2); }
+        }
+        .path-step-tool { font: 500 17px var(--sans); color: var(--band-ink-2); animation: step-tool 9s ease-in-out infinite; }
+        @keyframes step-tool {
+            0%, 21%   { color: var(--band-ink-2); }
+            24%, 42%  { color: var(--band-ink); }
+            45%, 100% { color: var(--band-ink-2); }
+        }
+        .path-step--2 .path-step-dot, .path-step--2 .path-step-stage, .path-step--2 .path-step-tool { animation-delay: 2.25s; }
+        .path-step--3 .path-step-dot, .path-step--3 .path-step-stage, .path-step--3 .path-step-tool { animation-delay: 4.5s; }
+
+        /* Once JS runs, the cycle is driven by a class instead of keyframes, so
+           hovering or focusing a step can pin it. Without JS the keyframes above
+           still run, so the diagram works either way. */
+        .js-path .path-g .path-riser, .js-path .path-g .path-node,
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool,
+        .js-path .path-halo, .js-path .path-cap-item,
+        .js-path .path-step-dot, .js-path .path-step-stage, .js-path .path-step-tool { animation: none; }
+
+        .js-path .path-halo { opacity: 0; transform: scale(0.75); transition: opacity 300ms, transform 300ms; }
+        .js-path .path-cap-item { opacity: 0; transform: translateY(8px); transition: opacity 300ms, transform 300ms; pointer-events: none; }
+        .js-path .path-g .path-riser, .js-path .path-g .path-node { stroke: var(--band-line); transition: stroke 300ms; }
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool { fill: var(--band-ink-2); transition: fill 300ms; }
+        .js-path .path-g { cursor: pointer; }
+        .js-path .path-g:focus-visible .path-node { outline: none; stroke: var(--band-accent); }
+        .js-path .path-g:focus-visible { outline: 2px solid var(--band-accent); outline-offset: 4px; border-radius: 4px; }
+
+        .js-path .path-g.is-on .path-halo { opacity: 0.85; transform: scale(1); }
+        .js-path .path-g.is-on .path-riser, .js-path .path-g.is-on .path-node { stroke: var(--band-accent); }
+        .js-path .path-g.is-on .path-stage { fill: var(--band-accent); }
+        .js-path .path-g.is-on .path-tool { fill: var(--band-ink); }
+        .js-path .path-cap-item.is-on { opacity: 1; transform: none; pointer-events: auto; }
+
+        .js-path .path-step { cursor: pointer; }
+        .js-path .path-step-dot { border-color: var(--band-line); box-shadow: none; transition: border-color 300ms, box-shadow 300ms; }
+        .js-path .path-step-stage, .js-path .path-step-tool { transition: color 300ms; }
+        .js-path .path-step-stage { color: var(--band-ink-2); }
+        .js-path .path-step-tool { color: var(--band-ink-2); }
+        .js-path .path-step.is-on .path-step-dot { border-color: var(--band-accent); box-shadow: 0 0 0 5px rgba(127, 208, 218, 0.16); }
+        .js-path .path-step.is-on .path-step-stage { color: var(--band-accent); }
+        .js-path .path-step.is-on .path-step-tool { color: var(--band-ink); }
+
+        .path-caps { position: relative; min-height: 190px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--band-line); }
+        .path-cap-item { position: absolute; left: 0; right: 0; top: 32px; opacity: 0; animation: path-capfade 9s ease-in-out infinite; }
+        .path-cap-item--2 { animation-delay: 2.25s; }
+        .path-cap-item--3 { animation-delay: 4.5s; }
+        @keyframes path-capfade {
+            0%, 21%   { opacity: 0; transform: translateY(8px); }
+            24%, 42%  { opacity: 1; transform: none; }
+            45%, 100% { opacity: 0; transform: translateY(-8px); }
+        }
+        .path-cap-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+        .path-cap-item .product-tag { color: var(--band-accent); }
+        .path-cap-item h3 { margin-top: 10px; font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; }
+        .path-cap-item > .path-cap-grid > div > p { margin-top: 12px; font-size: 16.5px; color: var(--band-ink-2); }
+        .path-cap-item .io { margin: 0; border-top: none; padding-top: 0; }
+
+        /* ---------- Scroll reveal (only when JS is on) ---------- */
+        .js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 620ms ease-out, transform 620ms ease-out; }
+        .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+        .js-reveal [data-reveal-delay="1"] { transition-delay: 90ms; }
+        .js-reveal [data-reveal-delay="2"] { transition-delay: 180ms; }
+
         /* ---------- Responsive ---------- */
         @media (max-width: 1080px) {
             .hero-grid { grid-template-columns: 1fr; gap: 56px; }
@@ -388,9 +627,13 @@
             .product-grid { grid-template-columns: 1fr; max-width: 640px; }
             .tech-grid { grid-template-columns: 1fr; gap: 36px; max-width: 640px; }
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .path-cap-grid { grid-template-columns: 1fr; gap: 20px; }
+            .path-caps { min-height: 260px; }
         }
         @media (max-width: 900px) {
             :root { --section: 80px; }
+            .path-svg { display: none; }
+            .path-steps { display: block; }
             .mobile-menu-btn { display: grid; }
             .nav-links {
                 position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
@@ -422,12 +665,28 @@
             .product-body { padding: 22px; }
             .focus-list li { grid-template-columns: 1fr; gap: 4px; }
             .form-card { padding: 24px; }
+            .path-cap-item h3 { font-size: 24px; }
+            .path-caps { min-height: 300px; }
+            .hero::before { inset: 40% 0 0 0; }
             .footer-cols { grid-template-columns: 1fr; gap: 32px; }
             .cookie-banner { left: 12px; right: 12px; bottom: 12px; max-width: none; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
+            /* With the animations off, show the diagram and all three captions at rest. */
+            .path-track-live { opacity: 0.35; }
+            .path-halo { opacity: 0.45; }
+            .path-node { stroke: var(--band-accent); }
+            .path-riser { stroke: var(--band-accent); }
+            .path-tool { fill: var(--band-ink); }
+            .path-step-dot { border-color: var(--band-accent); }
+            .path-step-stage { color: var(--band-accent); }
+            .path-step-tool { color: var(--band-ink); }
+            .path-caps { min-height: 0; }
+            .path-cap-item { position: static; opacity: 1; transform: none; }
+            .path-cap-item + .path-cap-item { margin-top: 36px; }
+            .js-reveal [data-reveal] { opacity: 1; transform: none; }
         }
     </style>
 </head>
@@ -477,22 +736,34 @@
             <div class="container hero-grid">
                 <div>
                     <span class="eyebrow">Clinical genomics software</span>
-                    <h1>Phenotype-first tools for <em>clinical genetics</em>.</h1>
-                    <p class="hero-lead">Decision-support software that starts from the patient's phenotype: severity scoring, literature evidence and fetal genetic triage, all coded in the Human Phenotype Ontology.</p>
+                    <h1>Decision support for <em>clinical genetics</em>.</h1>
+                    <p class="hero-lead">Severity scoring, literature evidence and fetal genetic triage. Each tool covers one step between a patient's findings and a decision a clinician can check.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="btn btn-primary">Request access</a>
                         <a href="#products" class="btn btn-secondary">See the tools</a>
                     </div>
                     <dl class="hero-facts">
-                        <div><dt>Ontology</dt><dd>HPO</dd></div>
                         <div><dt>Tools</dt><dd>3</dd></div>
                         <div><dt>Based in</dt><dd>Sydney, Australia</dd></div>
                     </dl>
                 </div>
                 <div class="hero-visual">
+                    <div class="hero-switch" role="tablist" aria-label="Choose a tool to preview">
+                        <button type="button" role="tab" id="tab-severity" aria-controls="shot-severity" aria-selected="true">OntoSeverity Score</button>
+                        <button type="button" role="tab" id="tab-finder" aria-controls="shot-finder" aria-selected="false" tabindex="-1">Association Finder</button>
+                        <button type="button" role="tab" id="tab-fetal" aria-controls="shot-fetal" aria-selected="false" tabindex="-1">Fetal Genetic Triage</button>
+                    </div>
                     <figure class="frame">
-                        <div class="frame-bar"><i></i><i></i><i></i><span>severity.algorome.com</span></div>
-                        <img src="assets/screen-severity-hero.webp" alt="OntoSeverity Score result: three HPO terms scored 61.0 out of 100, labelled Severe, with each term's contribution" width="960" height="600" loading="eager">
+                        <div class="frame-bar"><i></i><i></i><i></i><span id="hero-host">severity.algorome.com</span></div>
+                        <div class="hero-shot" id="shot-severity" role="tabpanel" aria-labelledby="tab-severity">
+                            <img src="assets/screen-severity-hero.webp" alt="OntoSeverity Score result: three HPO terms scored 61.0 out of 100, labelled Severe, with each term's contribution" width="960" height="600" loading="eager">
+                        </div>
+                        <div class="hero-shot" id="shot-finder" role="tabpanel" aria-labelledby="tab-finder" hidden>
+                            <img src="assets/screen-finder-hero.webp" alt="Association Finder: a literature analysis being started for a gene, disease or HPO term" width="812" height="507" loading="lazy">
+                        </div>
+                        <div class="hero-shot" id="shot-fetal" role="tabpanel" aria-labelledby="tab-fetal" hidden>
+                            <img src="assets/screen-fetal-hero.webp" alt="Fetal Genetic Triage: an imaging report turned into coded phenotype, a monogenic likelihood and a suggested test" width="920" height="575" loading="lazy">
+                        </div>
                     </figure>
                 </div>
             </div>
@@ -513,11 +784,11 @@
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Products</span>
-                    <h2>Three tools, one shared <em>ontology</em>.</h2>
-                    <p>Each tool reads and writes Human Phenotype Ontology terms, so results from one can feed the next.</p>
+                    <h2>Three tools, one <em>clinical path</em>.</h2>
+                    <p>Each tool takes one step of a case. All three work in Human Phenotype Ontology terms, so the result of one can be the input to the next.</p>
                 </div>
 
-                <div class="product-grid">
+                <div class="product-grid" data-reveal>
                     <article class="product-card">
                         <div class="product-preview">
                             <img src="assets/screen-severity-card.webp" alt="OntoSeverity Score result: 61.0 out of 100, Severe, for three HPO terms" width="1440" height="900" loading="lazy">
@@ -571,7 +842,7 @@
         </section>
 
         <!-- ==================== TECHNOLOGY ==================== -->
-        <section id="technology" class="section">
+        <section id="technology" class="section band">
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Technology</span>
@@ -579,7 +850,97 @@
                     <p>Built for precision and reproducibility.</p>
                 </div>
 
-                <div class="tech-grid">
+                <div class="path-wrap" data-reveal>
+                    <svg class="path-svg" viewBox="0 0 1000 180" role="img" aria-labelledby="path-t path-d">
+                        <title id="path-t">How a case moves through the tools</title>
+                        <desc id="path-d">A patient case runs left to right through three steps. Fetal Genetic Triage turns an imaging report into structured findings, OntoSeverity Score grades how severe they are, and Association Finder pulls the published evidence behind them. The result is a decision a clinician can check. Further tools are added as further steps on the same path.</desc>
+
+                        <line class="path-track" x1="60" y1="70" x2="940" y2="70"/>
+                        <line class="path-track-live" x1="60" y1="70" x2="940" y2="70"/>
+                        <circle class="path-cap" cx="60" cy="70" r="4"/>
+                        <polygon class="path-arrow" points="934,64 948,70 934,76"/>
+
+                        <text class="path-end" x="60" y="44" text-anchor="start">A patient case</text>
+                        <text class="path-end" x="948" y="44" text-anchor="end">A decision a clinician can check</text>
+
+                        <g class="path-pulse-g"><circle class="path-pulse" cx="60" cy="70" r="5"/></g>
+
+                            <g class="path-g path-g--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage">
+                                <line class="path-riser" x1="280" y1="84" x2="280" y2="112"/>
+                                <circle class="path-hit" cx="280" cy="70" r="34" fill="transparent"/>
+                                <circle class="path-halo" cx="280" cy="70" r="18"/>
+                                <circle class="path-node" cx="280" cy="70" r="8"/>
+                                <text class="path-stage" x="280" y="132">Findings</text>
+                                <text class="path-tool" x="280" y="158">Fetal Genetic Triage</text>
+                            </g>
+                            <g class="path-g path-g--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score">
+                                <line class="path-riser" x1="500" y1="84" x2="500" y2="112"/>
+                                <circle class="path-hit" cx="500" cy="70" r="34" fill="transparent"/>
+                                <circle class="path-halo" cx="500" cy="70" r="18"/>
+                                <circle class="path-node" cx="500" cy="70" r="8"/>
+                                <text class="path-stage" x="500" y="132">Severity</text>
+                                <text class="path-tool" x="500" y="158">OntoSeverity Score</text>
+                            </g>
+                            <g class="path-g path-g--3" role="button" tabindex="0" aria-label="Show Association Finder">
+                                <line class="path-riser" x1="720" y1="84" x2="720" y2="112"/>
+                                <circle class="path-hit" cx="720" cy="70" r="34" fill="transparent"/>
+                                <circle class="path-halo" cx="720" cy="70" r="18"/>
+                                <circle class="path-node" cx="720" cy="70" r="8"/>
+                                <text class="path-stage" x="720" y="132">Evidence</text>
+                                <text class="path-tool" x="720" y="158">Association Finder</text>
+                            </g>
+                    </svg>
+
+                    <ol class="path-steps">
+                        <li class="path-step path-step--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
+                        <li class="path-step path-step--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">OntoSeverity Score</span></li>
+                        <li class="path-step path-step--3" role="button" tabindex="0" aria-label="Show Association Finder"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
+                    </ol>
+
+                    <div class="path-caps">
+                        <figure class="path-cap-item path-cap-item--1">
+                            <div class="path-cap-grid">
+                                <div>
+                                    <span class="product-tag">Prenatal</span>
+                                    <h3>Fetal Genetic Triage</h3>
+                                    <p>Reads a fetal ultrasound or MRI report and codes what it describes into structured findings.</p>
+                                </div>
+                                <dl class="io">
+                                    <dt>In</dt><dd>Imaging report text</dd>
+                                    <dt>Out</dt><dd>HPO terms, likelihood and a suggested genetic test</dd>
+                                </dl>
+                            </div>
+                        </figure>
+                        <figure class="path-cap-item path-cap-item--2">
+                            <div class="path-cap-grid">
+                                <div>
+                                    <span class="product-tag">Severity</span>
+                                    <h3>OntoSeverity Score</h3>
+                                    <p>Grades how severe the recorded presentation is, for a single case or a batch dataset.</p>
+                                </div>
+                                <dl class="io">
+                                    <dt>In</dt><dd>HPO terms</dd>
+                                    <dt>Out</dt><dd>Score from 0 to 100 and a label from Mild to Profound</dd>
+                                </dl>
+                            </div>
+                        </figure>
+                        <figure class="path-cap-item path-cap-item--3">
+                            <div class="path-cap-grid">
+                                <div>
+                                    <span class="product-tag">Literature</span>
+                                    <h3>Association Finder</h3>
+                                    <p>Searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one.</p>
+                                </div>
+                                <dl class="io">
+                                    <dt>In</dt><dd>Gene, disease or HPO term</dd>
+                                    <dt>Out</dt><dd>Associations with the papers that support them</dd>
+                                </dl>
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="tech-grid" data-reveal>
                     <div class="tech-item">
                         <div class="label">Genomics</div>
                         <h3>Deep Sequencing</h3>
@@ -597,7 +958,7 @@
                     </div>
                 </div>
 
-                <div class="trust">
+                <div class="trust" data-reveal>
                     <div class="trust-row">
                         <h4>Data Sovereignty</h4>
                         <p>Data is processed locally within region-specific enclaves to ensure compliance with national health data laws.</p>
@@ -624,15 +985,15 @@
                     <span class="eyebrow">About</span>
                     <h2>About Algorome.</h2>
                 </div>
-                <div class="about-text">
+                <div class="about-text" data-reveal>
                     <p>Algorome builds decision-support software for clinical genetics that starts from the patient's phenotype.</p>
-                    <p>Clinical genetics already has a shared vocabulary for describing patients: the Human Phenotype Ontology. Our tools work in that vocabulary from end to end, so the terms a clinician records are the terms the software reasons about, and the terms it hands back.</p>
+                    <p>A case runs through the same steps whoever is working it: describe what was found, judge how severe it is, check what the published evidence says, decide what to order next. We build software for those steps, one at a time.</p>
                     <p>There are three of them. OntoSeverity Score rates how severe a presentation is from its HPO terms. Association Finder searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one. Fetal Genetic Triage reads an imaging report, codes the findings in HPO and estimates the chance of a single-gene cause.</p>
 
                     <h3>How we build it</h3>
                     <p>The three tools share one vocabulary and one rule about what a result has to show.</p>
                     <ul class="focus-list">
-                        <li><strong>One vocabulary</strong><span>Every input and output is expressed in Human Phenotype Ontology terms, so the result of one tool can be the input to the next without translation.</span></li>
+                        <li><strong>One path</strong><span>Each tool covers a step of the same case. The three built so far all work in Human Phenotype Ontology terms, so the result of one can be the input to the next without translation.</span></li>
                         <li><strong>Checkable evidence</strong><span>Each result shows what it was built from: the terms that contributed to a score, the papers behind an association, the reasoning behind a suggested test.</span></li>
                         <li><strong>A clinician in the loop</strong><span>These are decision-support tools. A clinician reviews every result before it informs care.</span></li>
                     </ul>
@@ -657,7 +1018,7 @@
                 </div>
 
                 <!-- Contact form (AJAX via FormSubmit.co) -->
-                <div class="form-card" id="contact-form-wrapper">
+                <div class="form-card" id="contact-form-wrapper" data-reveal>
                     <div class="form-group">
                         <label for="contact-name">Institution or name</label>
                         <input type="text" id="contact-name" placeholder="e.g. Garvan Institute" required>
@@ -686,7 +1047,7 @@
                         <img src="assets/logo-mark.png" alt="" width="30" height="30" style="width:30px;height:30px">
                         <span>Algorome</span>
                     </a>
-                    <p>Algorome builds phenotype-first decision-support software for clinical genetics. Three tools, all working in Human Phenotype Ontology terms.</p>
+                    <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
                     </div>
@@ -857,7 +1218,7 @@
         document.getElementById('theme-toggle').addEventListener('click', () => {
             const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             html.setAttribute('data-theme', next);
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0e1317' : '#f6f5f1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0e1317' : '#ffffff');
             try { localStorage.setItem('algorome-theme', next); } catch (e) {}
         });
 
@@ -1234,6 +1595,106 @@
             btn.textContent = 'Submit inquiry';
             btn.disabled = false;
         }
+    </script>
+    <script>
+        // Hero tool switcher. Cycles on its own until the visitor picks a tool,
+        // then stays where they put it.
+        (function () {
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('.hero-switch [role=tab]'));
+            if (!tabs.length) return;
+            var host = document.getElementById('hero-host');
+            var hosts = ['severity.algorome.com', 'finder.algorome.com', 'fetal.algorome.com'];
+            var i = 0, timer = null;
+
+            function show(n, focus) {
+                i = n;
+                tabs.forEach(function (t, k) {
+                    var on = k === n;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                });
+                if (host) host.textContent = hosts[n];
+                if (focus) tabs[n].focus();
+            }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+            tabs.forEach(function (t, k) {
+                t.addEventListener('click', function () { stop(); show(k); });
+                t.addEventListener('keydown', function (e) {
+                    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (!d) return;
+                    e.preventDefault(); stop();
+                    show((k + d + tabs.length) % tabs.length, true);
+                });
+            });
+
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                timer = setInterval(function () { show((i + 1) % tabs.length); }, 6000);
+            }
+        })();
+
+        // Clinical path. Auto-advances, but hovering or focusing a step pins it.
+        (function () {
+            var wrap = document.querySelector('.path-wrap');
+            if (!wrap) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            var nodes = wrap.querySelectorAll('.path-g');
+            var steps = wrap.querySelectorAll('.path-step');
+            var caps  = wrap.querySelectorAll('.path-cap-item');
+            if (!nodes.length || !caps.length) return;
+
+            wrap.classList.add('js-path');
+            var i = 0, timer = null, held = false;
+
+            function show(n) {
+                i = n;
+                [nodes, steps, caps].forEach(function (set) {
+                    Array.prototype.forEach.call(set, function (el, k) {
+                        el.classList.toggle('is-on', k === n);
+                    });
+                });
+            }
+            function play()  { if (!timer && !held) timer = setInterval(function () { show((i + 1) % caps.length); }, 3200); }
+            function pause() { if (timer) { clearInterval(timer); timer = null; } }
+
+            function bind(set) {
+                Array.prototype.forEach.call(set, function (el, k) {
+                    el.addEventListener('pointerenter', function () { held = true; pause(); show(k); });
+                    el.addEventListener('pointerleave', function () { held = false; play(); });
+                    el.addEventListener('focus', function () { held = true; pause(); show(k); });
+                    el.addEventListener('blur', function () { held = false; play(); });
+                    el.addEventListener('click', function () { show(k); });
+                    el.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); }
+                    });
+                });
+            }
+            bind(nodes); bind(steps);
+
+            show(0);
+            // only run the cycle while the diagram is actually on screen
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { e.isIntersecting ? play() : pause(); });
+                }, { threshold: 0.15 }).observe(wrap);
+            } else { play(); }
+        })();
+
+        // Scroll reveal. The hidden state is only applied when JS runs, so the page
+        // is fully visible without it, and prefers-reduced-motion pins it visible too.
+        (function () {
+            if (!('IntersectionObserver' in window)) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.documentElement.classList.add('js-reveal');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
+            document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+        })();
     </script>
 </body>
 </html>
