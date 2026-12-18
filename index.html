@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Algorome | Phenotype-first software for clinical genetics</title>
-    <meta name="description" content="Algorome builds decision-support tools for clinical genetics that work from Human Phenotype Ontology terms: severity scoring, literature evidence and fetal genetic triage.">
+    <title>Algorome | Decision-support software for clinical genetics</title>
+    <meta name="description" content="Algorome builds decision-support software for clinical genetics: severity scoring, literature evidence and fetal genetic triage, each covering one step between a patient's findings and a decision a clinician can check.">
     <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -225,7 +225,7 @@
         .hero-facts dd { margin-top: 4px; font-size: 15.5px; color: var(--ink); font-weight: 500; }
 
         .hero-visual { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-        .hero-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+        .hero-switch { order: 2; display: flex; gap: 6px; flex-wrap: wrap; }
         .hero-switch button {
             font: 500 12.5px var(--sans); letter-spacing: 0.02em; color: var(--muted);
             background: transparent; border: 1px solid var(--line); border-radius: 999px;
@@ -736,14 +736,13 @@
             <div class="container hero-grid">
                 <div>
                     <span class="eyebrow">Clinical genomics software</span>
-                    <h1>Phenotype-first tools for <em>clinical genetics</em>.</h1>
-                    <p class="hero-lead">Decision-support software that starts from the patient's phenotype: severity scoring, literature evidence and fetal genetic triage, all coded in the Human Phenotype Ontology.</p>
+                    <h1>Decision support for <em>clinical genetics</em>.</h1>
+                    <p class="hero-lead">Severity scoring, literature evidence and fetal genetic triage. Each tool covers one step between a patient's findings and a decision a clinician can check.</p>
                     <div class="hero-actions">
                         <a href="#contact" class="btn btn-primary">Request access</a>
                         <a href="#products" class="btn btn-secondary">See the tools</a>
                     </div>
                     <dl class="hero-facts">
-                        <div><dt>Ontology</dt><dd>HPO</dd></div>
                         <div><dt>Tools</dt><dd>3</dd></div>
                         <div><dt>Based in</dt><dd>Sydney, Australia</dd></div>
                     </dl>
@@ -785,8 +784,8 @@
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Products</span>
-                    <h2>Three tools, one shared <em>ontology</em>.</h2>
-                    <p>Each tool reads and writes Human Phenotype Ontology terms, so results from one can feed the next.</p>
+                    <h2>Three tools, one <em>clinical path</em>.</h2>
+                    <p>Each tool takes one step of a case. All three work in Human Phenotype Ontology terms, so the result of one can be the input to the next.</p>
                 </div>
 
                 <div class="product-grid" data-reveal>
@@ -988,13 +987,13 @@
                 </div>
                 <div class="about-text" data-reveal>
                     <p>Algorome builds decision-support software for clinical genetics that starts from the patient's phenotype.</p>
-                    <p>Clinical genetics already has a shared vocabulary for describing patients: the Human Phenotype Ontology. Our tools work in that vocabulary from end to end, so the terms a clinician records are the terms the software reasons about, and the terms it hands back.</p>
+                    <p>A case runs through the same steps whoever is working it: describe what was found, judge how severe it is, check what the published evidence says, decide what to order next. We build software for those steps, one at a time.</p>
                     <p>There are three of them. OntoSeverity Score rates how severe a presentation is from its HPO terms. Association Finder searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one. Fetal Genetic Triage reads an imaging report, codes the findings in HPO and estimates the chance of a single-gene cause.</p>
 
                     <h3>How we build it</h3>
                     <p>The three tools share one vocabulary and one rule about what a result has to show.</p>
                     <ul class="focus-list">
-                        <li><strong>One vocabulary</strong><span>Every input and output is expressed in Human Phenotype Ontology terms, so the result of one tool can be the input to the next without translation.</span></li>
+                        <li><strong>One path</strong><span>Each tool covers a step of the same case. The three built so far all work in Human Phenotype Ontology terms, so the result of one can be the input to the next without translation.</span></li>
                         <li><strong>Checkable evidence</strong><span>Each result shows what it was built from: the terms that contributed to a score, the papers behind an association, the reasoning behind a suggested test.</span></li>
                         <li><strong>A clinician in the loop</strong><span>These are decision-support tools. A clinician reviews every result before it informs care.</span></li>
                     </ul>
@@ -1048,7 +1047,7 @@
                         <img src="assets/logo-mark.png" alt="" width="30" height="30" style="width:30px;height:30px">
                         <span>Algorome</span>
                     </a>
-                    <p>Algorome builds phenotype-first decision-support software for clinical genetics. Three tools, all working in Human Phenotype Ontology terms.</p>
+                    <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
                     </div>
