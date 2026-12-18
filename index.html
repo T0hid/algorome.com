@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Algorome | Phenotype-first software for clinical genetics</title>
     <meta name="description" content="Algorome builds decision-support tools for clinical genetics that work from Human Phenotype Ontology terms: severity scoring, literature evidence and fetal genetic triage.">
-    <meta name="theme-color" content="#f6f5f1">
+    <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -23,14 +23,14 @@
     <style>
         /* ---------- Design tokens ---------- */
         :root {
-            --paper: #f6f5f1;
+            --paper: #ffffff;
             --surface: #ffffff;
-            --surface-2: #eeece6;
+            --surface-2: #f3f3f4;
             --ink: #13202b;
             --ink-2: #33424e;
             --muted: #5d6a75;
-            --line: #dfdcd3;
-            --line-strong: #c9c5ba;
+            --line: #e3e4e6;
+            --line-strong: #c6c8cc;
             --accent: #0b6e7f;
             --accent-hover: #095b69;
             --accent-fill: #0b6e7f;
@@ -42,7 +42,7 @@
             --warn: #8a5a00;
             --warn-soft: #f6ecd7;
             --danger: #a4372a;
-            --nav-bg: rgba(246, 245, 241, 0.86);
+            --nav-bg: rgba(255, 255, 255, 0.86);
             --shadow: 0 1px 2px rgba(19, 32, 43, 0.04), 0 8px 24px rgba(19, 32, 43, 0.06);
             --shadow-lg: 0 2px 4px rgba(19, 32, 43, 0.05), 0 24px 48px rgba(19, 32, 43, 0.12);
 
@@ -224,7 +224,18 @@
         .hero-facts dt { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
         .hero-facts dd { margin-top: 4px; font-size: 15.5px; color: var(--ink); font-weight: 500; }
 
-        .hero-visual { display: flex; align-items: center; }
+        .hero-visual { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+        .hero-switch { display: flex; gap: 6px; flex-wrap: wrap; }
+        .hero-switch button {
+            font: 500 12.5px var(--sans); letter-spacing: 0.02em; color: var(--muted);
+            background: transparent; border: 1px solid var(--line); border-radius: 999px;
+            padding: 7px 15px; cursor: pointer; transition: color 180ms, border-color 180ms, background 180ms;
+        }
+        .hero-switch button:hover { color: var(--ink); border-color: var(--line-strong); }
+        .hero-switch button[aria-selected="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+        .hero-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .hero-shot[hidden] { display: none; }
+        .hero-shot img { display: block; width: 100%; height: auto; }
         .frame {
             width: 100%; overflow: hidden; background: var(--surface);
             border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg);
@@ -557,6 +568,37 @@
         .path-step--2 .path-step-dot, .path-step--2 .path-step-stage, .path-step--2 .path-step-tool { animation-delay: 2.25s; }
         .path-step--3 .path-step-dot, .path-step--3 .path-step-stage, .path-step--3 .path-step-tool { animation-delay: 4.5s; }
 
+        /* Once JS runs, the cycle is driven by a class instead of keyframes, so
+           hovering or focusing a step can pin it. Without JS the keyframes above
+           still run, so the diagram works either way. */
+        .js-path .path-g .path-riser, .js-path .path-g .path-node,
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool,
+        .js-path .path-halo, .js-path .path-cap-item,
+        .js-path .path-step-dot, .js-path .path-step-stage, .js-path .path-step-tool { animation: none; }
+
+        .js-path .path-halo { opacity: 0; transform: scale(0.75); transition: opacity 300ms, transform 300ms; }
+        .js-path .path-cap-item { opacity: 0; transform: translateY(8px); transition: opacity 300ms, transform 300ms; pointer-events: none; }
+        .js-path .path-g .path-riser, .js-path .path-g .path-node { stroke: var(--band-line); transition: stroke 300ms; }
+        .js-path .path-g .path-stage, .js-path .path-g .path-tool { fill: var(--band-ink-2); transition: fill 300ms; }
+        .js-path .path-g { cursor: pointer; }
+        .js-path .path-g:focus-visible .path-node { outline: none; stroke: var(--band-accent); }
+        .js-path .path-g:focus-visible { outline: 2px solid var(--band-accent); outline-offset: 4px; border-radius: 4px; }
+
+        .js-path .path-g.is-on .path-halo { opacity: 0.85; transform: scale(1); }
+        .js-path .path-g.is-on .path-riser, .js-path .path-g.is-on .path-node { stroke: var(--band-accent); }
+        .js-path .path-g.is-on .path-stage { fill: var(--band-accent); }
+        .js-path .path-g.is-on .path-tool { fill: var(--band-ink); }
+        .js-path .path-cap-item.is-on { opacity: 1; transform: none; pointer-events: auto; }
+
+        .js-path .path-step { cursor: pointer; }
+        .js-path .path-step-dot { border-color: var(--band-line); box-shadow: none; transition: border-color 300ms, box-shadow 300ms; }
+        .js-path .path-step-stage, .js-path .path-step-tool { transition: color 300ms; }
+        .js-path .path-step-stage { color: var(--band-ink-2); }
+        .js-path .path-step-tool { color: var(--band-ink-2); }
+        .js-path .path-step.is-on .path-step-dot { border-color: var(--band-accent); box-shadow: 0 0 0 5px rgba(127, 208, 218, 0.16); }
+        .js-path .path-step.is-on .path-step-stage { color: var(--band-accent); }
+        .js-path .path-step.is-on .path-step-tool { color: var(--band-ink); }
+
         .path-caps { position: relative; min-height: 190px; margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--band-line); }
         .path-cap-item { position: absolute; left: 0; right: 0; top: 32px; opacity: 0; animation: path-capfade 9s ease-in-out infinite; }
         .path-cap-item--2 { animation-delay: 2.25s; }
@@ -707,9 +749,22 @@
                     </dl>
                 </div>
                 <div class="hero-visual">
+                    <div class="hero-switch" role="tablist" aria-label="Choose a tool to preview">
+                        <button type="button" role="tab" id="tab-severity" aria-controls="shot-severity" aria-selected="true">OntoSeverity Score</button>
+                        <button type="button" role="tab" id="tab-finder" aria-controls="shot-finder" aria-selected="false" tabindex="-1">Association Finder</button>
+                        <button type="button" role="tab" id="tab-fetal" aria-controls="shot-fetal" aria-selected="false" tabindex="-1">Fetal Genetic Triage</button>
+                    </div>
                     <figure class="frame">
-                        <div class="frame-bar"><i></i><i></i><i></i><span>severity.algorome.com</span></div>
-                        <img src="assets/screen-severity-hero.webp" alt="OntoSeverity Score result: three HPO terms scored 61.0 out of 100, labelled Severe, with each term's contribution" width="960" height="600" loading="eager">
+                        <div class="frame-bar"><i></i><i></i><i></i><span id="hero-host">severity.algorome.com</span></div>
+                        <div class="hero-shot" id="shot-severity" role="tabpanel" aria-labelledby="tab-severity">
+                            <img src="assets/screen-severity-hero.webp" alt="OntoSeverity Score result: three HPO terms scored 61.0 out of 100, labelled Severe, with each term's contribution" width="960" height="600" loading="eager">
+                        </div>
+                        <div class="hero-shot" id="shot-finder" role="tabpanel" aria-labelledby="tab-finder" hidden>
+                            <img src="assets/screen-finder-hero.webp" alt="Association Finder: a literature analysis being started for a gene, disease or HPO term" width="812" height="507" loading="lazy">
+                        </div>
+                        <div class="hero-shot" id="shot-fetal" role="tabpanel" aria-labelledby="tab-fetal" hidden>
+                            <img src="assets/screen-fetal-hero.webp" alt="Fetal Genetic Triage: an imaging report turned into coded phenotype, a monogenic likelihood and a suggested test" width="920" height="575" loading="lazy">
+                        </div>
                     </figure>
                 </div>
             </div>
@@ -811,22 +866,25 @@
 
                         <g class="path-pulse-g"><circle class="path-pulse" cx="60" cy="70" r="5"/></g>
 
-                            <g class="path-g path-g--1">
+                            <g class="path-g path-g--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage">
                                 <line class="path-riser" x1="280" y1="84" x2="280" y2="112"/>
+                                <circle class="path-hit" cx="280" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="280" cy="70" r="18"/>
                                 <circle class="path-node" cx="280" cy="70" r="8"/>
                                 <text class="path-stage" x="280" y="132">Findings</text>
                                 <text class="path-tool" x="280" y="158">Fetal Genetic Triage</text>
                             </g>
-                            <g class="path-g path-g--2">
+                            <g class="path-g path-g--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score">
                                 <line class="path-riser" x1="500" y1="84" x2="500" y2="112"/>
+                                <circle class="path-hit" cx="500" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="500" cy="70" r="18"/>
                                 <circle class="path-node" cx="500" cy="70" r="8"/>
                                 <text class="path-stage" x="500" y="132">Severity</text>
                                 <text class="path-tool" x="500" y="158">OntoSeverity Score</text>
                             </g>
-                            <g class="path-g path-g--3">
+                            <g class="path-g path-g--3" role="button" tabindex="0" aria-label="Show Association Finder">
                                 <line class="path-riser" x1="720" y1="84" x2="720" y2="112"/>
+                                <circle class="path-hit" cx="720" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="720" cy="70" r="18"/>
                                 <circle class="path-node" cx="720" cy="70" r="8"/>
                                 <text class="path-stage" x="720" y="132">Evidence</text>
@@ -834,13 +892,13 @@
                             </g>
                     </svg>
 
-                    <ol class="path-steps" aria-hidden="true">
-                        <li class="path-step path-step--1"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
-                        <li class="path-step path-step--2"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">OntoSeverity Score</span></li>
-                        <li class="path-step path-step--3"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
+                    <ol class="path-steps">
+                        <li class="path-step path-step--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
+                        <li class="path-step path-step--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">OntoSeverity Score</span></li>
+                        <li class="path-step path-step--3" role="button" tabindex="0" aria-label="Show Association Finder"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
                     </ol>
 
-                    <div class="path-caps" aria-hidden="true">
+                    <div class="path-caps">
                         <figure class="path-cap-item path-cap-item--1">
                             <div class="path-cap-grid">
                                 <div>
@@ -1161,7 +1219,7 @@
         document.getElementById('theme-toggle').addEventListener('click', () => {
             const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
             html.setAttribute('data-theme', next);
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0e1317' : '#f6f5f1');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#0e1317' : '#ffffff');
             try { localStorage.setItem('algorome-theme', next); } catch (e) {}
         });
 
@@ -1540,6 +1598,91 @@
         }
     </script>
     <script>
+        // Hero tool switcher. Cycles on its own until the visitor picks a tool,
+        // then stays where they put it.
+        (function () {
+            var tabs = Array.prototype.slice.call(document.querySelectorAll('.hero-switch [role=tab]'));
+            if (!tabs.length) return;
+            var host = document.getElementById('hero-host');
+            var hosts = ['severity.algorome.com', 'finder.algorome.com', 'fetal.algorome.com'];
+            var i = 0, timer = null;
+
+            function show(n, focus) {
+                i = n;
+                tabs.forEach(function (t, k) {
+                    var on = k === n;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+                });
+                if (host) host.textContent = hosts[n];
+                if (focus) tabs[n].focus();
+            }
+            function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+            tabs.forEach(function (t, k) {
+                t.addEventListener('click', function () { stop(); show(k); });
+                t.addEventListener('keydown', function (e) {
+                    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+                    if (!d) return;
+                    e.preventDefault(); stop();
+                    show((k + d + tabs.length) % tabs.length, true);
+                });
+            });
+
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                timer = setInterval(function () { show((i + 1) % tabs.length); }, 6000);
+            }
+        })();
+
+        // Clinical path. Auto-advances, but hovering or focusing a step pins it.
+        (function () {
+            var wrap = document.querySelector('.path-wrap');
+            if (!wrap) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            var nodes = wrap.querySelectorAll('.path-g');
+            var steps = wrap.querySelectorAll('.path-step');
+            var caps  = wrap.querySelectorAll('.path-cap-item');
+            if (!nodes.length || !caps.length) return;
+
+            wrap.classList.add('js-path');
+            var i = 0, timer = null, held = false;
+
+            function show(n) {
+                i = n;
+                [nodes, steps, caps].forEach(function (set) {
+                    Array.prototype.forEach.call(set, function (el, k) {
+                        el.classList.toggle('is-on', k === n);
+                    });
+                });
+            }
+            function play()  { if (!timer && !held) timer = setInterval(function () { show((i + 1) % caps.length); }, 3200); }
+            function pause() { if (timer) { clearInterval(timer); timer = null; } }
+
+            function bind(set) {
+                Array.prototype.forEach.call(set, function (el, k) {
+                    el.addEventListener('pointerenter', function () { held = true; pause(); show(k); });
+                    el.addEventListener('pointerleave', function () { held = false; play(); });
+                    el.addEventListener('focus', function () { held = true; pause(); show(k); });
+                    el.addEventListener('blur', function () { held = false; play(); });
+                    el.addEventListener('click', function () { show(k); });
+                    el.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); }
+                    });
+                });
+            }
+            bind(nodes); bind(steps);
+
+            show(0);
+            // only run the cycle while the diagram is actually on screen
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (es) {
+                    es.forEach(function (e) { e.isIntersecting ? play() : pause(); });
+                }, { threshold: 0.15 }).observe(wrap);
+            } else { play(); }
+        })();
+
         // Scroll reveal. The hidden state is only applied when JS runs, so the page
         // is fully visible without it, and prefers-reduced-motion pins it visible too.
         (function () {
