@@ -25,7 +25,7 @@
 
             --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
             --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+            --mono: 'IBM Plex Sans', system-ui, sans-serif;
 
             --radius: 10px;
             --radius-sm: 6px;
