@@ -65,37 +65,56 @@
     <main>
         <!-- ==================== CONTACT ==================== -->
         <section id="contact" class="section">
-            <div class="container contact-grid">
-                <div class="section-head" style="margin-bottom:0">
+            <div class="container">
+                <div class="section-head">
                     <span class="eyebrow">Contact</span>
-                    <h2>Request access.</h2>
-                    <p>Partner with us for clinical validation pilots.</p>
-                    <ul class="contact-points">
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Tell us about your cohort or the question you want to answer.</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Use your institutional email so we can verify access.</span></li>
-                    </ul>
+                    <h2>Contact <em>Us</em>.</h2>
+                    <p>Connect with us through our knowledge base, community forums and/or social media platforms.</p>
                 </div>
+                <div class="contact-grid">
+                    <div class="about-text" data-reveal>
+                        <h3>Send us a message</h3>
+                        <p>Whether you have questions or you would just like to say hello, contact us with the form.</p>
+                        <h3>Social media</h3>
+                        <p>Connect with us over social media.</p>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                            <a href="#" aria-label="Algorome on Facebook"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.25h2.77l.42-3.22H13.5V7.47c0-.93.26-1.57 1.6-1.57h1.7V3.02A22.8 22.8 0 0 0 14.31 3c-2.46 0-4.14 1.5-4.14 4.26v2.27H7.39v3.22h2.78V21h3.33z"/></svg></a>
+                            <a href="#" aria-label="Algorome on X"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.84-6.32L5.46 21H2.38l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.49 4.74H5.66l11.01 14.43z"/></svg></a>
+                        </div>
+                    </div>
 
-                <!-- Contact form (AJAX via FormSubmit.co) -->
-                <div class="form-card" id="contact-form-wrapper" data-reveal>
-                    <div class="form-group">
-                        <label for="contact-name">Institution or name</label>
-                        <input type="text" id="contact-name" placeholder="e.g. Garvan Institute" required>
+                    <!-- Contact form (AJAX via FormSubmit.co) -->
+                    <div class="form-card" id="contact-form-wrapper" data-reveal>
+                        <div class="form-group">
+                            <label for="contact-name">Name</label>
+                            <input type="text" id="contact-name" placeholder="Your name or institution" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email</label>
+                            <input type="email" id="contact-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-dept">Department</label>
+                            <select id="contact-dept">
+                                <option>General inquiry</option>
+                                <option>OntoSeverity Score</option>
+                                <option>Association Finder</option>
+                                <option>Fetal Genetic Triage</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" placeholder="Your message" required></textarea>
+                        </div>
+                        <button id="contact-submit-btn" class="btn btn-primary" onclick="submitContactForm()">Submit</button>
+                        <div class="contact-feedback" id="contact-feedback" role="status"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="contact-email">Academic email</label>
-                        <input type="email" id="contact-email" placeholder="researcher@institute.edu.au" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-message">Inquiry</label>
-                        <textarea id="contact-message" rows="5" placeholder="Describe your sequencing cohort or specific interest" required></textarea>
-                    </div>
-                    <button id="contact-submit-btn" class="btn btn-primary" onclick="submitContactForm()">Submit inquiry</button>
-                    <div class="contact-feedback" id="contact-feedback" role="status"></div>
                 </div>
             </div>
         </section>
-        </main>
+    </main>
 
 <!-- ==================== FOOTER ==================== -->
     <footer>

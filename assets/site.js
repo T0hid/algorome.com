@@ -396,7 +396,8 @@
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({
                         _subject: 'New Inquiry from Algorome Website',
-                        name, email, message
+                        name, email, message,
+                        department: (document.getElementById('contact-dept') || { value: '' }).value
                     })
                 });
                 const data = await res.json();

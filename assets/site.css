@@ -687,3 +687,5 @@
 .news-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; flex-grow: 1; }
 .news-card .pill { align-self: flex-start; }
 @media (max-width: 700px) { .ph-row { grid-template-columns: 1fr 1fr; } }
+
+.form-group select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14.5px; }
