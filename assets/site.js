@@ -16,7 +16,10 @@
             const heroSpy = new IntersectionObserver(entries => {
                 entries.forEach(entry => { if (entry.isIntersecting) setActiveLink('home'); });
             }, { rootMargin: '-45% 0px -50% 0px' });
-            heroSpy.observe(document.getElementById('home'));
+            // Subpages have no #home hero; without this guard the whole script stops here,
+            // which killed the theme switch and the mobile menu on every subpage.
+            const heroEl = document.getElementById('home');
+            if (heroEl) heroSpy.observe(heroEl);
         }
 
         // Old links like algorome.com/#products-page still land on the right section.

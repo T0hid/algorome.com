@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample report: NA12878 | Algorome</title>
+    <meta name="description" content="A full sample report from the Algorome Whole Genome Screen, made from NA12878, a public reference genome.">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <script>
+        // Apply a saved theme before first paint so the page doesn't flash.
+        try { var t = localStorage.getItem('algorome-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="stylesheet" href="assets/site.css?v=2">
+
+    <style>
+    /* ---------- Sample report, in the site's own tokens ---------- */
+    .report-wrap { max-width: 940px; }
+    .report-note {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: var(--accent-soft); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 18px 20px; margin-bottom: 40px;
+        font-size: 15px; color: var(--ink-2);
+    }
+    .report-note svg { width: 20px; height: 20px; flex: none; color: var(--accent); margin-top: 2px; }
+    .report-note strong { color: var(--ink); }
+
+    .report {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 48px 48px 40px; font-size: 15.5px; line-height: 1.6;
+        color: var(--ink-2);
+    }
+    .report > :first-child { margin-top: 0; }
+    .report h1 { font-size: clamp(30px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 6px; }
+    .report h2 { font-size: 26px; line-height: 1.2; margin: 14px 0 10px; }
+    .report h3 { font-size: 18px; font-family: var(--sans); font-weight: 600; margin: 26px 0 8px; color: var(--ink); }
+    .report p { margin: 8px 0; }
+    .report ul, .report ol { margin: 10px 0 10px 22px; }
+    .report li { margin: 5px 0; }
+    .report strong { color: var(--ink); font-weight: 600; }
+    .report .grey { color: var(--muted); }
+    .report .small { font-size: 13.5px; }
+    .report code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px;
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;
+    }
+    .report a { word-break: break-word; }
+
+    /* page break between the report's pages */
+    .report hr.page { border: 0; border-top: 1px solid var(--line-strong); margin: 52px 0 28px; }
+
+    /* labels */
+    .report .pill {
+        display: inline-block; font-family: var(--sans); font-size: 11.5px; font-weight: 600;
+        letter-spacing: 0.03em; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+        border: 1px solid transparent; vertical-align: middle;
+    }
+    .report .p-carrier     { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+    .report .p-specialist  { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-soft); }
+    .report .p-medicines   { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-soft); }
+    .report .p-neutral     { background: var(--surface-2); color: var(--muted); border-color: var(--line); }
+    .report .p-early       { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+    .report .p-dark, .report .p-strong { background: var(--ink); color: var(--paper); }
+    .report .p-moderate    { background: var(--surface-2); color: var(--ink-2); border-color: var(--line); }
+    .report .p-weak        { background: transparent; color: var(--muted); border-color: var(--line-strong); }
+    .report .label {
+        display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+    }
+
+    /* call-out boxes */
+    .report .box {
+        background: var(--surface-2); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+        border-radius: var(--radius-sm); padding: 14px 18px; margin: 16px 0;
+    }
+    .report .box.amber { background: var(--warn-soft); border-color: var(--warn-soft); border-left-color: var(--warn); }
+    .report .box.dashed { background: transparent; border: 1px dashed var(--line-strong); border-left: 1px dashed var(--line-strong); }
+
+    /* result cards */
+    .report .card {
+        border: 1px solid var(--line); border-radius: var(--radius); margin: 14px 0; overflow: hidden;
+        background: var(--surface);
+    }
+    .report .card .head {
+        background: var(--surface-2); border-bottom: 1px solid var(--line);
+        padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .report .card .body { padding: 14px 18px; }
+    .report .card .body > div + div { margin-top: 12px; }
+
+    /* tables */
+    .report table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 14px 0; }
+    .report th {
+        font-family: var(--sans); font-weight: 600; color: var(--ink); text-align: left;
+        border-bottom: 1px solid var(--line-strong); padding: 8px 12px 8px 0;
+    }
+    .report td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; vertical-align: top; }
+    .report tr:last-child td { border-bottom: 0; }
+
+    /* closing call to action */
+    .report-cta {
+        margin-top: 40px; padding: 28px 32px; border: 1px solid var(--line); border-radius: var(--radius);
+        background: var(--surface-2);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .report-cta h3 { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--ink); margin: 0 0 4px; }
+    .report-cta p { color: var(--muted); font-size: 15px; margin: 0; }
+
+    @media (max-width: 760px) {
+        .report { padding: 28px 22px 24px; font-size: 15px; }
+        .report table { font-size: 12.5px; }
+        .report-cta { padding: 22px; }
+    }
+    </style>
+</head>
+<body>
+
+<nav id="navbar" aria-label="Main">
+        <div class="container nav-content">
+            <a href="/" class="brand" aria-label="Algorome home">
+                <img src="assets/logo-mark.svg" alt="" width="34" height="34">
+                <span>Algorome</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/#technology">Technology</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="nav-user-wrap" id="nav-user-wrap">
+                    <a href="#" id="nav-portal-link" class="btn-login" onclick="handlePortalClick(event)">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        <span id="nav-portal-text">Portal</span>
+                    </a>
+                    <div class="nav-user-menu" id="nav-user-menu">
+                        <div class="nav-user-menu-email" id="nav-user-email"></div>
+                        <button class="nav-menu-item" onclick="launchApp('https://severity.algorome.com/')">Open OntoSeverity Score</button>
+                        <button class="nav-menu-item" onclick="launchApp('https://finder.algorome.com/')">Open Association Finder</button>
+                        <button class="nav-menu-item" onclick="launchApp('https://fetal.algorome.com/')">Open Fetal Genetic Triage</button>
+                        <button class="nav-menu-item danger" onclick="handleLogout()">Sign out</button>
+                    </div>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section" id="sample-report">
+            <div class="container report-wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Whole Genome Screen</span>
+                    <h2>A sample report.</h2>
+                    <p>Everything the screen reads from one 30x whole genome, in the form a laboratory hands over.</p>
+                </div>
+            <div class="report-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <div><strong>This is a real report, not a mock-up.</strong> It was produced by the Whole Genome Screen from NA12878, a public reference genome published by the 1000 Genomes Project and Genome in a Bottle. File paths from the computer that made it are shortened to the file name; nothing else is changed.</div>
+            </div>
+
+                <article class="report">
+                <h1>Genome report</h1><p class="grey">Sample NA12878 · made 2026-12-20 14:27 · reference genome GRCh38</p><p><strong>Not a medical report or a diagnosis.</strong></p>
+                <div class="box"><p>A clinical laboratory has to confirm any finding before anyone acts on it, and a doctor or genetic counsellor can explain what it means for you and your family.</p></div>
+                <ul><li><strong>4</strong> results worth discussing</li><li><strong>84</strong> care genes with no change found</li><li><strong>7 of 24</strong> medicine genes that work differently</li><li><strong>10</strong> polygenic scores</li><li><strong>13</strong> traits</li></ul>
+                <h2>Worth discussing</h2>
+                <div class="card"><div class="body"><span class="pill p-carrier">Carrier</span> <span class="grey small">page 2</span><p><strong>Carrier of PAH-related disorder</strong></p><p>Carrier: one copy of the change. Carriers of a recessive condition usually have no symptoms.</p></div></div>
+                <div class="card"><div class="body"><span class="pill p-carrier">Carrier</span> <span class="grey small">page 2</span><p><strong>Carrier of neuronal ceroid lipofuscinosis</strong></p><p>Carrier: one copy of a change in a gene linked to a recessive condition.</p></div></div>
+                <div class="card"><div class="body"><span class="pill p-specialist">Specialist check</span> <span class="grey small">page 5</span><p><strong>Carrier of hypoplasminogenemia, to be checked</strong></p><p>One copy. For hypoplasminogenemia this means carrier status, which usually does not affect the person&#x27;s own health.</p></div></div>
+                <div class="card"><div class="body"><span class="pill p-medicines">Medicines</span> <span class="grey small">page 6</span><p><strong>7 medicine genes work differently</strong></p><p>For example, UGT1A1 reads as Indeterminate or Intermediate Metabolizer.</p></div></div>
+                <h2>Checked, nothing found</h2><p class="grey small">This lowers the chance. It doesn&#x27;t rule it out.</p>
+                <ul><li><strong>Carrier list and wider screen</strong>: 4,336 genes: nothing beyond the results above</li><li><strong>Spinal muscular atrophy</strong>: Two copies of SMN1 (the usual number)</li><li><strong>Fragile X</strong>: No signal, not a negative test</li><li><strong>Four other repeat conditions</strong>: All in the normal range</li><li><strong>Alpha thalassemia</strong>: No deletion seen; a hidden carrier pattern is not ruled out (page 4)</li><li><strong>84 care genes</strong>: No disease-causing change found</li><li><strong>Large deletions in screened genes</strong>: None found (deletions of 1,000 to 100,000 bases)</li></ul>
+                <h2>Also in this report</h2>
+                <ul><li><strong>Polygenic scores</strong>: 10 scores, 2 in the top or bottom 10 of 100, compared with the European group. (page 8)</li><li><strong>Traits</strong>: 13 traits. (page 10)</li><li><strong>About this genome</strong>: Most similar to European (EUR); depth 33x; GIAB check: SNP recall 99.49%; quality checks: warn; 3 data files. (page 13)</li></ul>
+                <p class="grey small">Not looked at, because not asked for: APOE type and adult-onset repeat conditions such as Huntington disease.</p>
+                <hr class="page">
+                <h2>Planning a family</h2><p>These results matter more for children than for your own health. A carrier has one changed copy of a gene and usually has no symptoms. When both parents carry a change in the same gene, each pregnancy has a 1 in 4 chance of a child with the condition.</p><p><span class="pill p-neutral">2 carrier results</span> <span class="pill p-neutral">4 checks, nothing found</span></p>
+                <div class="card"><div class="head"><span class="pill p-carrier">Carrier</span> <strong>PAH</strong> <span class="grey">PAH-related disorder</span></div><div class="body"><div><span class="label">What we found</span><p>One copy of the change; the other copy of the gene does not have it. ClinVar lists it as pathogenic, with 3 review stars.</p></div><div><span class="label">What it means</span><p>Carrier: one copy of the change. Carriers of a recessive condition usually have no symptoms. It matters for children: if both partners carry a change in the same gene, each pregnancy has a 1 in 4 chance of a child with the condition.</p></div><div><span class="label">What to do next</span><p>Confirm with a clinical laboratory test. A partner can have carrier testing for PAH.</p></div><ul class="small"><li><strong>Change</strong> NC_000012.12:g.102840474T&gt;C (missense variant)</li><li><strong>Copies</strong> 1 of 2 (genotype 0/1)</li><li><strong>ClinVar</strong> Pathogenic, 3 review stars, file of 2026-12-15</li><li><strong>Conditions named</strong> PAH-related disorder; Hyperphenylalaninemia; Phenylketonuria</li><li><strong>Population frequency</strong> 0.056% of copies in the European (non-Finnish) group, the highest of any group (gnomAD v4.1.1 genomes, 68,040 copies counted).</li></ul></div></div>
+                <div class="card"><div class="head"><span class="pill p-carrier">Carrier</span> <strong>TPP1</strong> <span class="grey">neuronal ceroid lipofuscinosis</span></div><div class="body"><div><span class="label">What we found</span><p>One copy of the change; the other copy of the gene does not have it. ClinVar lists it as pathogenic, with 2 review stars.</p></div><div><span class="label">What it means</span><p>Carrier: one copy of a change in a gene linked to a recessive condition. A single copy for a recessive condition usually does not affect the person&#x27;s own health. It matters for children: if both partners carry a change in the same gene, each pregnancy has a 1 in 4 chance of a child with the condition.</p></div><div><span class="label">What to do next</span><p>Confirm with a clinical laboratory test. A partner can have carrier testing for TPP1.</p></div><ul class="small"><li><strong>Change</strong> NC_000011.10:g.6617154C&gt;T (splice acceptor variant)</li><li><strong>Copies</strong> 1 of 2 (genotype 0/1)</li><li><strong>ClinVar</strong> Pathogenic, 2 review stars</li><li><strong>Conditions named</strong> Inborn genetic diseases; Neuronal ceroid lipofuscinosis type 2; Childhood-onset autosomal recessive slowly progressive spinocerebellar ataxia (and 2 more)</li><li><strong>Disease link (GenCC)</strong> neuronal ceroid lipofuscinosis (autosomal recessive); neuronal ceroid lipofuscinosis 2 (autosomal recessive); autosomal recessive spinocerebellar ataxia 7 (autosomal recessive)</li><li><strong>Population frequency</strong> Not checked: outside the local gnomAD table, which covers only the coding regions of the screened genes (config/<wbr>gnomad_table_regions.bed).</li></ul></div></div>
+                <p class="grey small">Wider screen: the 4,336 genes rated Definitive or Strong by at least one group in GenCC (the Gene Curation Coalition), which pools ratings from ClinGen and other groups. Only changes that ClinVar lists as pathogenic or likely pathogenic with 2 or more review stars count, and only calls of good quality.</p>
+                <p class="grey small">Some carrier genes cannot be cleared by this kind of search, for example where a near-identical copy of the gene exists. They are listed on page 16 with the steps that look at them.</p>
+                <hr class="page">
+                <h2>Planning a family: other checks</h2><p>Carrier checks that need their own method: copy number, repeat length and large deletions in the alpha globin genes.</p><p><span class="pill p-neutral">4 checks, nothing found</span></p>
+                <h3>Spinal muscular atrophy (SMN1) <span class="pill p-neutral">Usual number</span></h3>
+                <p>SMN1 copies: 2. SMN2 copies: 2.</p>
+                <p>Two copies of SMN1 were found. That is the usual number. Carrier status is not ruled out: see below.</p>
+                <p class="small">A second look at the one base that tells SMN1 from SMN2 agrees.</p>
+                <ul class="small"><li>This step counts copies. Some carriers have two copies on one chromosome and none on the other (a &quot;2+0&quot; or silent carrier). They show two copies here.</li><li>Small changes inside SMN1 are not looked at.</li></ul>
+                <h3>Fragile X (FMR1 repeat) <span class="pill p-neutral">No signal</span></h3>
+                <p>No signal: no read made almost only of the repeat was found. This is not a negative fragile X test: this method misses many long repeats.</p>
+                <p class="small">Second view (ExpansionHunter): ExpansionHunter estimates 30 and 31 units. Shown as a second view only: the fragile X result is the one of step 07 above, and this does not change it.</p>
+                <ul class="small"><li>Read with the sex chromosomes from step 02: XX, so two copies of FMR1.</li><li>The cut-offs of this step are our own and were tried on simulated data only.</li></ul>
+                <h3>Other repeat conditions (ExpansionHunter) <span class="pill p-neutral">Normal range</span></h3>
+                <p class="small">ExpansionHunter 5.0.0 estimates how many times a short sequence is repeated at known disease repeats, including repeats longer than a read. The size ranges are those of STRchive.</p>
+                <table><tr><th>Gene</th><th>Condition</th><th>Estimated units</th><th>Normal up to</th><th>Disease from</th><th>Reading</th></tr><tr><td>FXN</td><td>Friedreich ataxia</td><td>9 / 9</td><td>33</td><td>56</td><td>Normal range</td></tr><tr><td>CSTB</td><td>Progressive Myoclonic Epilepsy Type 1 (EPM1), a.k.a. Unverricht-Lundborg Disease (ULD)</td><td>2 / 3</td><td>3</td><td>30</td><td>Normal range</td></tr><tr><td>GLS</td><td>Glutaminase deficiency</td><td>8 / 14</td><td>38</td><td>680</td><td>Normal range</td></tr><tr><td>AFF2</td><td>Intellectual developmental disorder, Fragile X intellectual disability</td><td>20 / 20</td><td>39</td><td>201</td><td>Normal range</td></tr></table>
+                <ul class="small"><li>Repeat sizes from short-read genome data are estimates. A repeat longer than the DNA fragments of the sequencing (a few hundred bases) is expanded beyond what the reads span, and its size cannot be determined: it is shown as &quot;&gt; ~N&quot;, at least N units.</li><li>A result in the intermediate or disease range must be confirmed by a PCR-based clinical test (with genetic counselling) before it means anything for health or family planning.</li><li>&quot;No result&quot; means the repeat could not be read. It is not a normal result.</li><li>Repeats not assessed, with the reasons: page 16.</li><li>Second opinion: Stranger read the same estimates with its own published size ranges (mostly GeneReviews); where its range and ours (STRchive) disagree, the text above says so.</li></ul>
+                <h3>Alpha thalassemia (HBA1 and HBA2) <span class="pill p-neutral">No deletion found</span></h3>
+                <p><strong>No deletion found among the ones this step knows.</strong></p>
+                <p>Four HBA genes are seen, as in most people. Genotype: aa/aa (4 HBA genes).</p>
+                <p>Read depth cannot tell this apart from: -a3.7/aaa3.7 (Carrier of a one-gene deletion, with an extra gene on the other chromosome); -a4.2/aaa4.2 (Carrier of a one-gene deletion, with an extra gene on the other chromosome).</p>
+                <p>A laboratory test (gap-PCR or MLPA) confirms this before anyone acts on it.</p>
+                <ul class="small"><li>Only deletions and extra gene copies are seen. Small changes inside the genes (for example Hb Constant Spring) are not seen.</li><li>The rules of this step are our own and have not been checked on genomes with a laboratory result.</li></ul>
+                <hr class="page">
+                <h2>Health</h2><p>Changes in genes where a finding can lead to medical care, and large deletions in the screened genes.</p><p><span class="pill p-neutral">1 result to check</span> <span class="pill p-neutral">No change found in 84 care genes</span></p>
+                <div class="box"><p>The American College of Medical Genetics and Genomics (ACMG) lists 84 genes where knowing about a disease-causing change can lead to care that prevents or lessens serious illness. Step 03 looks for changes in them that ClinVar lists as pathogenic or likely pathogenic, then applies ACMG&#x27;s rule for each gene (ACMG SF v3.3, Table 1).</p></div>
+                <div class="box dashed"><p><strong>Not looked at, because not asked for</strong></p><p><strong>APOE type. </strong>APOE is read only when the person asks for it, because one of its types is linked to a higher risk of Alzheimer&#x27;s disease.</p><p><strong>Adult-onset repeat conditions. </strong>Repeats linked to conditions that usually start in adult life (HTT, C9ORF72, ATXN1, ATXN2, ATXN3, ATXN7, ATXN10, CACNA1A, DMPK, CNBP, ATN1, TBP, PPP2R2B, JPH3, NOP56, AR, TCF4, GIPC1) are read only when the person asks for it (setting REPEATS_ADULT_ONSET).</p></div>
+                <div class="card"><div class="head"><span class="pill p-specialist">Specialist check</span> <strong>PLG</strong> <span class="grey">hypoplasminogenemia</span></div><div class="body"><div><span class="label">What we found</span><p>One copy of the change; the other copy of the gene does not have it. ClinVar lists it as pathogenic or likely pathogenic, with 2 review stars.</p></div><div><span class="label">What it means</span><p>One copy. For hypoplasminogenemia this means carrier status, which usually does not affect the person&#x27;s own health. The gene is also linked to angioedema, hereditary, 4, and these data cannot tell whether this particular change causes that condition. A genetics professional should check. This is not a diagnosis. Many people with such a change stay healthy. A clinical laboratory accredited for this test must confirm the change, and a genetics professional must review what it means before anyone acts on it. ClinVar also names other conditions for this variant (Plasminogen deficiency, type I; Thrombophilia with a likely monogenic cause; Primary immunodeficiency or monogenic inflammatory bowel disease; Otitis media, susceptibility to; Deep venous thrombosis). A genetics professional should check whether any of them can affect the person&#x27;s own health.</p></div><div><span class="label">What to do next</span><p>Confirm with a clinical laboratory test, then talk to a doctor or genetic counsellor about it.</p></div><ul class="small"><li><strong>Change</strong> NC_000006.12:g.160706469A&gt;G (missense variant)</li><li><strong>Copies</strong> 1 of 2 (genotype 0/1)</li><li><strong>ClinVar</strong> Pathogenic or likely pathogenic, 2 review stars</li><li><strong>Conditions named</strong> Angioedema, hereditary, 4; PLG-related disorder; Plasminogen deficiency, type I (and 4 more)</li><li><strong>Disease link (GenCC)</strong> hypoplasminogenemia (autosomal recessive); angioedema, hereditary, 4 (autosomal dominant)</li><li><strong>Population frequency</strong> Not checked: outside the local gnomAD table, which covers only the coding regions of the screened genes (config/<wbr>gnomad_table_regions.bed).</li></ul></div></div>
+                <h3>Checked</h3>
+                <table><tr><th>Checked</th><th>Result</th><th>What this method can&#x27;t see</th></tr><tr><td>84 genes where a finding can lead to care</td><td>ACMG SF v3.3: no disease-causing change</td><td>Changes not yet in ClinVar, large deletions, repeats and some hard-to-read genes</td></tr><tr><td>Large deletions in screened genes</td><td>None found (deletions of 1,000 to 100,000 bases)</td><td>Deletions outside the size range, duplications, and about 1 in 4 deletions that short-read callers miss</td></tr></table>
+                <p class="small">Not checked by the pipeline: whether the condition ClinVar names is the one ACMG lists for the gene (checked only for RYR1). The cards show both.</p>
+                <hr class="page">
+                <h2>Medicines</h2><p>Genes that affect how the body handles some medicines, read by PharmCAT. A different result does not mean a medicine is wrong for you: it is something a doctor or pharmacist can take into account.</p><p><span class="pill p-neutral">7 genes differ</span> <span class="pill p-neutral">17 as usual or explained</span></p>
+                <h3>Genes that differ from the usual</h3>
+                <table><tr><th>Gene</th><th>Activity</th><th>Result</th><th>Medicines with guidance</th></tr><tr><td>UGT1A1</td><td>Intermediate</td><td>Indeterminate or Intermediate Metabolizer (*1/*80 OR *1/*80+*28 OR *1/*80+*37)</td><td>atazanavir</td></tr><tr><td>CYP2C19</td><td>Intermediate</td><td>Intermediate Metabolizer (*1/*2)</td><td>clopidogrel, citalopram, escitalopram, sertraline, voriconazole and 9 more</td></tr><tr><td>CYP3A5</td><td>Poor</td><td>Poor Metabolizer (*3/*3)</td><td>tacrolimus</td></tr><tr><td>CYP2C9</td><td>Intermediate</td><td>Intermediate Metabolizer (*1/*2)</td><td>celecoxib, flurbiprofen, fosphenytoin, ibuprofen, lornoxicam and 5 more</td></tr><tr><td>SLCO1B1</td><td>Decreased</td><td>Decreased Function (*1/*15)</td><td>rosuvastatin, simvastatin, atorvastatin, lovastatin, pitavastatin and 2 more</td></tr><tr><td>CYP2D6</td><td>Poor</td><td>Poor Metabolizer (*3/*68 + *4)</td><td>atomoxetine, codeine, nortriptyline, tamoxifen, tramadol and 12 more</td></tr><tr><td>NAT2</td><td>Intermediate</td><td>Intermediate Metabolizer (*4/*5)</td><td>hydralazine</td></tr></table>
+                <p class="small">UGT1A1: the result is uncertain. PharmCAT found three possible results: *1/*80 gives Indeterminate; *1/*80+*28 and *1/*80+*37 give Intermediate Metabolizer. Some positions in the gene were not read, and the reads do not show which versions sit together on one copy, so PharmCAT cannot tell these apart. In UGT1A1, *28 and *37 differ from other versions by the length of a short repeated stretch of DNA, which this kind of sequencing may not read well. A clinical laboratory test would settle it.</p>
+                <p class="small">One change in UGT1A1 did not reach our quality bar (quality score 19; 20 is needed). If it were counted, the result would read *1/*80+*28 (Intermediate Metabolizer). A clinical laboratory test would settle it.</p>
+                <p class="small">CYP2C19: this result assumes that the two changes that make *2 (c.332-23A&gt;G and c.681G&gt;A) sit on the same copy of the gene, as they almost always do. In rare cases they sit on different copies, which would be *2/*35, a poor metabolizer. The reads cannot show which. A clinical laboratory test would settle it.</p>
+                <p class="small">CYP2D6 was called from the sequencing reads with StellarPGx and given to PharmCAT, because PharmCAT cannot work out CYP2D6 from the variant file. CYP2D6 has a near-identical neighbour gene and copies that can be lost, doubled or joined; a clinical laboratory must confirm a CYP2D6 result before it guides a medicine.</p>
+                <p class="small">Medicines with guidance: the medicines that a CPIC guideline covers for this gene in PharmCAT&#x27;s own report (Strong recommendations first, then Moderate and Optional; at most five named). What each guideline says: https:/<wbr>/<wbr>cpicpgx.org/<wbr>guidelines/<wbr></p>
+                <h3>Other genes</h3>
+                <p><strong>Read as usual:</strong> G6PD, TPMT, CYP3A4, CYP2B6, DPYD, NUDT15, ABCG2.</p>
+                <table><tr><th>HLA gene</th><th>Types</th><th>Risk types that guidelines name</th></tr><tr><td>HLA-A</td><td>*01:01/*11:01</td><td>*31:01 negative</td></tr><tr><td>HLA-B</td><td>*08:01/*56:01</td><td>*15:02 negative, *57:01 negative, *58:01 negative</td></tr><tr><td>HLA-C</td><td>*01:02/*07:01</td><td>not used by PharmCAT</td></tr></table>
+                <p class="small">HLA types were read from the sequencing reads with OptiType 1.5.0. Typing from sequencing reads is a research result; a clinical laboratory must confirm an HLA type before it guides a medicine.</p>
+                <table><tr><th>Gene</th><th>Result</th><th>What PharmCAT says</th></tr><tr><td>RYR1</td><td>Reference/Reference</td><td>Uncertain Susceptibility</td></tr><tr><td>VKORC1</td><td>rs9923231 reference (C)/rs9923231 variant (T)</td><td>no phenotype given</td></tr><tr><td>CYP4F2</td><td>*1/*1</td><td>no phenotype given</td></tr><tr><td>CACNA1S</td><td>Reference/Reference</td><td>Uncertain Susceptibility</td></tr><tr><td>IFNL3</td><td>rs12979860 reference (C)/rs12979860 variant (T)</td><td>no phenotype given</td></tr><tr><td>CFTR</td><td>ivacaftor non-responsive CFTR sequence/ivacaftor non-responsive CFTR sequence</td><td>ivacaftor non-responsive in CF patients</td></tr><tr><td>F2</td><td>rs1799963 reference (G)/rs1799963 reference (G)</td><td>Prothrombin 20210A negative</td></tr><tr><td>F5</td><td>rs6025 reference (C)/rs6025 reference (C)</td><td>Factor V Leiden negative</td></tr></table>
+                <p class="small">CFTR: &quot;ivacaftor non-responsive in CF patients&quot; is PharmCAT&#x27;s wording for the CPIC guideline on ivacaftor, a medicine for cystic fibrosis (CF). It means that none of the CFTR changes that the ivacaftor drug label lists as responding to ivacaftor was found among the positions PharmCAT checks, so ivacaftor would not be expected to work if this person had CF. It is only about this medicine: it says nothing about whether the person has CF or is a carrier of CF (carrier results are in the Planning a family part).</p>
+                <p class="small"><strong>Do not start, stop or change any medicine because of this report. Show it to a doctor or pharmacist.</strong></p>
+                <h3>GLP-1 medicines <span class="pill p-early">Early research</span></h3>
+                <p class="small">How genes may change the response to semaglutide and tirzepatide.</p>
+                <table><tr><th>Result</th><th>In this genome</th><th>What the studies found</th></tr><tr><td>Rare GLP1R variants</td><td>None found</td><td>In one study, carriers lost 2.4% of their weight on semaglutide, against 8.8% for similar people without a variant. Tirzepatide was much less affected. GLP1R, chromosome 6. Large effect, seen in few carriers.</td></tr><tr><td>GLP1R rs10305420</td><td>1 copy</td><td>Slightly more weight loss on average, about 0.76 kg per copy. Too small to predict one person&#x27;s response. GLP1R, chromosome 6. Small effect, confirmed in three groups of people.</td></tr><tr><td>ARRB1 rs140226575</td><td>No copy</td><td>For people with type 2 diabetes. Each copy went with a 0.25% greater fall in HbA1c on a GLP-1 medicine. It says nothing about weight. ARRB1, chromosome 11. Blood sugar response only.</td></tr></table>
+                <div class="box"><p><strong>These findings are not in any clinical guideline. They must not be used to choose or dose a medicine.</strong></p></div>
+                <hr class="page">
+                <h2>Polygenic scores</h2><p>A polygenic score adds up many small effects of common variants. It is a statistical estimate, not a diagnosis. &quot;43 of 100&quot; means the score is higher than that of about 43 of every 100 people in the comparison group. It is not a risk in percent.</p><p><span class="pill p-neutral">10 scores calculated</span> <span class="pill p-neutral">2 in the top or bottom 10 of 100</span> <span class="pill p-neutral">11 not calculated</span></p>
+                <p class="small">Comparison group: the 525 people labelled EUR in the reference panel (1000 Genomes), the group this genome is most similar to (probability 1.00). The label is a statistical similarity, not a statement about a person&#x27;s origin or identity.</p>
+                <h3>Blood markers</h3>
+                <table><tr><td>LDL cholesterol</td><td></td><td>43 of 100</td><td>89% read · less certain; 680 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>HDL cholesterol</td><td></td><td>77 of 100</td><td>89% read · less certain; 1038 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>Triglycerides</td><td></td><td>75 of 100</td><td>89% read · less certain; 710 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>HbA1c</td><td></td><td>57 of 100</td><td>89% read · less certain; 703 variants are not on chromosomes 1 to 22; [1]</td></tr></table>
+                <h3>Heart and circulation</h3>
+                <table><tr><td>High blood pressure</td><td></td><td>5 of 100</td><td>89% read · less certain; 6994 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>Coronary artery disease</td><td></td><td>40 of 100</td><td>89% read · less certain; [2]</td></tr></table>
+                <h3>Other conditions</h3>
+                <table><tr><td>Kidney function (eGFR)</td><td></td><td>47 of 100</td><td>89% read · less certain; 783 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>Gout</td><td></td><td>13 of 100</td><td>89% read · less certain; 6903 variants are not on chromosomes 1 to 22; [1]</td></tr><tr><td>Type 2 diabetes</td><td></td><td>50 of 100</td><td>89% read · less certain; 6930 variants are not on chromosomes 1 to 22; [1]</td></tr></table>
+                <h3>Body measures</h3>
+                <table><tr><td>Body mass index</td><td></td><td>8 of 100</td><td>[3]</td></tr></table>
+                <ul class="small"><li>A blue dot marks a score at or below 10, or at or above 90, of 100.</li><li>&quot;Less certain&quot;: fewer than 95 of every 100 of the score&#x27;s variants could be read in this genome.</li><li>Numbers in brackets are the papers of the scores, listed with their licences on page 19.</li><li>Not calculated on purpose: Breast cancer: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Prostate cancer: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Colorectal cancer: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Atrial fibrillation: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Ischaemic stroke: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Asthma: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Glaucoma: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Inflammatory bowel disease: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Bone mineral density (heel): no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Height: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Not calculated on purpose: Alzheimer&#x27;s disease: no named licence, and PGS_ALLOW_CATALOG_DEFAULT is no (open licences only).</li><li>Scores work less well in people whose ancestry differs from the groups the score was made in.</li><li>How well each score predicts was not checked by this pipeline.</li></ul>
+                <hr class="page">
+                <h2>Traits</h2><p>Thirteen traits. They are not medical advice, and genes are only part of each story.</p><p><span class="pill p-neutral">13 traits</span></p>
+                <p class="small">Food and drink, Senses and looks, Body. Evidence: three dots strong, two moderate, one weak.</p>
+                <div class="card"><div class="body"><p class="small">MILK SUGAR (LACTASE)</p><p><strong>Likely keeps making lactase</strong></p><p>Likely to keep making lactase as an adult (lactase persistence).</p><p class="grey small">LCT/MCM6 · rs4988235 (-13910*T, 2 copies)</p></div></div><div class="card"><div class="body"><p class="small">CAFFEINE</p><p><strong>Often called a fast caffeine processor</strong></p><p>In studies, the A allele went with more CYP1A2 activity, the enzyme that breaks down most caffeine. The evidence is weak and the studies disagree.</p><p class="grey small">CYP1A2 · rs762551 A/A · evidence: weak</p></div></div><div class="card"><div class="body"><p class="small">ALCOHOL FLUSH</p><p><strong>No flush from this variant</strong></p><p>No copy of ALDH2*2. The usual, active enzyme; this variant does not cause a flush.</p><p class="grey small">ALDH2 · rs671 G/G · evidence: strong</p></div></div>
+                <div class="card"><div class="body"><p class="small">ALCOHOL BREAKDOWN</p><p><strong>Usual alcohol breakdown</strong></p><p>ADH1B*1/*1 (C/C at rs1229984): two copies of ADH1B*1, the usual, slower form of this enzyme.</p><p class="grey small">ADH1B · rs1229984 C/C · evidence: strong</p></div></div><div class="card"><div class="body"><p class="small">BITTER TASTE OF PTC AND PROP</p><p><strong>Likely tastes it bitter, less strongly</strong></p><p>Likely to find PTC and PROP bitter, usually less than PAV/PAV.</p><p class="grey small">TAS2R38 · PAV/AVI haplotypes · evidence: strong</p></div></div><div class="card"><div class="body"><p class="small">BLUE OR BROWN EYES</p><p><strong>The usual blue-eye genotype</strong></p><p>The genotype that most blue-eyed people have.</p><p class="grey small">HERC2 · rs12913832 G/G · evidence: strong</p></div></div>
+                <div class="card"><div class="body"><p class="small">RED HAIR / FAIR SKIN VARIANTS</p><p><strong>None of the 5 red-hair variants found</strong></p><p>No copy of the five red hair / fair skin variants in MC1R that were read.</p><p class="grey small">MC1R · no copies found · evidence: strong</p></div></div><div class="card"><div class="body"><p class="small">FRECKLES AND TANNING</p><p><strong>No copy of the freckling variant</strong></p><p>No copy of the T allele, which in studies went with more freckles and less ability to tan.</p><p class="grey small">IRF4 · rs12203592 C/C · evidence: moderate</p></div></div><div class="card"><div class="body"><p class="small">STRAIGHT OR CURLY HAIR</p><p><strong>One copy of the straight-hair variant</strong></p><p>One copy of the T allele, which in a study of people of European descent went with straighter hair.</p><p class="grey small">TCHH · rs11803731 A/T · evidence: moderate</p></div></div>
+                <div class="card"><div class="body"><p class="small">EARWAX TYPE</p><p><strong>Wet earwax</strong></p><p>Wet earwax type expected: no copy of the dry-type allele (538A).</p><p class="grey small">ABCC11 · rs17822931 C/C · evidence: strong</p></div></div><div class="card"><div class="body"><p class="small">SECRETOR STATUS</p><p><strong>Likely a non-secretor</strong></p><p>Two copies of the FUT2 stop change: likely a non-secretor (no blood group antigens in saliva and gut mucus).</p><p class="grey small">FUT2 · rs601338 A/A · evidence: strong</p></div></div><div class="card"><div class="body"><p class="small">MUSCLE PROTEIN ALPHA-ACTININ-3</p><p><strong>No alpha-actinin-3</strong></p><p>No alpha-actinin-3 in fast muscle fibres. This is common (about 18% of healthy white people in the 2003 study) and causes no disease.</p><p class="grey small">ACTN3 · rs1815739 T/T · evidence: moderate</p></div></div>
+                <div class="card"><div class="body"><p class="small">ABO BLOOD GROUP</p><p><strong>Blood group A (predicted)</strong></p><p>Blood group A, predicted from DNA and not checked against a blood test.</p><p class="grey small">ABO · rs41302905 C/C, rs8176719 T/TC, rs8176746 G/G, rs8176747 C/C · evidence: strong</p></div></div>
+                <h3>Why these traits, and their sources</h3>
+                <ul class="small"><li>Alcohol flush (ALDH2 rs671): A single amino acid change that makes the enzyme inactive; one copy is enough (dominant). Evidence: strong. Crabb DW et al., 1989, J Clin Invest, PMID 2562960.</li><li>Alcohol breakdown (ADH1B rs1229984, Arg48His): ADH1B*2 (His48) makes an alcohol dehydrogenase with a 70- to 80-fold higher turnover than ADH1B*1 (Arg48) in enzyme studies, so alcohol is turned into acetaldehyde faster. This variant changes how fast alcohol is turned into acetaldehyde, not how much a person can drink; other genes and the liver also count. ADH1B*3 (Arg370Cys), found mainly in people of African descent, is not read. Evidence: strong. Edenberg HJ et al., 2007, Alcohol Res Health, PMID 17718394.</li><li>Bitter taste of PTC and PROP (TAS2R38 rs713598, rs1726866, rs10246939): The haplotypes of three sites explained 55 to 85% of the differences in PTC taste. PTC and PROP are bitter test substances; the same receptor tastes some bitter vegetables. Evidence: strong. Kim UK et al., 2003, Science, PMID 12595690; Fischer ME et al., 2014, J Nutrigenet Nutrigenomics, PMID 25634331.</li><li>Blue or brown eyes (HERC2 rs12913832): The best single predictor of blue versus brown eyes in Europeans; other genes add to it. This one variant explains much, but not all, of eye colour. Other genes add to it, some people with A/A or A/G have blue eyes, and green or hazel eyes are not predicted. Evidence: strong. Sturm RA et al., 2008, Am J Hum Genet, PMID 18252222.</li><li>Red hair / fair skin variants (MC1R rs1805006, rs11547464, rs1805007, rs1805008, rs1805009): A meta-analysis linked these five variants to red hair (and some to fair skin). These variants are found more often in people with red hair and fair skin. Many people who carry them do not have red hair. This is a count, not a prediction of hair colour. Evidence: strong. Raimondi S et al., 2008, Int J Cancer, PMID 18366057.</li><li>Freckles and tanning (IRF4 rs12203592): The T allele went with less ability to tan in a genome-wide study of people of European descent, and with more freckling in a later study of adolescents and adults. Evidence is moderate. The tanning result comes from people of European descent in the US and Australia. Many genes and time in the sun shape freckles and tanning; this one variant does not predict either on its own. Evidence: moderate. Han J et al., 2008, PLoS Genet, PMID 18483556; Duffy DL et al., 2010, Am J Hum Genet, PMID 20602913.</li><li>Straight or curly hair (TCHH rs11803731, Leu790Met): With more copies of the T allele, the share of people with straight hair went up, in three Australian samples of European descent; the variant explained about 6% of the differences. Evidence is moderate and comes from people of European descent; in 1000 Genomes the T allele is rare in East Asian and African samples. Many other genes shape hair; this one variant does not predict hair type on its own. Evidence: moderate. Medland SE et al., 2009, Am J Hum Genet, PMID 19896111.</li><li>Earwax type (ABCC11 rs17822931): This one variant decided wet or dry earwax in the study that found it. A rare 27-base deletion in ABCC11 that also gives dry earwax is not read. Evidence: strong. Yoshiura K et al., 2006, Nat Genet, PMID 16444273.</li><li>Secretor status (FUT2 rs601338): Two copies of this stop change explained most non-secretors; the norovirus link was shown for common GII strains. Other, rarer non-secretor changes in FUT2 are not read. Evidence: strong. Kelly RJ et al., 1995, J Biol Chem, PMID 7876235; Thorven M et al., 2005, J Virol, PMID 16306606.</li><li>Muscle protein alpha-actinin-3 (ACTN3 rs1815739, R577X): The genotype is clear and two X copies mean no alpha-actinin-3; the link to sport is small and not found for strength in the general population. The genotype is clear, but its effect on sport performance is small: in a meta-analysis R/R was more common among sprint and power athletes in Europeans, and the genotype was not linked to strength or physical capability in the general population. Evidence: moderate. Yang N et al., 2003, Am J Hum Genet, PMID 12879365; Alfred T et al., 2011, Hum Mutat, PMID 21542061.</li><li>ABO blood group (ABO rs8176719, rs41302905, rs8176746, rs8176747): A single-base deletion makes the common O allele, and a few changes in the last exon make B instead of A. In the bloodTyper study, typing of blood group antigens (ABO among them) from whole genomes agreed with blood tests in over 99% of results. Only the ABO group is read, not Rh (positive or negative): short reads cannot reliably tell whether the RHD gene is missing. A1 and A2, weak subgroups and rare O alleles are not told apart. Never use this for a transfusion; only a blood test decides the blood group. Evidence: strong. Yamamoto F et al., 1990, Nature, PMID 2333095; Lane WJ et al., 2018, Lancet Haematol, PMID 29780001.</li><li>Milk sugar and caffeine: the sources are in the list on page 19.</li></ul>
+                <h3>Left out on purpose</h3>
+                <ul class="small"><li>MTHFR: The ACMG found that MTHFR polymorphism testing has minimal clinical use and should not be ordered as part of a routine evaluation for thrombophilia (Hickey SE et al., 2013, Genet Med, PMID 23288205).</li><li>Chronotype, vitamin D level, asparagus smell, coriander (cilantro) taste: Single variants explain too little of these; the evidence is too weak to report.</li><li>MC1R rs1110400 (I155T): Linked to melanoma, but not to red hair or fair skin, in the meta-analysis used here.</li></ul>
+                <hr class="page">
+                <h2>About this genome</h2><p>Where the genome sits among reference groups, how good the data is, and the files it is stored in.</p>
+                <h3>Genetic ancestry estimate</h3>
+                <p><strong>Most similar reference group: European (EUR), probability 1.00.</strong></p>
+                <ul><li>African (AFR): 0.00</li><li>Admixed American (AMR): 0.00</li><li>East Asian (EAS): 0.00</li><li>European (EUR): 1.00</li><li>South Asian (SAS): 0.00</li></ul>
+                <p class="small">This describes how similar the genome is to the reference groups of the 1000 Genomes Project. It is not ethnicity or nationality, and it says nothing about how a person sees themselves. The pipeline uses it to choose the comparison group for the polygenic scores.</p>
+                <h3>Maternal and paternal lines</h3>
+                <p>Not available: step 05b has not run.</p>
+                <p class="small">A haplogroup names a branch of the human family tree. Mitochondrial DNA is passed on by the mother to all her children, and the Y chromosome by the father to his sons, so each follows one line of ancestry far back in time. Neither says anything about health, and each is one line among the many ancestors of a person.</p>
+                <p class="small">Maternal line: HaploGrep 3 (Schonherr et al., 2023, Nucleic Acids Res, PMID 37070190) with PhyloTree 17 Forensic Update 1.3 (van Oven and Kayser, 2009, Hum Mutat, PMID 18853457; Dur et al., 2021, Int J Mol Sci, PMID 34072215). Paternal line: Yleaf (Ralf et al., 2018, Mol Biol Evol, PMID 29518227) with the YFull tree v14 (YFull, CC BY 4.0).</p>
+                <h3>Sequencing and variant calling quality</h3>
+                <ul><li><strong>33x</strong> Median read depth (chromosomes 1 to 22)</li><li><strong>3,913,012</strong> SNPs (passed the filters)</li><li><strong>910,282</strong> Insertions and deletions (passed the filters)</li><li><strong>1.98</strong> Ti/Tv (around 2.0 for a whole genome)</li><li><strong>1.44</strong> Het/hom SNPs (around 1.5 in many European genomes, higher in African genomes)</li></ul>
+                <p class="small">Sex chromosomes: XX (two X chromosomes), read from the genome.</p>
+                <p class="small">Depth of X / chromosomes 1 to 22: 0.9748 (about 1 with two X, about 0.5 with one). Depth of Y / chromosomes 1 to 22: 0.0000 (about 0 without Y, about 0.5 with one).</p>
+                <h3>Quality checks</h3>
+                <p>The quality checks passed, with a warning to look at (below).</p>
+                <table><tr><th>Check</th><th>Result</th><th>Cut-off</th><th>Verdict</th></tr><tr><td>Contamination (VerifyBamID2)</td><td>0.00%</td><td>at most 2.00%</td><td>passed</td></tr><tr><td>Same person in the CRAM and the VCF (somalier)</td><td>0.992</td><td>at least 0.90</td><td>passed</td></tr><tr><td>Sex chromosomes read by somalier</td><td>XX</td><td>-</td><td>for information</td></tr><tr><td>Sex chromosomes: somalier and step 02 agree</td><td>yes</td><td>agree</td><td>passed</td></tr><tr><td>Mean depth on chr1-22</td><td>32.1x</td><td>at least 30x</td><td>passed</td></tr><tr><td>Bases at 10x or more</td><td>97.1%</td><td>-</td><td>for information</td></tr><tr><td>Bases at 15x or more</td><td>96.6%</td><td>-</td><td>for information</td></tr><tr><td>Bases at 20x or more</td><td>95.2%</td><td>at least 90%</td><td>passed</td></tr><tr><td>Bases at 30x or more</td><td>66.7%</td><td>-</td><td>for information</td></tr><tr><td>Reads mapped</td><td>99.87%</td><td>more than 98%</td><td>passed</td></tr><tr><td>Duplicate reads</td><td>10.93%</td><td>less than 10%</td><td>warning</td></tr><tr><td>Median insert size</td><td>432 bases</td><td>more than 300 bases</td><td>passed</td></tr><tr><td>Ti/Tv of SNPs</td><td>1.98</td><td>-</td><td>for information</td></tr><tr><td>Heterozygous / homozygous-alternative calls</td><td>1.44</td><td>-</td><td>for information</td></tr></table>
+                <p class="small">Duplicate reads: Reads marked as PCR or optical duplicates.</p>
+                <p class="small">Screened genes: 109 of 189 have every coding base read 20 times or more. Below that: CBS 0.0%, SMN1 5.4%, HBA2 53.3%, RPGR 74.7%, NEB 84.1%, OTC 91.7%, TNXB 92.5%, GBA1 93.6%, PMS2 94.4%, ACAT1 94.4%, DHDDS 95.4%, BBS2 96.6% and 68 more (qc/qc_genes.tsv).</p>
+                <p class="small">CBS (0.0% at 20x): GRCh38 holds a false extra copy of this part of chromosome 21, so many short reads here map with low confidence and are not counted (Wagner et al. 2022, Nature Biotechnology, doi 10.1038/s41587-021-01158-1). Variants here can be missed.</p>
+                <p class="small">SMN1 (5.4% at 20x): Nearly identical to SMN2, so reads cannot be placed on one copy; SMN1 copies are counted in step 06 (Parascopy) instead.</p>
+                <p class="small">HBA2 (53.3% at 20x): HBA1 and HBA2 are nearly identical copies; alpha thalassemia deletions are read from depth in step 08.</p>
+                <p class="small">HBA1 (98.4% at 20x): HBA1 and HBA2 are nearly identical copies; alpha thalassemia deletions are read from depth in step 08.</p>
+                <p class="small">The cut-offs are the laboratory&#x27;s own settings. The defaults are example values from Marshall et al. 2020 (npj Genomic Medicine), which gives them as examples used by laboratories, not as agreed standards. Contamination: VerifyBamID2; same person and sex chromosomes: somalier; coverage: mosdepth; reads: samtools stats; calls: bcftools stats.</p>
+                <h3>Accuracy check against GIAB</h3>
+                <table><tr><th>Type</th><th>Recall (known variants found)</th><th>Precision (calls that are right)</th></tr><tr><td>SNPs</td><td>99.49%</td><td>99.87%</td></tr><tr><td>Insertions and deletions</td><td>99.43%</td><td>99.77%</td></tr></table>
+                <p class="small">This genome is a reference sample with a published answer from Genome in a Bottle (GIAB). Truth set: GIAB HG001 GRCh38 v4.2.1 benchmark (chr1-22, confident regions only). It covers only chromosomes 1 to 22 inside GIAB&#x27;s confident regions, not chrX, chrY or the hardest parts of the genome.</p>
+                <h3>Accuracy check against GIAB, chr20:10000000-20000000 only</h3>
+                <table><tr><th>Type</th><th>Recall (known variants found)</th><th>Precision (calls that are right)</th></tr><tr><td>SNPs</td><td>99.46%</td><td>99.96%</td></tr><tr><td>Insertions and deletions</td><td>99.44%</td><td>99.76%</td></tr></table>
+                <p class="small">This genome is a reference sample with a published answer from Genome in a Bottle (GIAB). Truth set: GIAB HG001 GRCh38 v4.2.1 benchmark (chr1-22, confident regions only). It covers only chr20:10000000-20000000, inside GIAB&#x27;s confident regions: a small part of the genome, not the whole-genome check.</p>
+                <h3>Your data files</h3>
+                <table><tr><th>File</th><th>Where (in the results folder unless a full path)</th><th>Size</th><th>MD5</th></tr><tr><td>Alignment (CRAM)</td><td>NA12878.final.cram</td><td>15.8 GB</td><td><code>7b60651143aa1b18e807ced767886fd2</code> (checked by step 01)</td></tr><tr><td>Alignment index</td><td>NA12878.final.cram.crai</td><td>1.4 MB</td><td><code>cc4cbfd43c2ee258a09ed505f6b4491e</code></td></tr><tr><td>Variants (VCF)</td><td>variants/NA12878.vcf.gz</td><td>132.7 MB</td><td><code>7153c9275ad7644c6b9e0b145d8dbcfb</code></td></tr><tr><td>VCF index</td><td>variants/NA12878.vcf.gz.tbi</td><td>1.6 MB</td><td><code>5e6e465ada0aa09327c4eb15ff88d4b2</code></td></tr><tr><td>All positions (gVCF)</td><td>variants/NA12878.g.vcf.gz</td><td>848.3 MB</td><td><code>a5d39823ac76aad10db758cdc03d7480</code></td></tr><tr><td>gVCF index</td><td>variants/NA12878.g.vcf.gz.tbi</td><td>761.9 kB</td><td><code>287a0007604e80ad0871131e3ddd1b28</code></td></tr></table>
+                <p class="small">To read the CRAM file a program needs the same reference genome: GRCh38_full_analysis_set_plus_decoy_hla.fa (GRCh38, MD5 64b32de2fc934679c16e83a2bc072064).</p>
+                <div class="box amber"><p>These files identify the person, and in part their parents, children and other relatives. Store them encrypted where possible and share them only with people and services you trust.</p></div>
+                <ul class="small"><li>CRAM: every sequencing read, lined up against the reference genome. It is the largest file and holds everything the other files were made from.</li><li>VCF: the places where this genome differs from the reference and that passed the caller&#x27;s filters.</li><li>gVCF: the same differences, plus the stretches where the genome matches the reference. It is needed to say &quot;checked and normal&quot; at a position, not only &quot;no difference found&quot;.</li><li>Index files (.crai, .tbi) let programs jump to one region. Keep each next to its file.</li></ul>
+                <hr class="page">
+                <h2>How this report was made</h2>
+                <h3>Limits</h3>
+                <ul class="small"><li>This report looks only at what the pipeline tests. Most genes and most kinds of change are not looked at.</li><li>A finding that is not here can still exist. A clean result lowers a chance; it does not rule it out.</li><li>The sex chromosomes (XX or XY) are read from the read depth of the genome. They are used only to read genes on the X chromosome. They say nothing about gender, and a laboratory test is needed to rule out other patterns.</li><li>The results come from research software. None of its parts is validated as a clinical test.</li><li>Any finding must be confirmed by a clinical laboratory before anyone acts on it.</li></ul>
+                <h3>Genes that need other methods</h3>
+                <p class="small">In these genes the usual disease-causing change is not a small change that step 03 can see. A clean result in step 03 does not rule out carrier status for them.</p>
+                <table><tr><th>Gene</th><th>Why step 03 cannot clear it</th><th>Where it is looked at</th></tr><tr><td>SMN1</td><td>copy number matters and SMN2 is a near-identical copy</td><td>Step 06: Two copies of SMN1 (the usual number)</td></tr><tr><td>HBA1</td><td>most alpha thalassemia comes from deletions of the gene</td><td>Step 08: No deletion found among the ones this step knows; read depth cannot tell it from -a3.7/aaa3.7, -a4.2/aaa4.2</td></tr><tr><td>HBA2</td><td>most alpha thalassemia comes from deletions of the gene</td><td>Step 08: No deletion found among the ones this step knows; read depth cannot tell it from -a3.7/aaa3.7, -a4.2/aaa4.2</td></tr><tr><td>FMR1</td><td>fragile X is a CGG repeat expansion</td><td>Step 07: No signal (not a negative test)</td></tr><tr><td>FXN</td><td>Friedreich ataxia is a GAA repeat expansion in intron 1</td><td>Step 07, ExpansionHunter: Normal range (estimated 9 / 9 units)</td></tr><tr><td>AFF2</td><td>FRAXE is a CCG repeat expansion at the start of the gene</td><td>Step 07, ExpansionHunter: Normal range (estimated 20 / 20 units)</td></tr><tr><td>DMD</td><td>many disease-causing changes are large deletions or duplications</td><td>Step 09b, large deletions of 1,000 to 100,000 bases only (duplications not checked): none found</td></tr><tr><td>CYP21A2</td><td>has a near-identical pseudogene copy and needs its own caller</td><td>Not looked at by this pipeline yet</td></tr><tr><td>TNXB</td><td>has a pseudogene copy (TNXA) in the same duplicated region as CYP21A2</td><td>Not looked at by this pipeline yet</td></tr><tr><td>GBA1 (GBA)</td><td>has a near-identical pseudogene copy and needs its own caller</td><td>Not looked at by this pipeline yet</td></tr></table>
+                <h3>Repeats not assessed</h3>
+                <table><tr><th>Repeat</th><th>Why it is left out</th></tr><tr><td>NIPA1</td><td>STRchive rates the link Disputed (a proposed ALS modifier), and its disease range starts one unit above the normal range</td></tr><tr><td>RFC1</td><td>not assessed: STRchive says the disease needs a pathogenic motif (AAGGG, ACAGG, AAAGG or CAGGG), while other motifs (AAAAG, AAAGGG) can expand to 200 units without disease; a length estimate cannot tell them apart</td></tr><tr><td>PABPN1</td><td>STRchive counts any alanine codon (GCN) over 31 bases; ExpansionHunter&#x27;s (GCG)* region covers 18 bases, so the counts do not match</td></tr><tr><td>PHOX2B</td><td>a polyalanine (GCN) repeat with typical onset at 0-2 years (STRchive); ExpansionHunter&#x27;s region (20 units in the reference) and STRchive&#x27;s count (15.7) do not match</td></tr><tr><td>ATXN8OS</td><td>a two-part repeat (CTA and CTG) in ExpansionHunter&#x27;s catalog; STRchive notes reduced penetrance at all allele sizes</td></tr><tr><td>NOTCH2NL</td><td>STRchive: detection may be hard because of paralogy with NOTCH2, NOTCH2NL, NBPF14, NBPF19 and others, and short reads are reported unreliable for sizing large expansions here</td></tr><tr><td>CBL</td><td>STRchive: the expansion was linked to an 11q deletion in 2 cases and causality is unclear</td></tr><tr><td>DIP2B</td><td>STRchive rates the link Disputed</td></tr></table>
+                <h3>Large deletions (step 09b)</h3>
+                <p class="small">Delly 2.8.2 looked for deletions and other large changes in the whole genome, using read pairs and split reads. The report shows deletions of 1,000 to 100,000 bases that remove coding exons of the genes screened elsewhere in this report (ACMG SF v3.3 and the carrier lists), by the MANE Select transcript of each gene. A deletion is shown only when Delly&#x27;s own filters pass and the read depth over it shows one or both copies missing.</p>
+                <ul class="small"><li>Not looked at: SLC37A4 (no MANE Select coding region on chromosomes 1 to 22, X or Y in MANE&#x27;s gene models, so no deletion in it can be shown here).</li><li>How well this step finds deletions was checked on the NA12878 reference genome against the Platinum Pedigree truth set (deletions of 1,000 bases or more). The filters were chosen on chromosomes 1, 3, 5 and the other odd-numbered ones, then tested once on the even-numbered ones: there the step found 279 of the 380 known deletions (73%), and 280 of its 323 calls were real (87%). The X and Y chromosomes were not part of the check.</li><li>Duplications are not reported: they were not checked against a reference genome with known answers.</li><li>For genes on the ACMG list, whether ACMG would report a deletion was not judged here.</li><li>Numbers: 34056 large changes from Delly (BND 11085, DEL 13471, DUP 3788, INS 1728, INV 3984); 1207 deletions passed Delly&#x27;s filters with at least 1,000 bases; of these, 44 left out by Delly&#x27;s per-sample filter, 216 because the read depth does not show a missing copy, 174 because longer than 100,000 bases; 773 kept; 0 of them remove coding exons of the screened genes.</li></ul>
+                <h3>Wider screen</h3>
+                <p class="small">The wider screen looks at the 4,336 genes rated Definitive or Strong by at least one group in GenCC (the Gene Curation Coalition), which pools ratings from ClinGen and other groups. Only changes that ClinVar lists as pathogenic or likely pathogenic with 2 or more review stars count, and only calls of good quality (genotype quality 20 or more, read depth 10 or more). Genes already in the carrier or ACMG parts are not repeated.</p>
+                <p class="small">How GenCC&#x27;s inheritance terms are read: autosomal dominant as dominant, autosomal recessive as recessive, semidominant as semidominant; X-linked recessive, and X-linked where the submitter wrote XLR or monoallelic_X_hemizygous, as X-linked recessive (one copy on one of two X chromosomes: carrier); X-linked where the submitter wrote XLD or monoallelic_X_heterozygous as X-linked dominant (one copy is enough); X-linked without more detail as X-linked (one copy on one of two X chromosomes: carrier, with a note that some X-linked conditions cause symptoms in women); mitochondrial, unknown, Y-linked, digenic and any other term as unclear, which needs specialist review.</p>
+                <p class="small">GenCC file of Sun, 13 Dec 2026 06:01:32 GMT (submissions up to 2026-12-13), MD5 3978d3774713624ca1fabf21b3653be5. GenCC data are released under CC0 1.0.</p>
+                <p class="small">ClinVar file dated 2026-12-15. Known carrier list: 125 genes: the 113 genes of the ACMG carrier screening list (97 recessive and 16 X-linked), and 12 more recessive genes for muscle-metabolism conditions; changes count when ClinVar lists them as pathogenic or likely pathogenic with at least 2 review stars.</p>
+                <h3>Versions</h3>
+                <table><tr><td>Sample</td><td>NA12878</td></tr><tr><td>Made on</td><td>2026-12-20 14:27</td></tr><tr><td>Reference genome</td><td>GRCh38</td></tr><tr><td>Sex chromosomes</td><td>XX (two X chromosomes), read from the genome.</td></tr><tr><td>PharmCAT</td><td>3.4.0 (data 2026-07-13-11-40)</td></tr><tr><td>HLA typing</td><td>OptiType 1.5.0</td></tr><tr><td>ExpansionHunter</td><td>5.0.0</td></tr><tr><td>Delly</td><td>2.8.2</td></tr><tr><td>Pipeline fingerprint</td><td>06da637fcfea1aa5c41f6681546fd9ed</td></tr></table>
+                <h3>Data versions</h3>
+                <p class="small">The databases and lists this report was made with. Each file is pinned to one version and checked by its MD5 checksum when it is downloaded.</p>
+                <table><tr><th>What</th><th>Version</th><th>Detail</th></tr><tr><td>Reference genome</td><td>GRCh38_full_analysis_set_plus_decoy_hla (1000 Genomes)</td><td>MD5 64b32de2fc934679c16e83a2bc072064</td></tr><tr><td>ClinVar</td><td>20261215</td><td>MD5 829f5cbbca67480d313230ddd2aa627f; clinvar_20261215.vcf.gz</td></tr><tr><td>ACMG SF gene list</td><td>v3.3</td><td>MD5 8711e8834b7a69838beb04f05076a8ea; 84 genes, genes_acmg_sf_v3.3.txt</td></tr><tr><td>ACMG SF rules</td><td>v3.3</td><td>MD5 aa5a0d6f38461445b250d9d6b77e1958; acmg_sf_v3.3_rules.tsv</td></tr><tr><td>Carrier genes, recessive</td><td>ACMG Tier 3 (2021) and 12 muscle-metabolism genes (2026-12-18)</td><td>MD5 da3c74c5035e61d13c97dafd09276134; 109 genes, genes_carrier_tier3_AR.txt</td></tr><tr><td>Carrier genes, X-linked</td><td>ACMG Tier 3 (2021)</td><td>MD5 aedfd92491d444709ac398941b427314; 16 genes, genes_carrier_tier3_XL.txt</td></tr><tr><td>GenCC gene-disease ratings</td><td>file of Sun, 13 Dec 2026 06:01:32 GMT</td><td>MD5 3978d3774713624ca1fabf21b3653be5; downloaded 2026-12-16 13:05:27 UTC</td></tr><tr><td>gnomAD (population frequency)</td><td>v4.1.1 exomes and genomes, local table</td><td>MD5 741c11753d4191aab82b27383b2f60b8; MD5 of the table&#x27;s MANIFEST.tsv; coding regions of the screened genes; BA1 exceptions: ba1_exceptions.tsv (MD5 b9109fa84325188ac5af140323327990)</td></tr><tr><td>Medicine gene definitions and guidance</td><td>PharmCAT 3.4.0 data of 2026-07-13-11-40</td><td>allele definitions and CPIC guidance as bundled in this PharmCAT release</td></tr><tr><td>Polygenic scores (PGS Catalog)</td><td>10 scores</td><td>PGS000116, PGS000682, PGS000685, PGS000686, PGS000688, PGS000699, PGS000706, PGS000711, PGS000713, PGS005198</td></tr><tr><td>Repeat catalogue</td><td>ExpansionHunter v5.0.0 variant catalog, GRCh38</td><td>MD5 33a6ee584a373c5d020e5a20e74a5ee8</td></tr><tr><td>STRchive repeat ranges</td><td>2.30.0 (commit 9f67c78b)</td><td>MD5 c5247ab3e6ff49d427732ac1629f74a0</td></tr><tr><td>SMA reference data</td><td>Parascopy data v1.7, Zenodo record 15019940</td><td>MD5 a95bf674f43317d3a4c1b8ddbb140945</td></tr><tr><td>SMA population models</td><td>Parascopy data v1.7, Zenodo record 15019940</td><td>MD5 244110d8fa883cf11334527ec2383498</td></tr><tr><td>Gene models (MANE Select)</td><td>MANE Select v1.5</td><td>MD5 e1987a7ad9b004a04c28c3500da116f2</td></tr><tr><td>gnomAD structural variants</td><td>gnomAD v4.1 SV sites</td><td>MD5 3ee614951c2f0c36659842876f7ce0ba</td></tr><tr><td>Regions left out of the deletion search</td><td>Delly v2.8.2 human.hg38.excl.tsv</td><td>MD5 55f6e74bf725c1bba89b3e7908cb915f</td></tr><tr><td>Ancestry reference panel</td><td>pgsc_1000G_v1</td><td>MD5 ce0727ec7e975bc5e4107f0e916b46c6</td></tr></table>
+                <hr class="page">
+                <h2>Sources and files</h2>
+                <h3>Sources</h3>
+                <ol class="small"><li>ClinVar, the public archive of reported variants (NCBI): https:/<wbr>/<wbr>www.ncbi.nlm.nih.gov/<wbr>clinvar/<wbr></li><li>Carrier gene list: Gregg AR et al. Genet Med 2021. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>s41436-021-01203-z</li><li>Actionable gene list: Lee K et al. ACMG SF v3.3. Genet Med 2025. https:/<wbr>/<wbr>doi.org/<wbr>10.1016/<wbr>j.gim.2025.101454</li><li>PharmCAT: Sangkuhl K et al. Clin Pharmacol Ther 2019. https:/<wbr>/<wbr>doi.org/<wbr>10.1002/<wbr>cpt.1568</li><li>Phenotype words: Caudle KE et al. Genet Med 2017. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>gim.2016.87</li><li>pgsc_calc and the PGS Catalog: Lambert SA et al. Nat Genet 2024. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>s41588-024-01937-x</li><li>Parascopy (SMN1): Prodanov T, Bansal V. Nat Commun 2022. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>s41467-022-30930-3</li><li>STRling (FMR1 repeat): Dashnow H et al. Genome Biol 2022. https:/<wbr>/<wbr>doi.org/<wbr>10.1186/<wbr>s13059-022-02826-4</li><li>AGG count for fragile X premutations: Kirk EP et al. N Engl J Med 2024. https:/<wbr>/<wbr>doi.org/<wbr>10.1056/<wbr>NEJMoa2314768</li><li>Lactase persistence alleles: Liebert A et al. Hum Genet 2017. https:/<wbr>/<wbr>doi.org/<wbr>10.1007/<wbr>s00439-017-1847-y</li><li>APOE types: Belloy ME et al. Neuron 2019. https:/<wbr>/<wbr>doi.org/<wbr>10.1016/<wbr>j.neuron.2019.01.056</li><li>CYP1A2 and caffeine: Koonrungsesomboon N et al. Pharmacogenomics J 2018. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>s41397-017-0011-3</li><li>ExpansionHunter: Dolzhenko E et al. Genome Res 2017;27(11):1895-1903. https:/<wbr>/<wbr>doi.org/<wbr>10.1101/<wbr>gr.225672.117</li><li>ExpansionHunter (sequence graphs): Dolzhenko E et al. Bioinformatics 2019;35(22):4754-4756. https:/<wbr>/<wbr>doi.org/<wbr>10.1093/<wbr>bioinformatics/<wbr>btz431</li><li>Repeat size ranges: STRchive, Hiatt L et al. Genome Med 2025;17(1):29. https:/<wbr>/<wbr>doi.org/<wbr>10.1186/<wbr>s13073-025-01454-4 (data under CC BY 4.0; ranges used as published, not changed)</li><li>Stranger 0.10.2 (second opinion on repeat sizes): https:/<wbr>/<wbr>github.com/<wbr>Clinical-Genomics/<wbr>stranger</li><li>GenCC submissions export (new format) of Sun, 13 Dec 2026 06:01:32 GMT, MD5 3978d3774713624ca1fabf21b3653be5. The following curated content was obtained from the Gene Curation Coalition (www.thegencc.org) which includes contributions from the following organizations: Ambry Genetics, Baylor College of Medicine Research Center, Broad Center for Mendelian Genomics, ClinGen, Franklin by Genoox, G2P, Genomics England PanelApp, Illumina, King Faisal Specialist Hospital and Research Center, Labcorp Genetics (formerly Invitae), Laboratory for Molecular Medicine, LiferaOmics, Myriad Women&#x27;s Health, Natera, Orphanet, PMGRC, PanelApp Australia, Stanford Center for Undiagnosed Diseases, University of Washington Center for Rare Disease Research (UW-CRDR). Gene-Disease Validity classifications [accessed 2026-12-16 13:05:27 UTC].</li><li>GenCC, the Gene Curation Coalition (www.thegencc.org): DiStefano MT et al. The Gene Curation Coalition: A global effort to harmonize gene-disease evidence resources. Genet Med 2022;24(8):1732-1742. https:/<wbr>/<wbr>doi.org/<wbr>10.1016/<wbr>j.gim.2022.04.017 (PMID 35507016). GenCC data are released under CC0 1.0 (https://thegencc.org/terms).</li><li>Delly: Rausch T et al. DELLY: structural variant discovery by integrated paired-end and split-read analysis. Bioinformatics 2012;28(18):i333-i339. doi:10.1093/<wbr>bioinformatics/<wbr>bts378. BSD-3-Clause.</li><li>MANE Select v1.5: Morales J et al. A joint NCBI and EMBL-EBI transcript set for clinical genomics and research. Nature 2022;604:310-315. doi:10.1038/<wbr>s41586-022-04558-8.</li><li>gnomAD-SV v4.1 structural variant sites (CC0), used for population frequency. The gnomAD structural variant reference was first described in: Collins RL et al. A structural variation reference for medical and population genetics. Nature 2020;581:444-451. doi:10.1038/<wbr>s41586-020-2287-8.</li><li>OptiType (HLA typing): Szolek A et al. Bioinformatics 2014;30(23):3310-3316. https:/<wbr>/<wbr>doi.org/<wbr>10.1093/<wbr>bioinformatics/<wbr>btu548</li><li>StellarPGx (CYP2D6): Twesigomwe D et al. Clin Pharmacol Ther 2021;110(3):741-749. https:/<wbr>/<wbr>doi.org/<wbr>10.1002/<wbr>cpt.2173</li><li>CPIC guideline for ivacaftor and CFTR: Clancy JP et al. Clin Pharmacol Ther 2014;95(6):592-597. https:/<wbr>/<wbr>doi.org/<wbr>10.1038/<wbr>clpt.2014.54</li><li>CYP2C19*2 redefined by PharmVar: Turner AJ et al. Clin Transl Sci 2026;19(8):e70684. https:/<wbr>/<wbr>doi.org/<wbr>10.1111/<wbr>cts.70684</li><li>Levy et al. Rare GLP1R variants and the response to GLP-1 receptor agonists. Nature Metabolism (2026). doi:10.1038/<wbr>s42255-026-01656-z</li><li>Su et al. A GLP1R variant and the efficacy of GLP-1 medicines. Nature (2026). doi:10.1038/<wbr>s41586-026-10330-z</li><li>Dawed et al. Pharmacogenomics of GLP-1 receptor agonists. Lancet Diabetes &amp; Endocrinology (2023). doi:10.1016/<wbr>S2213-8587(22)00340-0</li></ol>
+                <h3>Papers of the polygenic scores</h3>
+                <ul class="small"><li>[1] Sinnott-Armstrong N et al. Nat Genet (2021). doi:10.1038/<wbr>s41588-020-00757-z <strong>Open licence: CC BY 4.0.</strong></li><li>[2] Elliott J et al. JAMA (2020). doi:10.1001/jama.2019.22241 <strong>Open licence: CC0 1.0.</strong></li><li>[3] Smit RAJ et al. Nat Med (2025). doi:10.1038/<wbr>s41591-025-03827-z <strong>Open licence: CC BY 4.0.</strong></li></ul>
+                <p class="small">&quot;No named licence&quot;: the PGS Catalog lists no licence for the score. It asks users to cite the paper and to follow any terms set by its authors.</p>
+                <h3>Files read</h3>
+                <table><tr><th>Part</th><th>File (in the sample&#x27;s results folder)</th><th>Written</th></tr><tr><td>sex</td><td>sex/sex_check.tsv</td><td>2026-12-16 15:08</td></tr><tr><td>carrier clinvar</td><td>clinvar/carrier_findings.tsv</td><td>2026-12-18 12:06</td></tr><tr><td>carrier clinvar, other findings, actionable</td><td>clinvar/gnomad_frequency.tsv</td><td>2026-12-18 12:06</td></tr><tr><td>carrier clinvar</td><td>clinvar/<wbr>work/<wbr>clinvar_select_stats.json</td><td>2026-12-18 12:05</td></tr><tr><td>other findings</td><td>clinvar/<wbr>work/<wbr>clingen_stats.json</td><td>2026-12-18 12:06</td></tr><tr><td>other findings</td><td>clinvar/other_findings.tsv</td><td>2026-12-18 12:06</td></tr><tr><td>sma</td><td>sma/sma_result.tsv</td><td>2026-12-17 14:48</td></tr><tr><td>fragile x</td><td>fragile_x/<wbr>fragile_x_result.tsv</td><td>2026-12-18 03:10</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>repeats_status.txt</td><td>2026-12-18 03:15</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>repeats_result.tsv</td><td>2026-12-18 03:15</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>repeats_stats.json</td><td>2026-12-18 03:15</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>stranger_status.txt</td><td>2026-12-18 03:15</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>reviewer_status.txt</td><td>2026-12-18 03:15</td></tr><tr><td>repeats, repeats adult</td><td>fragile_x/<wbr>repeats/<wbr>repeats_stranger.tsv</td><td>2026-12-18 03:15</td></tr><tr><td>alpha thal</td><td>alpha_thal/<wbr>alpha_thal_result.tsv</td><td>2026-12-18 04:02</td></tr><tr><td>large deletions</td><td>large_deletions/<wbr>large_deletions_status.txt</td><td>2026-12-17 16:28</td></tr><tr><td>large deletions</td><td>large_deletions/<wbr>large_deletions_result.tsv</td><td>2026-12-17 16:28</td></tr><tr><td>large deletions</td><td>large_deletions/<wbr>large_deletions_stats.json</td><td>2026-12-17 16:28</td></tr><tr><td>actionable</td><td>clinvar/<wbr>actionable_findings.tsv</td><td>2026-12-18 12:06</td></tr><tr><td>pgx</td><td>pgx/pgx_calls.tsv</td><td>2026-12-18 02:40</td></tr><tr><td>pgx</td><td>pgx/positions_by_gene.tsv</td><td>2026-12-18 02:40</td></tr><tr><td>pgx</td><td>pgx/cyp2d6_status.txt</td><td>2026-12-18 02:39</td></tr><tr><td>pgx</td><td>pgx/hla_status.txt</td><td>2026-12-18 02:40</td></tr><tr><td>pgx</td><td>pgx/hla/hla_calls.tsv</td><td>2026-12-18 02:40</td></tr><tr><td>pgx</td><td>pgx/sensitivity_status.txt</td><td>2026-12-18 02:41</td></tr><tr><td>pgx</td><td>pgx/sensitivity_diff.tsv</td><td>2026-12-18 02:41</td></tr><tr><td>pgx</td><td>pgx/cyp2c19_star2.tsv</td><td>2026-12-18 02:41</td></tr><tr><td>glp1</td><td>glp1/glp1_result.tsv</td><td>2026-12-17 23:17</td></tr><tr><td>glp1</td><td>glp1/glp1_variants_found.tsv</td><td>2026-12-17 23:17</td></tr><tr><td>glp1</td><td>glp1/stats.json</td><td>2026-12-17 23:17</td></tr><tr><td>pgs</td><td>pgs/scores.tsv</td><td>2026-12-20 14:27</td></tr><tr><td>pgs</td><td>pgs/scores_skipped.tsv</td><td>2026-12-20 14:03</td></tr><tr><td>pgs, about genome</td><td>pgs/ancestry.tsv</td><td>2026-12-20 14:27</td></tr><tr><td>traits, apoe</td><td>lookups/lookups_result.tsv</td><td>2026-12-18 03:17</td></tr><tr><td>about genome</td><td>about/vcf_stats.tsv</td><td>2026-12-20 14:27</td></tr><tr><td>about genome</td><td>benchmark/<wbr>chr20_original/<wbr>summary.txt</td><td>2026-12-17 08:58</td></tr><tr><td>about genome</td><td>benchmark/<wbr>whole_genome/<wbr>summary.txt</td><td>2026-12-16 21:31</td></tr><tr><td>about genome</td><td>qc/qc_status.txt</td><td>2026-12-17 19:01</td></tr><tr><td>about genome</td><td>qc/qc_result.json</td><td>2026-12-17 19:01</td></tr><tr><td>about genome</td><td>about/data_files.tsv</td><td>2026-12-20 14:27</td></tr><tr><td>carrier clinvar</td><td>clinvar/data_versions.tsv</td><td>2026-12-18 12:06</td></tr><tr><td>pgx</td><td>pgx/<wbr>pharmcat/<wbr>NA12878.report.json</td><td>2026-12-18 02:40</td></tr></table>
+                </article>
+            <div class="report-cta">
+                <div>
+                    <h3>Run this on your own genomes.</h3>
+                    <p>The software installs on your laboratory&rsquo;s own server. No genome leaves the building.</p>
+                </div>
+                <a href="contact.html" class="btn btn-primary">Contact us</a>
+            </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <a href="#home" class="brand" aria-label="Algorome home">
+                        <img src="assets/logo-mark.svg" alt="" width="30" height="30" style="width:30px;height:30px">
+                        <span>Algorome</span>
+                    </a>
+                    <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">System Status (Alpha)</a></li>
+                        <li><a href="#">Security Overview</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal and privacy</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy (Draft)</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Terms of Service</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-box" id="auth-box">
+            <div class="auth-header">
+                <div class="auth-logo-row">
+                    <span class="auth-logo-text" id="auth-title"><img src="assets/logo-mark.svg" alt="">Algorome portal</span>
+                    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="auth-tabs" role="tablist">
+                    <button class="auth-tab active" id="tab-signup" role="tab" onclick="switchTab('signup')">Create account</button>
+                    <button class="auth-tab" id="tab-login" role="tab" onclick="switchTab('login')">Sign in</button>
+                </div>
+            </div>
+
+            <div class="auth-body">
+                <!-- SIGN UP PANEL -->
+                <div class="auth-panel active" id="panel-signup">
+                    <div id="signup-form-view">
+                        <div class="auth-field">
+                            <label for="su-name">Full name</label>
+                            <input type="text" id="su-name" placeholder="Dr Jane Smith" autocomplete="name">
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-email">Institutional email</label>
+                            <input type="email" id="su-email" placeholder="researcher@institute.edu.au" autocomplete="email">
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-password">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('su-password', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="auth-field">
+                            <label for="su-password2">Confirm password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="su-password2" placeholder="Repeat password" autocomplete="new-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('su-password2', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary auth-submit" id="su-btn" onclick="handleSignUp()">
+                            <span class="auth-submit-text">Create account</span>
+                            <span class="auth-spinner" aria-hidden="true"></span>
+                        </button>
+                        <div class="auth-msg" id="su-msg" role="status"></div>
+                    </div>
+                    <!-- Email sent confirmation -->
+                    <div class="auth-email-sent" id="signup-email-sent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                        <h4>Check your inbox</h4>
+                        <p>We sent a verification link to <strong id="su-sent-email" style="color:var(--accent)"></strong>.<br>Click the link to activate your account, then sign in.</p>
+                        <span class="resend-link" onclick="switchTab('login')">Go to sign in</span>
+                    </div>
+                </div>
+
+                <!-- SIGN IN PANEL -->
+                <div class="auth-panel" id="panel-login">
+                    <div id="login-form-view">
+                        <div class="auth-field">
+                            <label for="li-email">Email</label>
+                            <input type="email" id="li-email" placeholder="researcher@institute.edu.au" autocomplete="email">
+                        </div>
+                        <div class="auth-field">
+                            <label for="li-password">Password</label>
+                            <div class="pw-wrap">
+                                <input type="password" id="li-password" placeholder="Your password" autocomplete="current-password">
+                                <button type="button" class="pw-toggle" onclick="togglePw('li-password', this)" tabindex="-1" aria-label="Show password">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="auth-forgot">
+                            <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
+                        </div>
+                        <button class="btn btn-primary auth-submit" id="li-btn" onclick="handleSignIn()">
+                            <span class="auth-submit-text">Sign in</span>
+                            <span class="auth-spinner" aria-hidden="true"></span>
+                        </button>
+                        <div class="auth-msg" id="li-msg" role="status"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+<!-- ==================== COOKIE NOTICE ==================== -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-text">This site uses cookies to analyze traffic and improve your experience, in line with our Privacy Policy.</div>
+        <div class="cookie-buttons">
+            <button class="btn btn-primary" onclick="acceptCookies(true)">Accept</button>
+            <button class="btn btn-secondary" onclick="acceptCookies(false)">Decline</button>
+        </div>
+    </div>
+
+    <script src="assets/site.js?v=2"></script>
+</body>
+</html>
