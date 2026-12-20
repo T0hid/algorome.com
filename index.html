@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Algorome | AI decision support for clinical genetics</title>
-    <meta name="description" content="Algorome builds AI decision-support software for clinical genetics: severity scoring, literature evidence and fetal genetic triage, with every result open to a clinician's check.">
+    <meta name="description" content="Algorome builds AI decision-support software for clinical genetics: severity scoring, literature evidence, fetal genetic triage and whole-genome screening, with every result open to a clinician's check.">
     <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -71,7 +71,7 @@
                     <h1>Algorithms for <em>omics</em>.</h1>
                     <p class="hero-lead">That is what the name means: Algorome is algorithms applied to omics. We work across every omics layer, genomics, transcriptomics, proteomics, metabolomics and phenomics, and turn that data into evidence a clinical team can read and check, not a verdict from a black box.</p>
                     <div class="hero-actions">
-                        <a href="#contact" class="btn btn-primary">Request access</a>
+                        <a href="contact.html" class="btn btn-primary">Request access</a>
                         <a href="#products" class="btn btn-secondary">See the tools</a>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                 <div class="section-head">
                     <span class="eyebrow">Products</span>
                     <h2>The <em>tools</em>.</h2>
-                    <p>Each tool takes one step of a case. All three work in Human Phenotype Ontology terms, so the result of one can be the input to the next.</p>
+                    <p>The first three take one step of a case each, and all work in Human Phenotype Ontology terms, so the result of one can be the input to the next. The fourth reads a whole genome and runs on the laboratory&rsquo;s own server.</p>
                 </div>
 
                 <div class="product-grid" data-reveal>
@@ -163,6 +163,20 @@
                             </dl>
                             <p class="product-note">Decision support only. A clinician must review every result.</p>
                             <a href="#" onclick="openPortalModal('https://fetal.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                        </div>
+                    </article>
+
+                    <article class="product-card product-card--wide">
+                        <div class="product-body">
+                            <span class="product-tag">Genomics</span>
+                            <h3>Whole Genome Screen</h3>
+                            <p>Reads one person&rsquo;s whole genome and writes a single report: carrier screening, ACMG actionable findings, medicine genes, polygenic risk scores, repeat expansions, ancestry and traits. It is installed on the laboratory&rsquo;s own server, so no genome leaves the building.</p>
+                            <dl class="io">
+                                <dt>In</dt><dd>Whole genome, 30x short reads (CRAM, BAM or FASTQ), GRCh38</dd>
+                                <dt>Out</dt><dd>One report a clinician can check, with every database and tool version listed</dd>
+                            </dl>
+                            <p class="product-note">Decision support only. A clinical laboratory must confirm every finding.</p>
+                            <a href="contact.html" class="btn btn-primary">Request access</a>
                         </div>
                     </article>
                 </div>

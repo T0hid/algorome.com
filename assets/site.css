@@ -245,6 +245,10 @@
         .io dd { color: var(--ink); }
         .product-card .btn { margin-top: auto; align-self: flex-start; }
         .product-card .product-note { margin: -12px 0 22px; font-size: 13px; color: var(--muted); }
+        .product-card--wide { grid-column: 1 / -1; }
+        .product-card--wide .product-body { padding: 36px 40px; }
+        .product-card--wide .product-body > p { max-width: 74ch; }
+        .product-card--wide .io { max-width: 74ch; }
 
         /* ---------- Technology ---------- */
         .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
