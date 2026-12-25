@@ -154,15 +154,18 @@
                             <img src="assets/screen-fetal-card.webp" alt="Fetal Genetic Triage: imaging report in, triage report out" width="1424" height="890" loading="lazy">
                         </div>
                         <div class="product-body">
-                            <span class="product-tag">Prenatal</span>
-                            <h3>Fetal Genetic Triage</h3>
-                            <p>Reads a fetal ultrasound or MRI report, codes the findings in HPO and estimates the chance of a single-gene cause.</p>
+                            <span class="product-tag">Prenatal · v2</span>
+                            <h3>Fetal Genetic Triage &amp; FetalPP4</h3>
+                            <p>Two-stage prenatal genomics workflow: codes fetal ultrasound or MRI reports into HPO for pre-sequencing referral, then ranks candidate VUS genes across human fetal single-cell organs, embryonic mouse models and curated prenatal cohorts with negative-sample-calibrated Bayesian PP4 evidence.</p>
                             <dl class="io">
-                                <dt>In</dt><dd>Imaging report text</dd>
-                                <dt>Out</dt><dd>HPO terms, likelihood and a suggested genetic test</dd>
+                                <dt>In</dt><dd>Imaging report (PDF, DOCX, text) or HPO terms + candidate genes</dd>
+                                <dt>Out</dt><dd>Referral packet, multi-modal VUS ranking, negative-safe PP4 &amp; PDF</dd>
                             </dl>
-                            <p class="product-note">Decision support only. A clinician must review every result.</p>
-                            <a href="#" onclick="openPortalModal('https://fetal.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                            <p class="product-note">Decision support only. Calibrated on real negative prenatal exomes; ClinGen validity &amp; soft-marker guardrails enforced.</p>
+                            <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+                                <a href="#" onclick="openPortalModal('https://fetal.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                                <a href="https://github.com/T0hid/fetal-genetic-triage" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+                            </div>
                         </div>
                     </article>
 
@@ -246,13 +249,13 @@
                         <figure class="path-cap-item path-cap-item--1">
                             <div class="path-cap-grid">
                                 <div>
-                                    <span class="product-tag">Prenatal</span>
-                                    <h3>Fetal Genetic Triage</h3>
-                                    <p>Reads a fetal ultrasound or MRI report and codes what it describes into structured findings.</p>
+                                    <span class="product-tag">Prenatal · v2</span>
+                                    <h3>Fetal Genetic Triage &amp; FetalPP4</h3>
+                                    <p>Codes fetal ultrasound or MRI reports into structured HPO findings, ranks candidate VUS genes with fetal single-cell and embryonic mouse layers, and assigns negative-sample-calibrated Bayesian PP4 evidence.</p>
                                 </div>
                                 <dl class="io">
-                                    <dt>In</dt><dd>Imaging report text</dd>
-                                    <dt>Out</dt><dd>HPO terms, likelihood and a suggested genetic test</dd>
+                                    <dt>In</dt><dd>Imaging report text or HPO terms + candidate genes</dd>
+                                    <dt>Out</dt><dd>HPO terms, referral packet, multi-modal ranking &amp; guarded PP4</dd>
                                 </dl>
                             </div>
                         </figure>
