@@ -52,9 +52,9 @@ main #how-it-works{scroll-margin-top:0}
 .sr .nav a:hover{text-decoration:underline}
 .sr .brand{display:flex;gap:10px;align-items:center;margin-right:auto;font:24px var(--serif)!important}
 .sr .brand svg{width:32px;background:#fff;border-radius:7px;padding:3px}
-.sr .open{display:grid;grid-template-columns:1.25fr 1fr;gap:24px 56px;align-items:end;padding:clamp(24px,4vw,48px) 0 26px}
-.sr h1{font-size:clamp(38px,5vw,60px);color:#fff;line-height:1.04}
-.sr .open p{font-size:18px}
+.sr .open{padding:clamp(40px,5vw,64px) 0 30px}
+.sr .open h2{color:#fff}
+.sr .open>p{font-size:18px;margin-top:8px}
 .sr .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .sr .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid transparent}
 .sr .btn.a{background:var(--mint);color:#062b2f}
@@ -202,7 +202,7 @@ main #how-it-works{scroll-margin-top:0}
 .sr .steps h3{font-size:24px;margin-bottom:8px}
 .sr .steps p{font-size:16px}
 @media(max-width:900px){
-.sr .open, .sr .look, .sr .fam, .sr .two, .sr .gl, .sr .ag{grid-template-columns:1fr}
+.sr .look, .sr .fam, .sr .two, .sr .gl, .sr .ag{grid-template-columns:1fr}
 .sr .res{grid-template-columns:1fr}
 .sr .tr{grid-template-columns:1fr 1fr}
 .sr .looks .tc:last-child{grid-column:span 2}
@@ -238,185 +238,22 @@ main #how-it-works{scroll-margin-top:0}
 .sr, .sr *{transition:none!important}
 }
 
-/* ---------- The app screens ---------- */
-    .screens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
-    .screen { cursor: pointer; }
-    .screen .shot {
-        position: relative; overflow: hidden; aspect-ratio: 3 / 2; display: block;
-        border: 1px solid var(--line); border-radius: var(--radius); background: #f6f8fa;
-        box-shadow: var(--shadow);
-        transition: box-shadow .18s ease, transform .18s ease;
-    }
-    .screen .mini {
-        position: absolute; top: 0; left: 0; width: 1100px; transform-origin: top left;
-        transform: scale(0.47); pointer-events: none;
-    }
-    .screen:hover .shot { box-shadow: 0 14px 40px rgba(12, 35, 54, 0.16); transform: translateY(-2px); }
-    .screen .step {
-        display: inline-block; font-family: var(--sans); font-size: 11.5px; font-weight: 600;
-        letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 20px 0 6px;
-    }
-    .screen h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
-    .screen p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .screen .more {
-        display: inline-block; margin-top: 10px; padding: 0; border: 0; background: none;
-        font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--accent); cursor: pointer;
-    }
-    .screen:hover .more { text-decoration: underline; }
+/* ---------- How a genome is run ---------- */
+#how-it-works{border-top:0;padding:clamp(48px,6vw,80px) 0}
+#how-it-works .container{max-width:1200px;padding:0 20px}
+#how-it-works h1{font-size:clamp(32px,4vw,46px);line-height:1.12;letter-spacing:-0.015em;margin-top:16px}
+#how-it-works p{margin-top:16px;font-size:19px;color:var(--muted);max-width:660px}
 
-    /* ---------- A whole screen, opened from a card ---------- */
-    .lightbox {
-        position: fixed; inset: 0; z-index: 9000; background: rgba(8, 24, 38, 0.92);
-        overflow-y: auto; padding: 72px 20px 48px;
-    }
-    .lightbox[hidden] { display: none; }
-    .lb-inner {
-        max-width: 1140px; margin: 0 auto; border-radius: var(--radius); overflow: hidden;
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); background: #f6f8fa;
-    }
-    .lb-panel[hidden] { display: none; }
-    .lb-cap {
-        max-width: 1140px; margin: 0 auto 14px; color: rgba(255, 255, 255, 0.78);
-        font-family: var(--sans); font-size: 14px;
-    }
-    .lb-close {
-        position: fixed; top: 16px; right: 20px; z-index: 9001;
-        font-family: var(--sans); font-size: 14px; font-weight: 500; color: #0c2336;
-        background: #fff; border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer;
-    }
-    .lb-close:hover { background: #eef2f6; }
-
-
-    /* ---------- The app's own screens, rebuilt in HTML ---------- */
-    .appui {
-        --ui-bg: #f6f8fa; --ui-card: #fff; --ui-line: #e6eaef; --ui-ink: #111827;
-        --ui-ink-2: #374151; --ui-muted: #6b7280; --ui-faint: #9ca3af; --ui-blue: #0B4FA8;
-        font-family: Inter, "IBM Plex Sans", system-ui, sans-serif;
-        background: var(--ui-bg); color: var(--ui-ink); text-align: left;
-        font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
-    }
-    .appui * { box-sizing: border-box; margin: 0; padding: 0; }
-    /* the page around it styles headings and text of its own: hold the app's */
-    .appui h2, .appui h3, .appui h4 { font-family: inherit; color: var(--ui-ink); line-height: 1.3; }
-    .appui p { color: var(--ui-ink-2); font-size: 13.5px; line-height: 1.5; }
-    .appui a { color: #1d4ed8; }
-    .appui .ui-what { color: var(--ui-ink); }
-    .appui .ui-nav {
-        background: #fff; border-bottom: 1px solid var(--ui-line);
-        padding: 10px 24px; display: flex; align-items: center; gap: 18px;
-    }
-    .appui .ui-logo { width: 26px; height: 26px; border-radius: 7px; background: var(--ui-blue); display: flex; align-items: center; justify-content: center; flex: none; }
-    .appui .ui-logo svg { width: 16px; height: 16px; }
-    .appui .ui-brand { font-weight: 600; font-size: 14px; letter-spacing: -0.01em; }
-    .appui .ui-tabs { display: flex; gap: 4px; margin-left: 10px; }
-    .appui .ui-tab { font-size: 13px; color: #4b5563; padding: 5px 11px; border-radius: 7px; }
-    .appui .ui-tab.on { background: #eef1f5; color: var(--ui-ink); font-weight: 500; }
-    .appui .ui-wrap { max-width: 1060px; margin: 0 auto; padding: 28px 20px 44px; }
-    .appui h2.ui-h1 { font-family: inherit; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 22px; color: var(--ui-ink); }
-    .appui .ui-notice { background: #eceff3; border-radius: 9px; padding: 14px 18px; font-size: 15px; color: #1f2937; margin-bottom: 20px; }
-    .appui .ui-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 34px; }
-    .appui .ui-tile { background: var(--ui-card); border: 1px solid var(--ui-line); border-radius: 10px; padding: 14px 16px 16px; position: relative; min-height: 92px; }
-    .appui .ui-tile b { display: block; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .appui .ui-tile span { font-size: 13px; color: #4b5563; line-height: 1.35; }
-    .appui .ui-tile svg { position: absolute; top: 14px; right: 14px; width: 17px; height: 17px; stroke: var(--ui-blue); fill: none; stroke-width: 1.7; }
-    .appui h3.ui-h2 { font-family: inherit; font-size: 17px; font-weight: 600; margin: 0 0 12px; letter-spacing: -0.01em; color: var(--ui-ink); }
-    .appui .ui-card { background: var(--ui-card); border: 1px solid var(--ui-line); border-radius: 10px; padding: 18px; }
-    .appui .ui-map img { width: 100%; display: block; }
-    .appui .ui-legend { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; margin-top: 14px; font-size: 13px; color: var(--ui-ink-2); }
-    .appui .ui-legend span { display: flex; align-items: center; gap: 7px; }
-    .appui .ui-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .appui .ui-cap { font-size: 12.5px; color: var(--ui-muted); margin-top: 12px; line-height: 1.5; }
-    .appui .ui-sec { margin-top: 34px; }
-    .appui .ui-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .appui .ui-f { background: var(--ui-card); border: 1px solid var(--ui-line); border-radius: 10px; padding: 16px; }
-    .appui .ui-fh { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-    .appui .ui-num { width: 19px; height: 19px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
-    .appui .ui-pill { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
-    .appui .p-carrier { background: #fdf0e3; color: #b45309; }
-    .appui .p-med { background: #efe9fb; color: #5b21b6; }
-    .appui .p-none { background: #eef1f5; color: #4b5563; }
-    .appui .ui-f h4 { font-family: inherit; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; color: var(--ui-ink); }
-    .appui .ui-f p { font-size: 13.5px; color: var(--ui-ink-2); line-height: 1.5; }
-    .appui .ui-pg { font-size: 12px; color: var(--ui-faint); margin-top: 10px; }
-    .appui .ui-panel { background: var(--ui-card); border: 1px solid var(--ui-line); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
-    .appui .ui-panel h4 { font-family: inherit; font-size: 14.5px; font-weight: 600; margin-bottom: 8px; color: var(--ui-ink); }
-    .appui .ui-panel p { font-size: 13.5px; color: var(--ui-ink-2); line-height: 1.55; margin-bottom: 8px; }
-    .appui .ui-panel p:last-child { margin-bottom: 0; }
-    .appui .ui-sub { font-size: 13px; color: var(--ui-muted); margin-bottom: 14px; }
-    .appui .ui-row { border-top: 1px solid #eef1f5; padding: 13px 0; }
-    .appui .ui-row:first-of-type { border-top: 0; padding-top: 4px; }
-    .appui .ui-rowhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
-    .appui .ui-rowhead strong { font-size: 14px; font-weight: 600; color: var(--ui-ink); }
-    .appui .ui-row p { font-size: 13.5px; color: var(--ui-ink-2); line-height: 1.5; margin: 0; }
-    .appui .ui-meta { font-size: 12.5px; color: var(--ui-faint); margin-top: 5px; }
-    .appui ul.ui-files { list-style: disc; margin-left: 20px; font-size: 14px; line-height: 2; }
-    .appui ul.ui-files a { color: #1d4ed8; text-decoration: underline; }
-    .appui .ui-foot { font-size: 12.5px; color: var(--ui-faint); margin-top: 26px; }
-    .appui .ui-foot2 { font-size: 12.5px; color: var(--ui-faint); margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--ui-line); }
-
-    /* the New analysis form */
-    .appui .ui-form { background: var(--ui-card); border: 1px solid var(--ui-line); border-radius: 10px; padding: 22px 24px 24px; }
-    .appui .ui-label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 7px; color: var(--ui-ink); }
-    .appui .ui-input {
-        display: block; width: 100%; height: 36px; border: 1px solid #d6dbe2; border-radius: 7px;
-        background: #fff; font: inherit; font-size: 13.5px; color: var(--ui-faint); padding: 0 11px; line-height: 34px;
-    }
-    .appui .ui-hint { font-size: 12.5px; color: var(--ui-muted); margin-top: 7px; }
-    .appui fieldset.ui-set { border: 1px solid var(--ui-line); border-radius: 9px; padding: 14px 16px 16px; margin-top: 18px; }
-    .appui fieldset.ui-set legend { font-size: 13px; font-weight: 600; padding: 0 6px; color: var(--ui-ink); }
-    .appui .ui-opt { display: grid; grid-template-columns: 20px 1fr; gap: 0 10px; margin-top: 12px; }
-    .appui .ui-opt:first-of-type { margin-top: 4px; }
-    .appui .ui-opt .ui-box, .appui .ui-opt .ui-radio {
-        width: 15px; height: 15px; border: 1px solid #b9c1cb; background: #fff; margin-top: 2px;
-        position: relative; flex: none;
-    }
-    .appui .ui-opt .ui-box { border-radius: 3.5px; }
-    .appui .ui-opt .ui-radio { border-radius: 50%; }
-    .appui .ui-opt .on { background: var(--ui-blue); border-color: var(--ui-blue); }
-    .appui .ui-opt .ui-box.on::after {
-        content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px;
-        border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg);
-    }
-    .appui .ui-opt .ui-radio.on::after { content: ""; position: absolute; inset: 3.5px; background: #fff; border-radius: 50%; }
-    .appui .ui-opt .ui-box.fix { background: #d9dee4; border-color: #d9dee4; }
-    .appui .ui-opt .ui-box.fix::after { content: ""; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg); }
-    .appui .ui-opt b { font-size: 13.5px; font-weight: 600; color: var(--ui-ink); }
-    .appui .ui-opt span { font-size: 12.5px; color: var(--ui-muted); display: block; margin-top: 2px; }
-    .appui .ui-nest { grid-column: 2; margin-top: 10px; }
-    .appui .ui-filerow { display: flex; gap: 8px; margin-top: 6px; }
-    .appui .ui-browse { border: 1px solid #d6dbe2; background: #fff; border-radius: 7px; font-size: 13px; padding: 0 14px; height: 36px; color: var(--ui-ink-2); flex: none; display: flex; align-items: center; }
-    .appui .ui-buttons { display: flex; gap: 10px; margin-top: 22px; }
-    .appui .ui-start { background: var(--ui-blue); color: #fff; border-radius: 7px; font-size: 13.5px; font-weight: 500; padding: 9px 20px; }
-    .appui .ui-cancel { border: 1px solid #d6dbe2; background: #fff; border-radius: 7px; font-size: 13.5px; padding: 9px 18px; color: var(--ui-ink-2); }
-    .appui .ui-what { font-size: 17px; font-weight: 600; margin: 26px 0 0; }
-
-    @media (max-width: 820px) {
-        .appui .ui-tiles { grid-template-columns: repeat(2, 1fr); }
-        .appui .ui-grid3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-        .appui .ui-nav { flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; }
-        .appui .ui-tabs { margin-left: 0; }
-        .appui .ui-wrap { padding: 20px 14px 32px; }
-        .appui .ui-form { padding: 16px 14px 18px; }
-        .appui h2.ui-h1 { font-size: 24px; }
-    }
-
-    .screen-wide { margin-top: 48px; }
-    .screen-wide img {
-        display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--radius);
-        box-shadow: var(--shadow);
-    }
-    .screen-wide p { margin: 14px 0 0; color: var(--muted); font-size: 15px; max-width: 620px; }
-
-    @media (max-width: 760px) { .screens { grid-template-columns: 1fr; gap: 36px; } }
-
-    @media (max-width: 760px) {
-        .report { padding: 28px 22px 24px; font-size: 15px; }
-        .report table { display: block; overflow-x: auto; }
-        .report table { font-size: 12.5px; }
-        .report-cta { padding: 22px; }
-    }
+/* ---------- Sample details ---------- */
+.sr .det{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px;margin-top:30px}
+.sr .det h3{color:#fff;font-size:22px;padding-bottom:10px;border-bottom:1px solid #6fa3a5}
+.sr .det dl{margin:0}
+.sr .det dl div{padding:10px 0;border-bottom:1px solid #1f5558}
+.sr .det dt{font-size:14px;color:#a9c9c8}
+.sr .det dd{margin:2px 0 0;font-size:16px;color:#fff;overflow-wrap:anywhere}
+.sr .det dd span{display:block;font-size:14px;color:#cfe3e2}
+.sr .maph{color:#fff;font-size:24px;margin:14px 0 18px}
+@media(max-width:700px){.sr .det{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -462,14 +299,27 @@ main #how-it-works{scroll-margin-top:0}
     </nav>
 
     <main>
+<section class="section" id="how-it-works">
+            <div class="container">
+                <span class="eyebrow">Whole Genome Screen</span>
+                <h1>How a genome is run.</h1>
+                <p>The software installs on the laboratory&rsquo;s own server. Staff work in a browser on the same network, and no genome leaves the building.</p>
+            </div>
+        </section>
+
 <div class="sr">
-<header class="sr-band top">
-<div class="open"><h1>One whole genome, four results worth discussing</h1><div><p>This is a full report from the Algorome Whole Genome Screen. The sample is NA12878, a public reference genome.</p><div class="acts"><a class="btn a" href="#results">See the four results</a><a class="btn b" href="contact.html">Run it in your laboratory</a></div></div></div>
+<header class="sr-band top" id="sample">
+<div class="open"><h2>Sample report</h2><p>NA12878, a public reference genome</p><div class="det"><div><h3>The sample</h3><dl><div><dt>Sample ID</dt><dd>NA12878</dd></div><div><dt>Sample type</dt><dd>DNA from a cell line<span>Lymphoblastoid line GM12878, Coriell Institute</span></dd></div></dl></div>
+<div><h3>Sequencing</h3><dl><div><dt>Sequenced by</dt><dd>New York Genome Center</dd></div><div><dt>Instrument</dt><dd>Illumina NovaSeq 6000<span>TruSeq DNA PCR-Free library</span></dd></div></dl></div>
+<div><h3>The report</h3><dl><div><dt>Report made</dt><dd>2026-12-20, 22:01</dd></div><div><dt>Reference genome</dt><dd>GRCh38</dd></div></dl></div>
+</div>
+</div>
+<h3 class="maph">Where the results are</h3>
 <div id="map"></div>
 <div class="key"><span><i style="background:var(--car)"></i>Carrier</span><span><i style="background:var(--spec)"></i>Carrier, needs a specialist check</span><span><i style="background:var(--med)"></i>Medicine gene that works differently</span><span>Choose a gene to go to its result.</span></div>
 <div class="facts"><div><b>4,336</b><span>genes in the carrier list and wider screen</span></div><div><b>84</b><span>ACMG care genes, no disease-causing change found</span></div><div><b>7 of 24</b><span>medicine genes work differently</span></div><div><b>99.49%</b><span>of known SNPs found, inside GIAB confident regions</span></div></div>
 </header>
-<nav class="jump" aria-label="Report sections"><a href="#results">Results</a><a href="#medicines">Medicines</a><a href="#glp1">GLP-1</a><a href="#scores">Polygenic scores</a><a href="#ancestry">Ancestry</a><a href="#traits">Traits</a><a href="#clear">Nothing found</a><a href="#quality">Quality</a><a href="#full">Full report</a></nav>
+<nav class="jump" aria-label="Report sections"><a href="#sample">Sample</a><a href="#results">Results</a><a href="#medicines">Medicines</a><a href="#glp1">GLP-1</a><a href="#scores">Polygenic scores</a><a href="#ancestry">Ancestry</a><a href="#traits">Traits</a><a href="#clear">Nothing found</a><a href="#quality">Quality</a><a href="#full">Full report</a></nav>
 
 <section class="sr-band" id="results"><h2>Four results worth discussing</h2><p class="lead">Not a medical report or a diagnosis. A clinical laboratory has to confirm any finding before anyone acts on it.</p>
 <div class="res" id="res"></div>
@@ -625,418 +475,11 @@ main #how-it-works{scroll-margin-top:0}
                 </div></details></section>
 </div>
 
-<section class="section" id="how-it-works">
-            <div class="container">
-                <div class="section-head">
-                    <span class="eyebrow">Whole Genome Screen</span>
-                    <h2>How a genome is run.</h2>
-                    <p>The software installs on the laboratory&rsquo;s own server. Staff work in a browser on the same network, and no genome leaves the building. Open either screen to see the whole thing.</p>
-                </div>
-                <div class="screens">
-                    <div class="screen" data-panel="run">
-                        <span class="shot"><span class="mini"><div class="appui">
-            <div class="ui-nav">
-                <div class="ui-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 3c0 6 14 12 14 18M19 3c0 6-14 12-14 18"/><path d="M7.5 6h9M6 11h12M6 15h12M7.5 20h9"/></svg></div>
-                <div class="ui-brand">Genome pipeline</div>
-                <div class="ui-tabs"><div class="ui-tab">Analyses</div><div class="ui-tab on">New analysis</div><div class="ui-tab">About</div></div>
-            </div>
-            <div class="ui-wrap">
-                <h2 class="ui-h1">New analysis</h2>
-                <div class="ui-form">
-                    <label class="ui-label">Sample ID</label>
-                    <div class="ui-input">&nbsp;</div>
-                    <div class="ui-hint">The lab&rsquo;s own ID, not a person&rsquo;s name: letters, digits, - and _, with at least one digit.</div>
-
-                    <fieldset class="ui-set"><legend>Genome files</legend>
-                        <div class="ui-opt"><i class="ui-radio on"></i>
-                            <div><b>Aligned file (CRAM or BAM, GRCh38 analysis set)</b></div>
-                            <div class="ui-nest">
-                                <label class="ui-label" style="font-size:12.5px">CRAM or BAM file</label>
-                                <div class="ui-filerow"><div class="ui-input">/full/path</div><div class="ui-browse">Browse</div></div>
-                            </div>
-                        </div>
-                        <div class="ui-opt"><i class="ui-radio "></i><div><b>FASTQ read pairs</b></div></div>
-                        <div class="ui-opt"><i class="ui-radio "></i><div><b>Realign a file (CRAM or BAM aligned to another reference)</b></div></div>
-                    </fieldset>
-
-                    <h3 class="ui-what">What to look at</h3>
-
-                    <fieldset class="ui-set"><legend>Quality</legend>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Quality checks</b><span>Contamination, same person throughout, sex check, read depth.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Health</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Care genes (84 genes)</b><span>Changes known to cause disease that can be treated or prevented (the ACMG list). Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Wider disease screen</b><span>Genes with strong disease evidence beyond the lists above.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Large deletions</b><span>Deletions of whole exons in the screened genes.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Family</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Carrier genes</b><span>Recessive conditions that matter for children. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>SMA (SMN1 copies)</b><span>Spinal muscular atrophy carrier check. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Repeat lengths</b><span>Childhood-onset repeat conditions. Fragile X is always checked.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Alpha thalassemia</b><span>Common HBA1 and HBA2 deletions.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Medicines and more</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Medicine genes</b><span>How genes may change the effect or dose of some medicines, CYP2D6 included. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>HLA-A and HLA-B types</b><span>For the medicines with HLA guidance.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Borderline-data check for medicine genes</b><span>Shows when calls just below the quality bar would change a result.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Polygenic scores and ancestry</b><span>Published scores with open licences. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Traits</b><span>Thirteen traits, such as lactose tolerance and blood group. Always run.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Weight and GLP-1 medicines</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>GLP-1 medicines</b><span>Genes and the response to semaglutide and tirzepatide. Always run.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Only with consent</legend>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>APOE type</b><span>Linked to Alzheimer disease risk.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>Alzheimer polygenic score</b><span>A score for Alzheimer disease risk.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>Adult-onset repeat conditions</b><span>Such as Huntington disease.</span></div></div>
-                    </fieldset>
-
-                    <div class="ui-buttons"><div class="ui-start">Start</div><div class="ui-cancel">Cancel</div></div>
-                </div>
-                <div class="ui-foot2">A clinical laboratory must confirm any finding.</div>
-            </div>
-        </div></span></span>
-                        <span class="step">Step one</span>
-                        <h3>Start a run.</h3>
-                        <p>Point it at the sample&rsquo;s genome file and tick what to look at. Carrier screening, medicines, scores and traits are each a choice.</p>
-                        <button type="button" class="more">See the whole screen &rarr;</button>
-                    </div>
-                    <div class="screen" data-panel="results">
-                        <span class="shot"><span class="mini"><div class="appui">
-            <div class="ui-nav">
-                <div class="ui-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 3c0 6 14 12 14 18M19 3c0 6-14 12-14 18"/><path d="M7.5 6h9M6 11h12M6 15h12M7.5 20h9"/></svg></div>
-                <div class="ui-brand">Genome pipeline</div>
-                <div class="ui-tabs"><div class="ui-tab on">Analyses</div><div class="ui-tab">New analysis</div><div class="ui-tab">About</div></div>
-            </div>
-            <div class="ui-wrap">
-                <h2 class="ui-h1">NA12878</h2>
-                <div class="ui-notice">Not a medical report or a diagnosis.</div>
-                <div class="ui-tiles">
-                    <div class="ui-tile"><b>4</b><span>results worth discussing</span>
-                        <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
-                    <div class="ui-tile"><b>84</b><span>care genes with no change found</span>
-                        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                    <div class="ui-tile"><b>7 of 24</b><span>medicine genes that work differently</span>
-                        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></div>
-                    <div class="ui-tile"><b>10</b><span>polygenic scores</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-4"/></svg></div>
-                    <div class="ui-tile"><b>13</b><span>traits</span>
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg></div>
-                </div>
-
-                <h3 class="ui-h2">Where the results are</h3>
-                <div class="ui-card ui-map">
-                    <img src="assets/map-chromosomes.webp" alt="The 24 chromosomes, each numbered result marked at its place." loading="lazy">
-                    <div class="ui-legend">
-                        <span><i class="ui-dot" style="background:#b91c3c"></i>Carrier, specialist gene</span>
-                        <span><i class="ui-dot" style="background:#e8821e"></i>Carrier</span>
-                        <span><i class="ui-dot" style="background:#5b21b6"></i>Medicine genes</span>
-                    </div>
-                    <div class="ui-cap">Each mark is a numbered result below, at its place on the chromosome. Click a mark to go to it. Results without a position of their own, such as copy-number, repeat and medicine-gene results, are marked where their gene is.</div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Worth discussing</h3>
-                    <div class="ui-grid3">
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#e8821e">1</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of PAH-related disorder</h4>
-                            <p>Carrier: one copy of the change. Carriers of a recessive condition usually have no symptoms.</p>
-                            <div class="ui-pg">Report page 2</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#e8821e">2</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of neuronal ceroid lipofuscinosis</h4>
-                            <p>Carrier: one copy of a change in a gene linked to a recessive condition.</p>
-                            <div class="ui-pg">Report page 2</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#b91c3c">3</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of hypoplasminogenemia</h4>
-                            <p>One copy. For hypoplasminogenemia this means carrier status, which usually does not affect the person&rsquo;s own health.</p>
-                            <div class="ui-pg">Report page 5</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#5b21b6">4</i><span class="ui-pill p-med">Medicines</span></div>
-                            <h4>7 medicine genes work differently</h4>
-                            <p>For example, UGT1A1 reads as Indeterminate or Intermediate Metabolizer.</p>
-                            <div class="ui-pg">Report page 6</div></div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Weight and GLP-1 medicines</h3>
-                    <div class="ui-panel">
-                        <div class="ui-rowhead"><strong>Genes where a change can cause obesity</strong><span class="ui-pill p-none">No change found</span></div>
-                        <p style="margin-top:8px">No change found in the 7 screened genes where a change can cause obesity: MC4R, LEP, LEPR, POMC, PCSK1, SIM1, NTRK2.</p>
-                        <p>A confirmed change in POMC, PCSK1 or LEPR can change treatment: the US Food and Drug Administration has approved setmelanotide (Imcivree) for obesity due to a deficiency of one of these three genes. The approval does not cover MC4R, LEP, SIM1 or NTRK2.</p>
-                    </div>
-                    <div class="ui-panel">
-                        <h4>GLP-1 medicines</h4>
-                        <div class="ui-sub">How genes may change the response to semaglutide and tirzepatide.</div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>Rare GLP1R variants</strong><span class="ui-pill p-none">None found</span></div>
-                            <p>Carriers lose less weight on semaglutide, 2.4% against 8.8% for similar people without a variant. Tirzepatide is much less affected.</p>
-                            <div class="ui-meta">GLP1R, chromosome 6. Large effect, seen in few carriers.</div></div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>GLP1R rs10305420</strong><span class="ui-pill p-none">1 copy</span></div>
-                            <p>Slightly more weight loss on average, about 0.76 kg per copy.</p>
-                            <div class="ui-meta">GLP1R, chromosome 6. Small effect.</div></div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>ARRB1 rs140226575</strong><span class="ui-pill p-none">No copy</span></div>
-                            <p>For people with type 2 diabetes. Each copy went with a 0.25% greater fall in HbA1c on a GLP-1 medicine. It says nothing about weight.</p>
-                            <div class="ui-meta">ARRB1, chromosome 11. Blood sugar response only.</div></div>
-                    </div>
-                    <div class="ui-panel">
-                        <h4>Body mass index polygenic score</h4>
-                        <p>8 of 100 (compared with the EUR group)</p>
-                        <div class="ui-meta">This score is about body mass index in general. It is also listed with the other polygenic scores.</div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Checked, nothing found</h3>
-                    <div class="ui-grid3">
-                        <div class="ui-f"><h4>Carrier list and wider screen</h4><p>4,336 genes: nothing beyond the results above</p></div>
-                        <div class="ui-f"><h4>Spinal muscular atrophy</h4><p>Two copies of SMN1 (the usual number)</p></div>
-                        <div class="ui-f"><h4>84 care genes</h4><p>No disease-causing change found</p></div>
-                        <div class="ui-f"><h4>Four other repeat conditions</h4><p>All in the normal range</p></div>
-                        <div class="ui-f"><h4>Large deletions in screened genes</h4><p>None found (deletions of 1,000 to 100,000 bases)</p></div>
-                        <div class="ui-f"><h4>10 polygenic scores</h4><p>All calculated, compared with the EUR group</p></div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Files</h3>
-                    <ul class="ui-files">
-                        <li>Report (PDF)</li><li>Report (HTML)</li><li>Report data (JSON)</li>
-                        <li>Quality report</li><li>Variants (VCF)</li><li>All positions (gVCF)</li><li>Pipeline log</li>
-                    </ul>
-                    <div class="ui-foot">Report made 2026-12-20 22:01.</div>
-                    <div class="ui-foot2">A clinical laboratory must confirm any finding.</div>
-                </div>
-            </div>
-        </div></span></span>
-                        <span class="step">Step two</span>
-                        <h3>Read the results.</h3>
-                        <p>What is worth discussing comes first, with a map showing where on the chromosomes each finding sits. The report downloads from here.</p>
-                        <button type="button" class="more">See the whole screen &rarr;</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
 <div class="sr">
 <section class="sr-band run"><h2>Run this on your own genomes</h2><p class="lead">The software installs on your laboratory's own server. No genome leaves the building.</p><p style="height:24px"></p><a class="btn a" href="contact.html">Contact us</a></section>
 </div>
 </main>
 
-    <div class="lightbox" id="lightbox" hidden>
-        <button type="button" class="lb-close" id="lb-close">Close</button>
-        <p class="lb-cap" id="lb-cap"></p>
-        <div class="lb-inner">
-            <div class="lb-panel" data-panel="run" hidden><div class="appui">
-            <div class="ui-nav">
-                <div class="ui-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 3c0 6 14 12 14 18M19 3c0 6-14 12-14 18"/><path d="M7.5 6h9M6 11h12M6 15h12M7.5 20h9"/></svg></div>
-                <div class="ui-brand">Genome pipeline</div>
-                <div class="ui-tabs"><div class="ui-tab">Analyses</div><div class="ui-tab on">New analysis</div><div class="ui-tab">About</div></div>
-            </div>
-            <div class="ui-wrap">
-                <h2 class="ui-h1">New analysis</h2>
-                <div class="ui-form">
-                    <label class="ui-label">Sample ID</label>
-                    <div class="ui-input">&nbsp;</div>
-                    <div class="ui-hint">The lab&rsquo;s own ID, not a person&rsquo;s name: letters, digits, - and _, with at least one digit.</div>
-
-                    <fieldset class="ui-set"><legend>Genome files</legend>
-                        <div class="ui-opt"><i class="ui-radio on"></i>
-                            <div><b>Aligned file (CRAM or BAM, GRCh38 analysis set)</b></div>
-                            <div class="ui-nest">
-                                <label class="ui-label" style="font-size:12.5px">CRAM or BAM file</label>
-                                <div class="ui-filerow"><div class="ui-input">/full/path</div><div class="ui-browse">Browse</div></div>
-                            </div>
-                        </div>
-                        <div class="ui-opt"><i class="ui-radio "></i><div><b>FASTQ read pairs</b></div></div>
-                        <div class="ui-opt"><i class="ui-radio "></i><div><b>Realign a file (CRAM or BAM aligned to another reference)</b></div></div>
-                    </fieldset>
-
-                    <h3 class="ui-what">What to look at</h3>
-
-                    <fieldset class="ui-set"><legend>Quality</legend>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Quality checks</b><span>Contamination, same person throughout, sex check, read depth.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Health</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Care genes (84 genes)</b><span>Changes known to cause disease that can be treated or prevented (the ACMG list). Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Wider disease screen</b><span>Genes with strong disease evidence beyond the lists above.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Large deletions</b><span>Deletions of whole exons in the screened genes.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Family</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Carrier genes</b><span>Recessive conditions that matter for children. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>SMA (SMN1 copies)</b><span>Spinal muscular atrophy carrier check. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Repeat lengths</b><span>Childhood-onset repeat conditions. Fragile X is always checked.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Alpha thalassemia</b><span>Common HBA1 and HBA2 deletions.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Medicines and more</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Medicine genes</b><span>How genes may change the effect or dose of some medicines, CYP2D6 included. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>HLA-A and HLA-B types</b><span>For the medicines with HLA guidance.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box on"></i><div><b>Borderline-data check for medicine genes</b><span>Shows when calls just below the quality bar would change a result.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Polygenic scores and ancestry</b><span>Published scores with open licences. Always run.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>Traits</b><span>Thirteen traits, such as lactose tolerance and blood group. Always run.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Weight and GLP-1 medicines</legend>
-                        <div class="ui-opt"><i class="ui-box fix"></i><div><b>GLP-1 medicines</b><span>Genes and the response to semaglutide and tirzepatide. Always run.</span></div></div>
-                    </fieldset>
-
-                    <fieldset class="ui-set"><legend>Only with consent</legend>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>APOE type</b><span>Linked to Alzheimer disease risk.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>Alzheimer polygenic score</b><span>A score for Alzheimer disease risk.</span></div></div>
-                        <div class="ui-opt"><i class="ui-box "></i><div><b>Adult-onset repeat conditions</b><span>Such as Huntington disease.</span></div></div>
-                    </fieldset>
-
-                    <div class="ui-buttons"><div class="ui-start">Start</div><div class="ui-cancel">Cancel</div></div>
-                </div>
-                <div class="ui-foot2">A clinical laboratory must confirm any finding.</div>
-            </div>
-        </div></div>
-            <div class="lb-panel" data-panel="results" hidden><div class="appui">
-            <div class="ui-nav">
-                <div class="ui-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 3c0 6 14 12 14 18M19 3c0 6-14 12-14 18"/><path d="M7.5 6h9M6 11h12M6 15h12M7.5 20h9"/></svg></div>
-                <div class="ui-brand">Genome pipeline</div>
-                <div class="ui-tabs"><div class="ui-tab on">Analyses</div><div class="ui-tab">New analysis</div><div class="ui-tab">About</div></div>
-            </div>
-            <div class="ui-wrap">
-                <h2 class="ui-h1">NA12878</h2>
-                <div class="ui-notice">Not a medical report or a diagnosis.</div>
-                <div class="ui-tiles">
-                    <div class="ui-tile"><b>4</b><span>results worth discussing</span>
-                        <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
-                    <div class="ui-tile"><b>84</b><span>care genes with no change found</span>
-                        <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                    <div class="ui-tile"><b>7 of 24</b><span>medicine genes that work differently</span>
-                        <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></svg></div>
-                    <div class="ui-tile"><b>10</b><span>polygenic scores</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-4"/></svg></div>
-                    <div class="ui-tile"><b>13</b><span>traits</span>
-                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg></div>
-                </div>
-
-                <h3 class="ui-h2">Where the results are</h3>
-                <div class="ui-card ui-map">
-                    <img src="assets/map-chromosomes.webp" alt="The 24 chromosomes, each numbered result marked at its place." loading="lazy">
-                    <div class="ui-legend">
-                        <span><i class="ui-dot" style="background:#b91c3c"></i>Carrier, specialist gene</span>
-                        <span><i class="ui-dot" style="background:#e8821e"></i>Carrier</span>
-                        <span><i class="ui-dot" style="background:#5b21b6"></i>Medicine genes</span>
-                    </div>
-                    <div class="ui-cap">Each mark is a numbered result below, at its place on the chromosome. Click a mark to go to it. Results without a position of their own, such as copy-number, repeat and medicine-gene results, are marked where their gene is.</div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Worth discussing</h3>
-                    <div class="ui-grid3">
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#e8821e">1</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of PAH-related disorder</h4>
-                            <p>Carrier: one copy of the change. Carriers of a recessive condition usually have no symptoms.</p>
-                            <div class="ui-pg">Report page 2</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#e8821e">2</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of neuronal ceroid lipofuscinosis</h4>
-                            <p>Carrier: one copy of a change in a gene linked to a recessive condition.</p>
-                            <div class="ui-pg">Report page 2</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#b91c3c">3</i><span class="ui-pill p-carrier">Carrier</span></div>
-                            <h4>Carrier of hypoplasminogenemia</h4>
-                            <p>One copy. For hypoplasminogenemia this means carrier status, which usually does not affect the person&rsquo;s own health.</p>
-                            <div class="ui-pg">Report page 5</div></div>
-                        <div class="ui-f"><div class="ui-fh"><i class="ui-num" style="background:#5b21b6">4</i><span class="ui-pill p-med">Medicines</span></div>
-                            <h4>7 medicine genes work differently</h4>
-                            <p>For example, UGT1A1 reads as Indeterminate or Intermediate Metabolizer.</p>
-                            <div class="ui-pg">Report page 6</div></div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Weight and GLP-1 medicines</h3>
-                    <div class="ui-panel">
-                        <div class="ui-rowhead"><strong>Genes where a change can cause obesity</strong><span class="ui-pill p-none">No change found</span></div>
-                        <p style="margin-top:8px">No change found in the 7 screened genes where a change can cause obesity: MC4R, LEP, LEPR, POMC, PCSK1, SIM1, NTRK2.</p>
-                        <p>A confirmed change in POMC, PCSK1 or LEPR can change treatment: the US Food and Drug Administration has approved setmelanotide (Imcivree) for obesity due to a deficiency of one of these three genes. The approval does not cover MC4R, LEP, SIM1 or NTRK2.</p>
-                    </div>
-                    <div class="ui-panel">
-                        <h4>GLP-1 medicines</h4>
-                        <div class="ui-sub">How genes may change the response to semaglutide and tirzepatide.</div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>Rare GLP1R variants</strong><span class="ui-pill p-none">None found</span></div>
-                            <p>Carriers lose less weight on semaglutide, 2.4% against 8.8% for similar people without a variant. Tirzepatide is much less affected.</p>
-                            <div class="ui-meta">GLP1R, chromosome 6. Large effect, seen in few carriers.</div></div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>GLP1R rs10305420</strong><span class="ui-pill p-none">1 copy</span></div>
-                            <p>Slightly more weight loss on average, about 0.76 kg per copy.</p>
-                            <div class="ui-meta">GLP1R, chromosome 6. Small effect.</div></div>
-                        <div class="ui-row"><div class="ui-rowhead"><strong>ARRB1 rs140226575</strong><span class="ui-pill p-none">No copy</span></div>
-                            <p>For people with type 2 diabetes. Each copy went with a 0.25% greater fall in HbA1c on a GLP-1 medicine. It says nothing about weight.</p>
-                            <div class="ui-meta">ARRB1, chromosome 11. Blood sugar response only.</div></div>
-                    </div>
-                    <div class="ui-panel">
-                        <h4>Body mass index polygenic score</h4>
-                        <p>8 of 100 (compared with the EUR group)</p>
-                        <div class="ui-meta">This score is about body mass index in general. It is also listed with the other polygenic scores.</div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Checked, nothing found</h3>
-                    <div class="ui-grid3">
-                        <div class="ui-f"><h4>Carrier list and wider screen</h4><p>4,336 genes: nothing beyond the results above</p></div>
-                        <div class="ui-f"><h4>Spinal muscular atrophy</h4><p>Two copies of SMN1 (the usual number)</p></div>
-                        <div class="ui-f"><h4>84 care genes</h4><p>No disease-causing change found</p></div>
-                        <div class="ui-f"><h4>Four other repeat conditions</h4><p>All in the normal range</p></div>
-                        <div class="ui-f"><h4>Large deletions in screened genes</h4><p>None found (deletions of 1,000 to 100,000 bases)</p></div>
-                        <div class="ui-f"><h4>10 polygenic scores</h4><p>All calculated, compared with the EUR group</p></div>
-                    </div>
-                </div>
-
-                <div class="ui-sec">
-                    <h3 class="ui-h2">Files</h3>
-                    <ul class="ui-files">
-                        <li>Report (PDF)</li><li>Report (HTML)</li><li>Report data (JSON)</li>
-                        <li>Quality report</li><li>Variants (VCF)</li><li>All positions (gVCF)</li><li>Pipeline log</li>
-                    </ul>
-                    <div class="ui-foot">Report made 2026-12-20 22:01.</div>
-                    <div class="ui-foot2">A clinical laboratory must confirm any finding.</div>
-                </div>
-            </div>
-        </div></div>
-        </div>
-    </div>
-    <script>
-    (function () {
-        var box = document.getElementById('lightbox');
-        var cap = document.getElementById('lb-cap');
-        if (!box) return;
-        var names = { run: 'New analysis', results: 'Results, from the public NA12878 genome' };
-        var panels = box.querySelectorAll('.lb-panel');
-        function open(which) {
-            Array.prototype.forEach.call(panels, function (el) { el.hidden = el.dataset.panel !== which; });
-            cap.textContent = names[which] || '';
-            box.hidden = false; box.scrollTop = 0;
-            document.body.style.overflow = 'hidden';
-        }
-        function close() { box.hidden = true; document.body.style.overflow = ''; }
-        Array.prototype.forEach.call(document.querySelectorAll('.screen[data-panel]'), function (el) {
-            el.addEventListener('click', function () { open(el.dataset.panel); });
-        });
-        document.getElementById('lb-close').addEventListener('click', close);
-        box.addEventListener('click', function (e) { if (e.target === box || e.target === cap) close(); });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
-
-        // the card previews are the real screens, scaled to the width of their card
-        function fit() {
-            Array.prototype.forEach.call(document.querySelectorAll('.screen .shot'), function (shot) {
-                var mini = shot.querySelector('.mini');
-                if (mini) mini.style.transform = 'scale(' + (shot.clientWidth / 1100) + ')';
-            });
-        }
-        fit();
-        window.addEventListener('resize', fit);
-        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fit); }
-    })();
-    </script>
 
     <footer>
         <div class="container">
