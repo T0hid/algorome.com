@@ -154,7 +154,6 @@
             transition: opacity 160ms ease-out, transform 160ms ease-out, visibility 160ms;
         }
         .demos-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
-        .demos-menu-note { margin-top: 6px; padding: 10px 12px 8px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--muted); }
         .nav-menu-item {
             display: block; width: 100%; text-align: left; padding: 9px 12px; font: 500 14.5px var(--sans);
             color: var(--ink-2); background: none; border: 0; border-radius: var(--radius-sm); cursor: pointer;
@@ -262,12 +261,12 @@
         .tri-1 { fill: var(--line-strong); } .tri-2 { fill: #e0b04a; } .tri-3 { fill: #4b9a63; }
         .pic-range { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
         .chr { fill: var(--line-strong); } .chr-on { fill: #e3a03c; }
-        .product-body { padding: 26px 30px 30px; }
+        .product-body { display: flex; flex-direction: column; flex: 1; padding: 26px 30px 30px; }
         .product-card h3 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
-        .product-card p { margin: 6px 0 18px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
-        .product-link { font-weight: 600; font-size: 16px; }
+        .product-card p { margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+        .product-card .product-more { margin: 8px 0 20px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+        .product-link { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 16px; }
         .product-link::after { content: " \2192"; }
-        .product-foot { margin-top: 24px; font-size: 16px; color: var(--muted); }
 
         /* ---------- Technology ---------- */
         .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
@@ -503,10 +502,16 @@
             42%       { opacity: 0.85; transform: scale(1); }
             45%, 100% { opacity: 0;    transform: scale(1.7); }
         }
-        .path-g .path-riser, .path-g .path-node, .path-g .path-tool {
+        .path-g .path-riser, .path-g .path-node {
             animation: path-lit 9s ease-in-out infinite;
         }
         .path-g .path-stage { animation: path-lit-stage 9s ease-in-out infinite; }
+        .path-g .path-tool { animation: path-lit-tool 9s ease-in-out infinite; }
+        @keyframes path-lit-tool {
+            0%, 21%   { fill: var(--band-ink-2); }
+            24%, 42%  { fill: #ffffff; }
+            45%, 100% { fill: var(--band-ink-2); }
+        }
         @keyframes path-lit-stage {
             0%, 21%   { fill: var(--band-ink-2); }
             24%, 42%  { fill: var(--band-accent); }
@@ -523,10 +528,14 @@
             24%, 42%  { stroke: var(--band-accent); }
             45%, 100% { stroke: var(--band-line); }
         }
+        .path-g--1 .path-halo, .path-g--1 .path-riser, .path-g--1 .path-node,
+        .path-g--1 .path-stage, .path-g--1 .path-tool { animation-delay: -1.125s; }
         .path-g--2 .path-halo, .path-g--2 .path-riser, .path-g--2 .path-node,
-        .path-g--2 .path-stage, .path-g--2 .path-tool { animation-delay: 2.25s; }
+        .path-g--2 .path-stage, .path-g--2 .path-tool { animation-delay: -7.875s; }
         .path-g--3 .path-halo, .path-g--3 .path-riser, .path-g--3 .path-node,
-        .path-g--3 .path-stage, .path-g--3 .path-tool { animation-delay: 4.5s; }
+        .path-g--3 .path-stage, .path-g--3 .path-tool { animation-delay: -5.625s; }
+        .path-g--4 .path-halo, .path-g--4 .path-riser, .path-g--4 .path-node,
+        .path-g--4 .path-stage, .path-g--4 .path-tool { animation-delay: -3.375s; }
 
         .path-steps { display: none; list-style: none; }
         .path-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 14px; padding: 15px 0; }
@@ -555,8 +564,10 @@
             24%, 42%  { color: var(--band-ink); }
             45%, 100% { color: var(--band-ink-2); }
         }
-        .path-step--2 .path-step-dot, .path-step--2 .path-step-stage, .path-step--2 .path-step-tool { animation-delay: 2.25s; }
-        .path-step--3 .path-step-dot, .path-step--3 .path-step-stage, .path-step--3 .path-step-tool { animation-delay: 4.5s; }
+        .path-step--1 .path-step-dot, .path-step--1 .path-step-stage, .path-step--1 .path-step-tool { animation-delay: -1.125s; }
+        .path-step--2 .path-step-dot, .path-step--2 .path-step-stage, .path-step--2 .path-step-tool { animation-delay: -7.875s; }
+        .path-step--3 .path-step-dot, .path-step--3 .path-step-stage, .path-step--3 .path-step-tool { animation-delay: -5.625s; }
+        .path-step--4 .path-step-dot, .path-step--4 .path-step-stage, .path-step--4 .path-step-tool { animation-delay: -3.375s; }
 
         /* ---------- Scroll reveal (only when JS is on) ---------- */
         .js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 620ms ease-out, transform 620ms ease-out; }

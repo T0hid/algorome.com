@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=3">
+    <link rel="stylesheet" href="assets/site.css?v=4">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
                         <a class="nav-menu-item" href="https://severity.algorome.com/" target="_blank" rel="noopener">GSP Severity Studio</a>
                         <a class="nav-menu-item" href="https://finder.algorome.com/" target="_blank" rel="noopener">Association Finder</a>
                         <a class="nav-menu-item" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Fetal Genetic Triage</a>
-                        <p class="demos-menu-note">No sign-in. Don't enter patient details.</p>
+                        <a class="nav-menu-item" href="sample-report.html">Whole Genome Screen</a>
                     </div>
                 </li>
                 <li>
@@ -124,7 +124,6 @@
                 <div class="section-head">
                     <span class="eyebrow">Products</span>
                     <h2>Our <em>solutions</em>.</h2>
-                    <p>Three open demos, no sign-in. Not for patient care, and please don't enter patient details: past searches in Association Finder are public.</p>
                 </div>
 
                 <div class="product-grid" data-reveal>
@@ -138,6 +137,7 @@
                         <div class="product-body">
                             <h3>GSP Severity Studio</h3>
                             <p>Scores how severe a presentation is.</p>
+                            <p class="product-more">Enter a case's HPO terms to get a score from 0 to 100, with each term's contribution shown.</p>
                             <a class="product-link" href="https://severity.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
@@ -154,6 +154,7 @@
                         <div class="product-body">
                             <h3>Association Finder</h3>
                             <p>Finds links, and the papers behind them.</p>
+                            <p class="product-more">Search a gene, disease or HPO term. Each link shows its evidence level and the papers that support it.</p>
                             <a class="product-link" href="https://finder.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
@@ -170,6 +171,7 @@
                         <div class="product-body">
                             <h3>Fetal Genetic Triage</h3>
                             <p>Turns a scan report into a suggested test.</p>
+                            <p class="product-more">Reads a fetal scan report, then suggests which genetic test to discuss and which genes to look at first.</p>
                             <a class="product-link" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
@@ -184,12 +186,11 @@
                         <div class="product-body">
                             <h3>Whole Genome Screen</h3>
                             <p>Turns one genome into one report.</p>
+                            <p class="product-more">Runs on the laboratory's own server. The report covers carrier results, medicine genes, risk scores, ancestry and traits.</p>
                             <a class="product-link" href="sample-report.html">See the sample report</a>
                         </div>
                     </article>
                 </div>
-
-                <p class="product-foot">Decision support only. A clinical laboratory must confirm every finding.</p>
             </div>
         </section>
 
@@ -205,7 +206,7 @@
                 <div class="path-wrap" data-reveal>
                     <svg class="path-svg" viewBox="0 0 1000 180" role="img" aria-labelledby="path-t path-d">
                         <title id="path-t">How a case moves through the solutions</title>
-                        <desc id="path-d">A patient case runs left to right through three steps. Fetal Genetic Triage turns an imaging report into structured findings, GSP Severity Studio grades how severe they are, and Association Finder pulls the published evidence behind them. The result is a decision a clinician can check. Further solutions are added as further steps on the same path.</desc>
+                        <desc id="path-d">A patient case runs left to right through four steps. Fetal Genetic Triage turns an imaging report into structured findings, Whole Genome Screen reads the genome into one report, GSP Severity Studio grades how severe they are, and Association Finder pulls the published evidence behind them. The result is a decision a clinician can check. Further solutions are added as further steps on the same path.</desc>
 
                         <line class="path-track" x1="60" y1="70" x2="940" y2="70"/>
                         <line class="path-track-live" x1="60" y1="70" x2="940" y2="70"/>
@@ -218,32 +219,40 @@
                         <g class="path-pulse-g"><circle class="path-pulse" cx="60" cy="70" r="5"/></g>
 
                             <g class="path-g path-g--1">
-                                <line class="path-riser" x1="280" y1="84" x2="280" y2="112"/>
-                                <circle class="path-halo" cx="280" cy="70" r="18"/>
-                                <circle class="path-node" cx="280" cy="70" r="8"/>
-                                <text class="path-stage" x="280" y="132">Findings</text>
-                                <text class="path-tool" x="280" y="158">Fetal Genetic Triage</text>
+                                <line class="path-riser" x1="170" y1="84" x2="170" y2="112"/>
+                                <circle class="path-halo" cx="170" cy="70" r="18"/>
+                                <circle class="path-node" cx="170" cy="70" r="8"/>
+                                <text class="path-stage" x="170" y="132">Findings</text>
+                                <text class="path-tool" x="170" y="158">Fetal Genetic Triage</text>
                             </g>
                             <g class="path-g path-g--2">
-                                <line class="path-riser" x1="500" y1="84" x2="500" y2="112"/>
-                                <circle class="path-halo" cx="500" cy="70" r="18"/>
-                                <circle class="path-node" cx="500" cy="70" r="8"/>
-                                <text class="path-stage" x="500" y="132">Severity</text>
-                                <text class="path-tool" x="500" y="158">GSP Severity Studio</text>
+                                <line class="path-riser" x1="390" y1="84" x2="390" y2="112"/>
+                                <circle class="path-halo" cx="390" cy="70" r="18"/>
+                                <circle class="path-node" cx="390" cy="70" r="8"/>
+                                <text class="path-stage" x="390" y="132">Genome</text>
+                                <text class="path-tool" x="390" y="158">Whole Genome Screen</text>
                             </g>
                             <g class="path-g path-g--3">
-                                <line class="path-riser" x1="720" y1="84" x2="720" y2="112"/>
-                                <circle class="path-halo" cx="720" cy="70" r="18"/>
-                                <circle class="path-node" cx="720" cy="70" r="8"/>
-                                <text class="path-stage" x="720" y="132">Evidence</text>
-                                <text class="path-tool" x="720" y="158">Association Finder</text>
+                                <line class="path-riser" x1="610" y1="84" x2="610" y2="112"/>
+                                <circle class="path-halo" cx="610" cy="70" r="18"/>
+                                <circle class="path-node" cx="610" cy="70" r="8"/>
+                                <text class="path-stage" x="610" y="132">Severity</text>
+                                <text class="path-tool" x="610" y="158">GSP Severity Studio</text>
+                            </g>
+                            <g class="path-g path-g--4">
+                                <line class="path-riser" x1="830" y1="84" x2="830" y2="112"/>
+                                <circle class="path-halo" cx="830" cy="70" r="18"/>
+                                <circle class="path-node" cx="830" cy="70" r="8"/>
+                                <text class="path-stage" x="830" y="132">Evidence</text>
+                                <text class="path-tool" x="830" y="158">Association Finder</text>
                             </g>
                     </svg>
 
                     <ol class="path-steps">
                         <li class="path-step path-step--1"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
-                        <li class="path-step path-step--2"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">GSP Severity Studio</span></li>
-                        <li class="path-step path-step--3"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
+                        <li class="path-step path-step--2"><span class="path-step-dot"></span><span class="path-step-stage">Genome</span><span class="path-step-tool">Whole Genome Screen</span></li>
+                        <li class="path-step path-step--3"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">GSP Severity Studio</span></li>
+                        <li class="path-step path-step--4"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
                     </ol>
                 </div>
 
@@ -357,7 +366,7 @@
                     <p>We recognise the diverse needs of our community and we ensure our services are inclusive of all children, young people and their families including those who are of Aboriginal and Torres Strait Islander descent, from culturally and/or linguistically diverse backgrounds, those who identify as LGBTQIA+ and persons living with disability.</p>
                 </div>
             </div>
-            <img class="skyline" src="assets/skyline-sydney.svg" alt="" width="1600" height="440" loading="lazy">
+            <img class="skyline" src="assets/skyline-sydney.svg?v=2" alt="" width="1600" height="440" loading="lazy">
             <div class="container footer-bottom">
                 <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
             </div>
