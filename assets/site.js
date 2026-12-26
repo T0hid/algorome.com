@@ -63,19 +63,22 @@
         navAnchors.forEach(a => a.addEventListener('click', () => setMenu(false)));
 
         // --- 4. AUTH (Netlify Identity) ---
+        // Accounts stay in the Netlify project even though the pages are hosted elsewhere,
+        // so the login service needs its full address.
+        const IDENTITY_URL = 'https://algoromegithub.netlify.app/.netlify/identity';
         const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/tohidgasemnejad@gmail.com';
 
         let currentUser = null;
         let pendingAppUrl = null;
 
-        window.addEventListener('DOMContentLoaded', () => {
+        // The widget starts itself on DOMContentLoaded with the default address, and later
+        // init() calls are ignored. This must run before then, so it is called at the end
+        // of this file and not from an event.
+        function startAuth() {
             if (typeof netlifyIdentity === 'undefined') {
                 console.error('Netlify Identity widget failed to load.');
                 return;
             }
-
-            // Init: also handles email confirmation links automatically
-            netlifyIdentity.init({ logo: false });
 
             netlifyIdentity.on('init', user => {
                 currentUser = user;
@@ -99,7 +102,10 @@
                 currentUser = null;
                 refreshNavUser();
             });
-        });
+
+            // Init: also handles email confirmation links automatically
+            netlifyIdentity.init({ logo: false, APIUrl: IDENTITY_URL });
+        }
 
         // Close user dropdown when clicking outside
         document.addEventListener('click', (e) => {
@@ -523,4 +529,5 @@
             }, { rootMargin: '0px 0px -40px 0px', threshold: 0 });
             document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
         })();
-    
+
+        startAuth();
