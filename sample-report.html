@@ -17,8 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <link rel="stylesheet" href="assets/site.css?v=2">
+    <link rel="stylesheet" href="assets/site.css?v=3">
 
     <style>
 html{scroll-padding-top:122px}
@@ -137,13 +136,13 @@ main #how-it-works{scroll-margin-top:0}
 .sr .tc h4{font:500 15px/1.3 var(--sans);color:var(--d)}
 .sr .tc .hd{font:400 23px/1.15 var(--serif);color:var(--ink);margin:5px 0 16px}
 .sr .seg{display:flex;gap:4px;margin-top:auto;min-height:47px}
-.sr .seg div{flex:1;font-size:13px;line-height:1.25;color:var(--muted)}
+.sr .seg div{flex:1;font-size:14px;line-height:1.25;color:var(--muted)}
 .sr .seg div::before{content:"";display:block;height:8px;border-radius:4px;background:var(--f);margin-bottom:6px}
 .sr .seg .me{color:var(--d);font-weight:600}
 .sr .seg .me::before{background:var(--m)}
 .sr .seg.five div{flex:0 0 14px}
 .sr .seg.five div::before{box-sizing:border-box;height:14px;border-radius:50%;background:none;border:2px solid var(--m);margin:0}
-.sr .seg.five span{font-size:13px;color:var(--d);font-weight:600;margin-left:6px;line-height:14px}
+.sr .seg.five span{font-size:14px;color:var(--d);font-weight:600;margin-left:6px;line-height:14px}
 .sr .tc details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
 .sr .tc summary{font-size:14px;color:var(--d);min-height:36px;line-height:28px}
 .sr .tc details p{font-size:14px;line-height:1.5;margin-bottom:10px}
@@ -154,10 +153,11 @@ main #how-it-works{scroll-margin-top:0}
 .sr .ag{display:grid;grid-template-columns:1.15fr 1fr;gap:36px 64px;margin-top:36px;align-items:center}
 .sr .ag figure{margin:0}
 .sr .ag figure svg{display:block;width:100%;height:auto}
-.sr #fan .ln{font-size:17px}
+.sr #fan .ln, .sr #fan .ct{font-size:20px}
+.sr #fan .ct-out{display:none}
 .sr .ag figcaption{font-size:15px;margin-top:14px}
 .sr .sim{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 12px}
-.sr .sim div{border:1px solid #3d7b80;border-radius:10px;padding:14px 4px;text-align:center;font-size:13px;line-height:1.25}
+.sr .sim div{border:1px solid #3d7b80;border-radius:10px;padding:14px 4px;text-align:center;font-size:14px;line-height:1.25}
 .sr .sim b{display:block;font:400 25px/1.1 var(--serif);color:#b4d0d0;margin-bottom:5px}
 .sr .sim .me{background:var(--mint);border-color:var(--mint);color:#062b2f;font-weight:600}
 .sr .sim .me b{color:#062b2f}
@@ -186,7 +186,7 @@ main #how-it-works{scroll-margin-top:0}
 .sr .orig ul{padding-left:22px;margin:10px 0}
 .sr .orig .small{font-size:14px}
 .sr .orig .label{display:block;font-weight:600;color:var(--ink);font-size:14px}
-.sr .orig .pill{font-size:13px;font-weight:600;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:99px;margin-right:4px}
+.sr .orig .pill{font-size:14px;font-weight:600;background:var(--soft);color:var(--accent);padding:2px 10px;border-radius:99px;margin-right:4px}
 .sr .orig .card{border:1px solid var(--line);border-radius:10px;margin:14px 0}
 .sr .orig .card .head{background:var(--s2);padding:10px 18px;border-radius:10px 10px 0 0}
 .sr .orig .card .body{padding:14px 18px}
@@ -218,11 +218,14 @@ main #how-it-works{scroll-margin-top:0}
 .sr .ax div{grid-column:1/3}
 .sr .cl div, .sr .gl .rw{grid-template-columns:1fr}
 .sr .study{padding:22px 18px}
-.sr #fan .ln{font-size:25px}
+.sr #fan{overflow:visible;margin-bottom:26px}
+.sr #fan .ln, .sr #fan .ct{font-size:27px}
+.sr #fan .ct-in{display:none}
+.sr #fan .ct-out{display:inline}
 .sr .sim{grid-template-columns:repeat(6,1fr);gap:6px}
 .sr .sim div{grid-column:span 3}
 .sr .sim .me{grid-column:span 6}
-.sr .sim div{padding:10px 2px;font-size:13px}
+.sr .sim div{padding:10px 2px;font-size:14px}
 .sr .sim b{font-size:21px}
 .sr .fam{padding:22px 18px}
 .sr .tr{grid-template-columns:1fr}
@@ -271,17 +274,16 @@ main #how-it-works{scroll-margin-top:0}
                 <li><a href="about.html">About</a></li>
                 <li><a href="news.html">News</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li class="nav-user-wrap" id="nav-user-wrap">
-                    <a href="#" id="nav-portal-link" class="btn-login" onclick="handlePortalClick(event)">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                        <span id="nav-portal-text">Portal</span>
-                    </a>
-                    <div class="nav-user-menu" id="nav-user-menu">
-                        <div class="nav-user-menu-email" id="nav-user-email"></div>
-                        <button class="nav-menu-item" onclick="launchApp('https://severity.algorome.com/')">Open OntoSeverity Score</button>
-                        <button class="nav-menu-item" onclick="launchApp('https://finder.algorome.com/')">Open Association Finder</button>
-                        <button class="nav-menu-item" onclick="launchApp('https://fetal.algorome.com/')">Open Fetal Genetic Triage</button>
-                        <button class="nav-menu-item danger" onclick="handleLogout()">Sign out</button>
+                <li class="nav-demos" id="nav-demos">
+                    <button type="button" id="demos-btn" class="btn-login" aria-expanded="false" aria-controls="demos-menu">
+                        Open demos
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="demos-menu" id="demos-menu">
+                        <a class="nav-menu-item" href="https://severity.algorome.com/" target="_blank" rel="noopener">GSP Severity Studio</a>
+                        <a class="nav-menu-item" href="https://finder.algorome.com/" target="_blank" rel="noopener">Association Finder</a>
+                        <a class="nav-menu-item" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Fetal Genetic Triage</a>
+                        <p class="demos-menu-note">No sign-in. Don't enter patient details.</p>
                     </div>
                 </li>
                 <li>
@@ -490,8 +492,18 @@ main #how-it-works{scroll-margin-top:0}
                         <span>Algorome</span>
                     </a>
                     <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
+                    <form class="signup" id="signup-form" novalidate>
+                        <label for="signup-email">Stay up to date with Algorome.</label>
+                        <div class="signup-row">
+                            <input type="email" id="signup-email" placeholder="Enter your email" autocomplete="email" required>
+                            <button type="submit" class="btn btn-primary" id="signup-btn">Submit</button>
+                        </div>
+                        <p class="signup-msg" id="signup-msg" role="status"></p>
+                    </form>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                        <span class="social-soon" role="img" aria-label="X, coming soon" title="Coming soon"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.84-6.32L5.46 21H2.38l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.49 4.74H5.66l11.01 14.43z"/></svg></span>
+                        <a href="https://www.youtube.com/watch?v=SUJVjErGs9I" target="_blank" rel="noopener" aria-label="Algorome on YouTube"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -505,110 +517,35 @@ main #how-it-works{scroll-margin-top:0}
                 <div class="footer-col">
                     <h4>Legal and privacy</h4>
                     <ul>
-                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy (Draft)</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy</a></li>
                         <li><a href="#" onclick="alert('Document under legal review.'); return false;">Terms of Service</a></li>
                         <li><a href="#" onclick="alert('Document under legal review.'); return false;">Cookie Policy</a></li>
                     </ul>
                 </div>
+                <p class="footer-contact">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                    <span>Enquiries: <a href="mailto:info@algorome.com">info@algorome.com</a></span>
+                </p>
             </div>
-            <div class="footer-bottom">
+        </div>
+        <div class="country">
+            <div class="container country-grid">
+                <div>
+                    <h4>Acknowledgement</h4>
+                    <p class="country-lead">We acknowledge the traditional owners and custodians of the land we stand on.</p>
+                </div>
+                <div>
+                    <p>We recognise the diverse needs of our community and we ensure our services are inclusive of all children, young people and their families including those who are of Aboriginal and Torres Strait Islander descent, from culturally and/or linguistically diverse backgrounds, those who identify as LGBTQIA+ and persons living with disability.</p>
+                </div>
+            </div>
+            <img class="skyline" src="assets/skyline-sydney.svg" alt="" width="1600" height="440" loading="lazy">
+            <div class="container footer-bottom">
                 <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
 
-    <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <div class="auth-box" id="auth-box">
-            <div class="auth-header">
-                <div class="auth-logo-row">
-                    <span class="auth-logo-text" id="auth-title"><img src="assets/logo-mark.svg" alt="">Algorome portal</span>
-                    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                    </button>
-                </div>
-                <div class="auth-tabs" role="tablist">
-                    <button class="auth-tab active" id="tab-signup" role="tab" onclick="switchTab('signup')">Create account</button>
-                    <button class="auth-tab" id="tab-login" role="tab" onclick="switchTab('login')">Sign in</button>
-                </div>
-            </div>
-
-            <div class="auth-body">
-                <!-- SIGN UP PANEL -->
-                <div class="auth-panel active" id="panel-signup">
-                    <div id="signup-form-view">
-                        <div class="auth-field">
-                            <label for="su-name">Full name</label>
-                            <input type="text" id="su-name" placeholder="Dr Jane Smith" autocomplete="name">
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-email">Institutional email</label>
-                            <input type="email" id="su-email" placeholder="researcher@institute.edu.au" autocomplete="email">
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-password">Password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('su-password', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-password2">Confirm password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="su-password2" placeholder="Repeat password" autocomplete="new-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('su-password2', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary auth-submit" id="su-btn" onclick="handleSignUp()">
-                            <span class="auth-submit-text">Create account</span>
-                            <span class="auth-spinner" aria-hidden="true"></span>
-                        </button>
-                        <div class="auth-msg" id="su-msg" role="status"></div>
-                    </div>
-                    <!-- Email sent confirmation -->
-                    <div class="auth-email-sent" id="signup-email-sent">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                        <h4>Check your inbox</h4>
-                        <p>We sent a verification link to <strong id="su-sent-email" style="color:var(--accent)"></strong>.<br>Click the link to activate your account, then sign in.</p>
-                        <span class="resend-link" onclick="switchTab('login')">Go to sign in</span>
-                    </div>
-                </div>
-
-                <!-- SIGN IN PANEL -->
-                <div class="auth-panel" id="panel-login">
-                    <div id="login-form-view">
-                        <div class="auth-field">
-                            <label for="li-email">Email</label>
-                            <input type="email" id="li-email" placeholder="researcher@institute.edu.au" autocomplete="email">
-                        </div>
-                        <div class="auth-field">
-                            <label for="li-password">Password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="li-password" placeholder="Your password" autocomplete="current-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('li-password', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-forgot">
-                            <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
-                        </div>
-                        <button class="btn btn-primary auth-submit" id="li-btn" onclick="handleSignIn()">
-                            <span class="auth-submit-text">Sign in</span>
-                            <span class="auth-spinner" aria-hidden="true"></span>
-                        </button>
-                        <div class="auth-msg" id="li-msg" role="status"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    
 <!-- ==================== COOKIE NOTICE ==================== -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
         <div class="cookie-text">This site uses cookies to analyze traffic and improve your experience, in line with our Privacy Policy.</div>
@@ -627,8 +564,8 @@ const M=[[11,102.84,'PAH','car'],[10,6.62,'TPP1','car'],[5,160.71,'PLG','spec'],
 let lastW=0;const draw=()=>{const W=$('map').clientWidth;if(W===lastW)return;lastW=W;const rows=W<700?2:1,n=24/rows,col=W/n,H=rows>1?170:250,bw=Math.min(16,col*.42),RH=H+46;let s='';
 N.forEach((c,i)=>{const r=Math.floor(i/n),x=(i%n+.5)*col-bw/2,y=8+r*RH,h=H*L[i]/249,m=h*C[i]/L[i],a=`x="${x}" width="${bw}" rx="${bw/2}"`;
 s+=i===23?`<rect ${a} y="${y}" height="${h}" fill="none" stroke="#4f8487" stroke-dasharray="3 3"/>`:`<rect ${a} y="${y}" height="${m-1}" fill="#3d7b80"/><rect ${a} y="${y+m+1}" height="${h-m-1}" fill="#3d7b80"/>`;
-s+=`<text x="${x+bw/2}" y="${y+(r?H*156/249:H)+20}" text-anchor="middle" fill="#a9c9c9" font-size="13">${c}</text>`});
-const put=[],fs=W<700?12:13;
+s+=`<text x="${x+bw/2}" y="${y+(r?H*156/249:H)+20}" text-anchor="middle" fill="#a9c9c9" font-size="14">${c}</text>`});
+const put=[],fs=14;
 for(const [i,p,g,k] of M){const r=Math.floor(i/n),w=g.length*fs*.64+14,h=20;let x=Math.max(0,Math.min(W-w,(i%n+.5)*col-w/2)),y0=8+r*RH+H*p/249,y=y0-10;
 for(let t=0;t<9;t++){const o=put.find(q=>x<q.x+q.w+2&&x+w+2>q.x&&y<q.y+h+2&&y+h+2>q.y);if(!o)break;y=o.y+h+3}
 put.push({x,y,w});s+=`<a href="#${k==='med'?'g-'+g:'r-'+g}" aria-label="${g}, chromosome ${N[i]}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="var(--${k})"/><text x="${x+w/2}" y="${y+14.5}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#0b2629">${g}</text></a>`}
@@ -654,7 +591,7 @@ $('sc').innerHTML='<div class="sc ax"><span></span><div><span style="display:inl
 {const cx=320,cy=330,r0=46,st=45,pt=(R,a)=>`${(cx-R*Math.cos(a)).toFixed(1)} ${(cy-R*Math.sin(a)).toFixed(1)}`;let s='',hi='';
 for(let g=1;g<=6;g++){const n=2**g,A=r0+(g-1)*st+3,B=r0+g*st;for(let i=0;i<n;i++){const a=Math.PI*i/n+.006,b=Math.PI*(i+1)/n-.006,m=i===n-1,f=i===0,d=`M${pt(A,a)}L${pt(B,a)}A${B} ${B} 0 0 1 ${pt(B,b)}L${pt(A,b)}A${A} ${A} 0 0 0 ${pt(A,a)}z`;
 if(m)hi+=`<path d="${d}" fill="var(--car)"/>`;else if(f)hi+=`<path d="${d}" fill="none" stroke="#8fb9ba" stroke-width="1.5" stroke-dasharray="4 3"/>`;else s+=`<path d="${d}" fill="${i<n/2?'#1d6167':'#2b767b'}" opacity="${1-g*.07}"/>`}}
-$('fan').innerHTML=s+hi+`<circle cx="${cx}" cy="${cy}" r="42" fill="var(--mint)"/><g font-family="IBM Plex Sans,sans-serif" text-anchor="middle"><text x="${cx}" y="${cy-2}" font-size="15" font-weight="600" fill="#062b2f">This</text><text x="${cx}" y="${cy+15}" font-size="15" font-weight="600" fill="#062b2f">genome</text><g class="ln"><text x="${cx+182}" y="${cy+30}" fill="#ffb057" font-weight="600">Maternal line</text><text x="${cx-182}" y="${cy+30}" fill="#cfe3e2">Paternal line, no Y</text></g></g>`;
+$('fan').innerHTML=s+hi+`<circle cx="${cx}" cy="${cy}" r="42" fill="var(--mint)"/><g font-family="IBM Plex Sans,sans-serif" text-anchor="middle"><g class="ct ct-in" font-weight="600" fill="#062b2f"><text x="${cx}" y="${cy-3}">This</text><text x="${cx}" y="${cy+17}">genome</text></g><text class="ct ct-out" x="${cx}" y="${cy+74}" font-weight="600" fill="#8fe0bd">This genome</text><g class="ln"><text x="${cx+182}" y="${cy+30}" fill="#ffb057" font-weight="600">Maternal line</text><text x="${cx-182}" y="${cy+30}" fill="#cfe3e2">Paternal line, no Y</text></g></g>`;
 $('sim').innerHTML=[['European','1.00'],['African','0.00'],['Admixed American','0.00'],['East Asian','0.00'],['South Asian','0.00']].map((x,i)=>`<div${i?'':' class="me"'}><b>${x[1]}</b>${x[0]}</div>`).join('')}
 const P={
 milk:'<path d="M42 14h36l-5 66a5 5 0 0 1-5 4H52a5 5 0 0 1-5-4z" fill="#fff" stroke="var(--d)" stroke-width="3"/><path d="M44.5 36q8-6 16 0t15 0l-3 43a3 3 0 0 1-3 3H52a3 3 0 0 1-3-3z" fill="var(--m)" opacity=".35"/>',
@@ -693,6 +630,6 @@ $('cl').innerHTML=K.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span><span>${k[2]}
 const js=[...document.querySelectorAll('.jump a')],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)js.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('main section[id]').forEach(x=>io.observe(x));
 }
 </script>
-    <script src="assets/site.js?v=3"></script>
+    <script src="assets/site.js?v=4"></script>
 </body>
 </html>

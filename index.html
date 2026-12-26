@@ -17,8 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <link rel="stylesheet" href="assets/site.css?v=2">
+    <link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
 
@@ -35,17 +34,16 @@
                 <li><a href="about.html">About</a></li>
                 <li><a href="news.html">News</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li class="nav-user-wrap" id="nav-user-wrap">
-                    <a href="#" id="nav-portal-link" class="btn-login" onclick="handlePortalClick(event)">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-                        <span id="nav-portal-text">Portal</span>
-                    </a>
-                    <div class="nav-user-menu" id="nav-user-menu">
-                        <div class="nav-user-menu-email" id="nav-user-email"></div>
-                        <button class="nav-menu-item" onclick="launchApp('https://severity.algorome.com/')">Open OntoSeverity Score</button>
-                        <button class="nav-menu-item" onclick="launchApp('https://finder.algorome.com/')">Open Association Finder</button>
-                        <button class="nav-menu-item" onclick="launchApp('https://fetal.algorome.com/')">Open Fetal Genetic Triage</button>
-                        <button class="nav-menu-item danger" onclick="handleLogout()">Sign out</button>
+                <li class="nav-demos" id="nav-demos">
+                    <button type="button" id="demos-btn" class="btn-login" aria-expanded="false" aria-controls="demos-menu">
+                        Open demos
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="demos-menu" id="demos-menu">
+                        <a class="nav-menu-item" href="https://severity.algorome.com/" target="_blank" rel="noopener">GSP Severity Studio</a>
+                        <a class="nav-menu-item" href="https://finder.algorome.com/" target="_blank" rel="noopener">Association Finder</a>
+                        <a class="nav-menu-item" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Fetal Genetic Triage</a>
+                        <p class="demos-menu-note">No sign-in. Don't enter patient details.</p>
                     </div>
                 </li>
                 <li>
@@ -71,27 +69,40 @@
                     <h1>Algorithms for <em>omics</em>.</h1>
                     <p class="hero-lead">That is what the name means: Algorome is algorithms applied to omics. We work across every omics layer, genomics, transcriptomics, proteomics, metabolomics and phenomics, and turn that data into evidence a clinical team can read and check, not a verdict from a black box.</p>
                     <div class="hero-actions">
-                        <a href="contact.html" class="btn btn-primary">Request access</a>
-                        <a href="#products" class="btn btn-secondary">See the tools</a>
+                        <a href="#products" class="btn btn-primary">See the solutions</a>
+                        <a href="contact.html" class="btn btn-secondary">Contact us</a>
                     </div>
                 </div>
                 <div class="hero-visual">
-                    <div class="hero-switch" role="tablist" aria-label="Choose a tool to preview">
-                        <button type="button" role="tab" id="tab-severity" aria-controls="shot-severity" aria-selected="true">OntoSeverity Score</button>
-                        <button type="button" role="tab" id="tab-finder" aria-controls="shot-finder" aria-selected="false" tabindex="-1">Association Finder</button>
-                        <button type="button" role="tab" id="tab-fetal" aria-controls="shot-fetal" aria-selected="false" tabindex="-1">Fetal Genetic Triage</button>
-                    </div>
-                    <figure class="frame">
-                        <div class="frame-bar"><i></i><i></i><i></i><span id="hero-host">severity.algorome.com</span></div>
-                        <div class="hero-shot" id="shot-severity" role="tabpanel" aria-labelledby="tab-severity">
-                            <img src="assets/screen-severity-hero.webp" alt="OntoSeverity Score result: three HPO terms scored 61.0 out of 100, labelled Severe, with each term's contribution" width="960" height="600" loading="eager">
+                    <figure class="layers">
+                        <p class="layers-title" id="layers-title">Several layers in, one result you can check</p>
+                        <div class="layers-grid">
+                            <ol class="layer-list" aria-label="What feeds the result">
+                                <li class="layer layer--1"><strong>Phenomics</strong><span>Scan findings, mouse traits</span></li>
+                                <li class="layer layer--2"><strong>Genomics</strong><span>Gene constraint, gnomAD</span></li>
+                                <li class="layer layer--3"><strong>Transcriptomics</strong><span>Fetal brain, single cells</span></li>
+                                <li class="layer layer--4"><strong>Published evidence</strong><span>GenCC and PanelApp</span></li>
+                            </ol>
+                            <svg class="layer-links" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="link link--1" d="M0 50 C60 50 45 200 100 200"/>
+                                <path class="link link--2" d="M0 150 C50 150 50 200 100 200"/>
+                                <path class="link link--3" d="M0 250 C50 250 50 200 100 200"/>
+                                <path class="link link--4" d="M0 350 C60 350 45 200 100 200"/>
+                            </svg>
+                            <div class="layer-result">
+                                <span class="layer-kicker">Candidate gene, 1st of 5</span>
+                                <strong class="layer-gene">TUBB2B</strong>
+                                <div class="layer-bar" aria-hidden="true"><i class="seg--1" style="flex-grow:3813"></i><i class="seg--2" style="flex-grow:792"></i><i class="seg--3" style="flex-grow:506"></i><i class="seg--4" style="flex-grow:1332"></i></div>
+                                <dl class="layer-sum">
+                                    <div class="sum--1"><dt>Phenomics</dt><dd>3.8</dd></div>
+                                    <div class="sum--2"><dt>Genomics</dt><dd>0.8</dd></div>
+                                    <div class="sum--3"><dt>Transcriptomics</dt><dd>0.5</dd></div>
+                                    <div class="sum--4"><dt>Published evidence</dt><dd>1.3</dd></div>
+                                    <div class="sum-total"><dt>Fit score</dt><dd>6.4</dd></div>
+                                </dl>
+                            </div>
                         </div>
-                        <div class="hero-shot" id="shot-finder" role="tabpanel" aria-labelledby="tab-finder" hidden>
-                            <img src="assets/screen-finder-hero.webp" alt="Association Finder: a literature analysis being started for a gene, disease or HPO term" width="812" height="507" loading="lazy">
-                        </div>
-                        <div class="hero-shot" id="shot-fetal" role="tabpanel" aria-labelledby="tab-fetal" hidden>
-                            <img src="assets/screen-fetal-hero.webp" alt="Fetal Genetic Triage: an imaging report turned into coded phenotype, a monogenic likelihood and a suggested test" width="920" height="575" loading="lazy">
-                        </div>
+                        <figcaption>A real result from Fetal Genetic Triage for an example scan report: agenesis of the corpus callosum with colpocephaly. A high rank is not a diagnosis.</figcaption>
                     </figure>
                 </div>
             </div>
@@ -112,81 +123,77 @@
             <div class="container">
                 <div class="section-head">
                     <span class="eyebrow">Products</span>
-                    <h2>The <em>tools</em>.</h2>
-                    <p>The first three take one step of a case each, and all work in Human Phenotype Ontology terms, so the result of one can be the input to the next. The fourth reads a whole genome and runs on the laboratory&rsquo;s own server.</p>
+                    <h2>Our <em>solutions</em>.</h2>
+                    <p>Three open demos, no sign-in. Not for patient care, and please don't enter patient details: past searches in Association Finder are public.</p>
                 </div>
 
                 <div class="product-grid" data-reveal>
                     <article class="product-card">
-                        <div class="product-preview">
-                            <img src="assets/screen-severity-card.webp" alt="OntoSeverity Score result: 61.0 out of 100, Severe, for three HPO terms" width="1440" height="900" loading="lazy">
+                        <div class="product-pic">
+                            <svg viewBox="0 0 520 244" role="img" aria-label="Example result: severity 61 out of 100, Severe">
+                                <g class="pic-arc"><path class="sev-1" d="M128.0 186.0A132 132 0 0 1 164.9 94.4"/><path class="sev-2" d="M168.4 90.9A132 132 0 0 1 257.5 54.0"/><path class="sev-3" d="M262.5 54.0A132 132 0 0 1 351.6 90.9"/><path class="sev-4" d="M355.1 94.4A132 132 0 0 1 392.0 186.0"/></g><circle class="pic-dot" cx="304.7" cy="61.8" r="16"/>
+                                <text class="pic-big" x="260" y="176">61</text><text class="pic-label" x="260" y="214">Severe</text>
+                            </svg>
                         </div>
                         <div class="product-body">
-                            <span class="product-tag">Severity</span>
-                            <h3>OntoSeverity Score</h3>
-                            <p>Scores how severe a clinical presentation is from its HPO terms, for a single case or a batch dataset.</p>
-                            <dl class="io">
-                                <dt>In</dt><dd>HPO terms</dd>
-                                <dt>Out</dt><dd>Score from 0 to 100 and a label from Mild to Profound</dd>
-                            </dl>
-                            <a href="#" onclick="openPortalModal('https://severity.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                            <h3>GSP Severity Studio</h3>
+                            <p>Scores how severe a presentation is.</p>
+                            <a class="product-link" href="https://severity.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
 
                     <article class="product-card">
-                        <div class="product-preview">
-                            <img src="assets/screen-finder-card.webp" alt="Association Finder: start a literature analysis and review recent analyses" width="1504" height="928" loading="lazy">
+                        <div class="product-pic">
+                            <svg viewBox="0 0 520 244" role="img" aria-label="Example result: Marfan syndrome linked to thoracic aortic aneurysm by three papers">
+                                <path class="pic-line" d="M110 101H410"/><path class="pic-paper" d="M190 82h20l10 10v28h-30z"/><path class="pic-ink" d="M197 101h16M197 110h16"/><path class="pic-paper" d="M245 82h20l10 10v28h-30z"/><path class="pic-ink" d="M252 101h16M252 110h16"/><path class="pic-paper" d="M300 82h20l10 10v28h-30z"/><path class="pic-ink" d="M307 101h16M307 110h16"/>
+                                <circle class="pic-node" cx="110" cy="101" r="46"/><path class="pic-glyph" d="M110 78a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM86 128c0-14 10-21 24-21s24 7 24 21z"/>
+                                <circle class="pic-node" cx="410" cy="101" r="46"/><path class="pic-glyph" d="M410 126c-15-11-24-19-24-30 0-8 6-13 12-13 5 0 9 3 12 8 3-5 7-8 12-8 6 0 12 5 12 13 0 11-9 19-24 30z"/>
+                                <text class="pic-label" x="110" y="184">Marfan<tspan x="110" dy="1.2em">syndrome</tspan></text><text class="pic-label" x="260" y="62">3 papers</text><text class="pic-label" x="410" y="184">Thoracic aortic<tspan x="410" dy="1.2em">aneurysm</tspan></text>
+                            </svg>
                         </div>
                         <div class="product-body">
-                            <span class="product-tag">Literature</span>
                             <h3>Association Finder</h3>
-                            <p>Searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one.</p>
-                            <dl class="io">
-                                <dt>In</dt><dd>Gene, disease or HPO term</dd>
-                                <dt>Out</dt><dd>Associations with the papers that support them</dd>
-                            </dl>
-                            <a href="#" onclick="openPortalModal('https://finder.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                            <p>Finds links, and the papers behind them.</p>
+                            <a class="product-link" href="https://finder.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
 
                     <article class="product-card">
-                        <div class="product-preview">
-                            <img src="assets/screen-fetal-card.webp" alt="Fetal Genetic Triage: imaging report in, triage report out" width="1424" height="890" loading="lazy">
+                        <div class="product-pic">
+                            <svg viewBox="0 0 520 244" role="img" aria-label="Example result: yes, consider sequencing. Chance of a single-gene cause 31%, range 19 to 46%">
+                                <text class="pic-big" x="260" y="92">Yes</text><text class="pic-label" x="260" y="128">Consider sequencing</text>
+                                <rect class="tri-1" x="60" y="164" width="78" height="22" rx="4"/><rect class="tri-2" x="140" y="164" width="78" height="22"/><rect class="tri-3" x="220" y="164" width="240" height="22" rx="4"/>
+                                <path class="pic-range" d="M268.0 175H367.2"/><circle class="pic-dot" cx="319.2" cy="175" r="13"/>
+                                <text class="pic-label" x="99" y="218">No</text><text class="pic-label" x="179" y="218">Maybe</text><text class="pic-label" x="340" y="218">Yes</text>
+                            </svg>
                         </div>
                         <div class="product-body">
-                            <span class="product-tag">Prenatal · v2</span>
-                            <h3>Fetal Genetic Triage &amp; FetalPP4</h3>
-                            <p>Two-stage prenatal genomics workflow: codes fetal ultrasound or MRI reports into HPO for pre-sequencing referral, then ranks candidate VUS genes across human fetal single-cell organs, embryonic mouse models and curated prenatal cohorts with negative-sample-calibrated Bayesian PP4 evidence.</p>
-                            <dl class="io">
-                                <dt>In</dt><dd>Imaging report (PDF, DOCX, text) or HPO terms + candidate genes</dd>
-                                <dt>Out</dt><dd>Referral packet, multi-modal VUS ranking, negative-safe PP4 &amp; PDF</dd>
-                            </dl>
-                            <p class="product-note">Decision support only. Calibrated on real negative prenatal exomes; ClinGen validity &amp; soft-marker guardrails enforced.</p>
-                            <a href="#" onclick="openPortalModal('https://fetal.algorome.com/'); return false;" class="btn btn-primary">Launch app</a>
+                            <h3>Fetal Genetic Triage</h3>
+                            <p>Turns a scan report into a suggested test.</p>
+                            <a class="product-link" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Open demo</a>
                         </div>
                     </article>
 
                     <article class="product-card">
-                        <div class="product-preview">
-                            <img src="assets/screen-genome-card.webp" alt="Whole Genome Screen: the results of one genome, with a map of the chromosomes" width="1424" height="890" loading="lazy">
+                        <div class="product-pic">
+                            <svg viewBox="0 0 520 244" role="img" aria-label="Example result: carrier of a PAH change on chromosome 12">
+                                <rect class="chr" x="44.0" y="26" width="11" height="179.3" rx="5.5"/><rect class="chr" x="63.1" y="26" width="11" height="174.4" rx="5.5"/><rect class="chr" x="82.3" y="26" width="11" height="142.8" rx="5.5"/><rect class="chr" x="101.4" y="26" width="11" height="136.9" rx="5.5"/><rect class="chr" x="120.5" y="26" width="11" height="130.7" rx="5.5"/><rect class="chr" x="139.7" y="26" width="11" height="123.0" rx="5.5"/><rect class="chr" x="158.8" y="26" width="11" height="114.7" rx="5.5"/><rect class="chr" x="177.9" y="26" width="11" height="104.5" rx="5.5"/><rect class="chr" x="197.0" y="26" width="11" height="99.6" rx="5.5"/><rect class="chr" x="216.2" y="26" width="11" height="96.3" rx="5.5"/><rect class="chr" x="235.3" y="26" width="11" height="97.3" rx="5.5"/><rect class="chr chr-on" x="254.4" y="26" width="11" height="96.0" rx="5.5"/><rect class="chr" x="273.6" y="26" width="11" height="82.4" rx="5.5"/><rect class="chr" x="292.7" y="26" width="11" height="77.0" rx="5.5"/><rect class="chr" x="311.8" y="26" width="11" height="73.4" rx="5.5"/><rect class="chr" x="331.0" y="26" width="11" height="65.0" rx="5.5"/><rect class="chr" x="350.1" y="26" width="11" height="60.0" rx="5.5"/><rect class="chr" x="369.2" y="26" width="11" height="57.9" rx="5.5"/><rect class="chr" x="388.3" y="26" width="11" height="42.2" rx="5.5"/><rect class="chr" x="407.5" y="26" width="11" height="46.4" rx="5.5"/><rect class="chr" x="426.6" y="26" width="11" height="33.6" rx="5.5"/><rect class="chr" x="445.7" y="26" width="11" height="36.6" rx="5.5"/><rect class="chr" x="464.9" y="26" width="11" height="112.3" rx="5.5"/><path class="pic-lead" d="M259.9 124V148"/><circle class="pic-dot pic-dot--car" cx="259.9" cy="100.0" r="12"/>
+                                <text class="pic-big pic-big--gene" x="259.9" y="198">PAH</text><text class="pic-label" x="259.9" y="230">Carrier</text>
+                            </svg>
                         </div>
                         <div class="product-body">
-                            <span class="product-tag">Genomics</span>
                             <h3>Whole Genome Screen</h3>
-                            <p>Reads one person&rsquo;s whole genome and writes a single report: carrier screening, actionable findings, medicine genes, risk scores, repeat expansions, ancestry and traits. Installed on the laboratory&rsquo;s own server, so no genome leaves the building.</p>
-                            <dl class="io">
-                                <dt>In</dt><dd>Whole genome, 30x short reads (GRCh38)</dd>
-                                <dt>Out</dt><dd>One report a clinician can check</dd>
-                            </dl>
-                            <p class="product-note">Decision support only. A clinical laboratory must confirm every finding.</p>
-                            <a href="sample-report.html" class="btn btn-primary">Launch app</a>
+                            <p>Turns one genome into one report.</p>
+                            <a class="product-link" href="sample-report.html">See the sample report</a>
                         </div>
                     </article>
                 </div>
+
+                <p class="product-foot">Decision support only. A clinical laboratory must confirm every finding.</p>
             </div>
         </section>
 
-                <!-- ==================== TECHNOLOGY ==================== -->
+        <!-- ==================== TECHNOLOGY ==================== -->
         <section id="technology" class="section band">
             <div class="container">
                 <div class="section-head">
@@ -197,8 +204,8 @@
 
                 <div class="path-wrap" data-reveal>
                     <svg class="path-svg" viewBox="0 0 1000 180" role="img" aria-labelledby="path-t path-d">
-                        <title id="path-t">How a case moves through the tools</title>
-                        <desc id="path-d">A patient case runs left to right through three steps. Fetal Genetic Triage turns an imaging report into structured findings, OntoSeverity Score grades how severe they are, and Association Finder pulls the published evidence behind them. The result is a decision a clinician can check. Further tools are added as further steps on the same path.</desc>
+                        <title id="path-t">How a case moves through the solutions</title>
+                        <desc id="path-d">A patient case runs left to right through three steps. Fetal Genetic Triage turns an imaging report into structured findings, GSP Severity Studio grades how severe they are, and Association Finder pulls the published evidence behind them. The result is a decision a clinician can check. Further solutions are added as further steps on the same path.</desc>
 
                         <line class="path-track" x1="60" y1="70" x2="940" y2="70"/>
                         <line class="path-track-live" x1="60" y1="70" x2="940" y2="70"/>
@@ -210,25 +217,22 @@
 
                         <g class="path-pulse-g"><circle class="path-pulse" cx="60" cy="70" r="5"/></g>
 
-                            <g class="path-g path-g--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage">
+                            <g class="path-g path-g--1">
                                 <line class="path-riser" x1="280" y1="84" x2="280" y2="112"/>
-                                <circle class="path-hit" cx="280" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="280" cy="70" r="18"/>
                                 <circle class="path-node" cx="280" cy="70" r="8"/>
                                 <text class="path-stage" x="280" y="132">Findings</text>
                                 <text class="path-tool" x="280" y="158">Fetal Genetic Triage</text>
                             </g>
-                            <g class="path-g path-g--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score">
+                            <g class="path-g path-g--2">
                                 <line class="path-riser" x1="500" y1="84" x2="500" y2="112"/>
-                                <circle class="path-hit" cx="500" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="500" cy="70" r="18"/>
                                 <circle class="path-node" cx="500" cy="70" r="8"/>
                                 <text class="path-stage" x="500" y="132">Severity</text>
-                                <text class="path-tool" x="500" y="158">OntoSeverity Score</text>
+                                <text class="path-tool" x="500" y="158">GSP Severity Studio</text>
                             </g>
-                            <g class="path-g path-g--3" role="button" tabindex="0" aria-label="Show Association Finder">
+                            <g class="path-g path-g--3">
                                 <line class="path-riser" x1="720" y1="84" x2="720" y2="112"/>
-                                <circle class="path-hit" cx="720" cy="70" r="34" fill="transparent"/>
                                 <circle class="path-halo" cx="720" cy="70" r="18"/>
                                 <circle class="path-node" cx="720" cy="70" r="8"/>
                                 <text class="path-stage" x="720" y="132">Evidence</text>
@@ -237,52 +241,10 @@
                     </svg>
 
                     <ol class="path-steps">
-                        <li class="path-step path-step--1" role="button" tabindex="0" aria-label="Show Fetal Genetic Triage"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
-                        <li class="path-step path-step--2" role="button" tabindex="0" aria-label="Show OntoSeverity Score"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">OntoSeverity Score</span></li>
-                        <li class="path-step path-step--3" role="button" tabindex="0" aria-label="Show Association Finder"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
+                        <li class="path-step path-step--1"><span class="path-step-dot"></span><span class="path-step-stage">Findings</span><span class="path-step-tool">Fetal Genetic Triage</span></li>
+                        <li class="path-step path-step--2"><span class="path-step-dot"></span><span class="path-step-stage">Severity</span><span class="path-step-tool">GSP Severity Studio</span></li>
+                        <li class="path-step path-step--3"><span class="path-step-dot"></span><span class="path-step-stage">Evidence</span><span class="path-step-tool">Association Finder</span></li>
                     </ol>
-
-                    <div class="path-caps">
-                        <figure class="path-cap-item path-cap-item--1">
-                            <div class="path-cap-grid">
-                                <div>
-                                    <span class="product-tag">Prenatal · v2</span>
-                                    <h3>Fetal Genetic Triage &amp; FetalPP4</h3>
-                                    <p>Codes fetal ultrasound or MRI reports into structured HPO findings, ranks candidate VUS genes with fetal single-cell and embryonic mouse layers, and assigns negative-sample-calibrated Bayesian PP4 evidence.</p>
-                                </div>
-                                <dl class="io">
-                                    <dt>In</dt><dd>Imaging report text or HPO terms + candidate genes</dd>
-                                    <dt>Out</dt><dd>HPO terms, referral packet, multi-modal ranking &amp; guarded PP4</dd>
-                                </dl>
-                            </div>
-                        </figure>
-                        <figure class="path-cap-item path-cap-item--2">
-                            <div class="path-cap-grid">
-                                <div>
-                                    <span class="product-tag">Severity</span>
-                                    <h3>OntoSeverity Score</h3>
-                                    <p>Grades how severe the recorded presentation is, for a single case or a batch dataset.</p>
-                                </div>
-                                <dl class="io">
-                                    <dt>In</dt><dd>HPO terms</dd>
-                                    <dt>Out</dt><dd>Score from 0 to 100 and a label from Mild to Profound</dd>
-                                </dl>
-                            </div>
-                        </figure>
-                        <figure class="path-cap-item path-cap-item--3">
-                            <div class="path-cap-grid">
-                                <div>
-                                    <span class="product-tag">Literature</span>
-                                    <h3>Association Finder</h3>
-                                    <p>Searches the literature for links between genes, diseases and phenotypes, and shows the evidence behind each one.</p>
-                                </div>
-                                <dl class="io">
-                                    <dt>In</dt><dd>Gene, disease or HPO term</dd>
-                                    <dt>Out</dt><dd>Associations with the papers that support them</dd>
-                                </dl>
-                            </div>
-                        </figure>
-                    </div>
                 </div>
 
                 <div class="tech-grid" data-reveal>
@@ -323,7 +285,21 @@
             </div>
         </section>
 
-            </main>
+        <!-- ==================== CLOSING PANEL ==================== -->
+        <section class="closing">
+            <div class="container">
+                <div class="closing-panel" data-reveal>
+                    <span class="closing-kicker">Next step</span>
+                    <h2>See how a result is <em>built</em>.</h2>
+                    <p>Try an open demo, or talk to us about a pilot.</p>
+                    <div class="closing-actions">
+                        <a href="#products" class="btn btn-primary">Try a demo <span aria-hidden="true">&rarr;</span></a>
+                        <a href="contact.html" class="btn btn-light">Contact us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
 <!-- ==================== FOOTER ==================== -->
     <footer>
@@ -335,8 +311,18 @@
                         <span>Algorome</span>
                     </a>
                     <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
+                    <form class="signup" id="signup-form" novalidate>
+                        <label for="signup-email">Stay up to date with Algorome.</label>
+                        <div class="signup-row">
+                            <input type="email" id="signup-email" placeholder="Enter your email" autocomplete="email" required>
+                            <button type="submit" class="btn btn-primary" id="signup-btn">Submit</button>
+                        </div>
+                        <p class="signup-msg" id="signup-msg" role="status"></p>
+                    </form>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                        <span class="social-soon" role="img" aria-label="X, coming soon" title="Coming soon"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.84-6.32L5.46 21H2.38l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.49 4.74H5.66l11.01 14.43z"/></svg></span>
+                        <a href="https://www.youtube.com/watch?v=SUJVjErGs9I" target="_blank" rel="noopener" aria-label="Algorome on YouTube"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -350,110 +336,35 @@
                 <div class="footer-col">
                     <h4>Legal and privacy</h4>
                     <ul>
-                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy (Draft)</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy</a></li>
                         <li><a href="#" onclick="alert('Document under legal review.'); return false;">Terms of Service</a></li>
                         <li><a href="#" onclick="alert('Document under legal review.'); return false;">Cookie Policy</a></li>
                     </ul>
                 </div>
+                <p class="footer-contact">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                    <span>Enquiries: <a href="mailto:info@algorome.com">info@algorome.com</a></span>
+                </p>
             </div>
-            <div class="footer-bottom">
+        </div>
+        <div class="country">
+            <div class="container country-grid">
+                <div>
+                    <h4>Acknowledgement</h4>
+                    <p class="country-lead">We acknowledge the traditional owners and custodians of the land we stand on.</p>
+                </div>
+                <div>
+                    <p>We recognise the diverse needs of our community and we ensure our services are inclusive of all children, young people and their families including those who are of Aboriginal and Torres Strait Islander descent, from culturally and/or linguistically diverse backgrounds, those who identify as LGBTQIA+ and persons living with disability.</p>
+                </div>
+            </div>
+            <img class="skyline" src="assets/skyline-sydney.svg" alt="" width="1600" height="440" loading="lazy">
+            <div class="container footer-bottom">
                 <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
 
-    <div class="auth-overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <div class="auth-box" id="auth-box">
-            <div class="auth-header">
-                <div class="auth-logo-row">
-                    <span class="auth-logo-text" id="auth-title"><img src="assets/logo-mark.svg" alt="">Algorome portal</span>
-                    <button class="auth-close" onclick="closeAuthModal()" aria-label="Close">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                    </button>
-                </div>
-                <div class="auth-tabs" role="tablist">
-                    <button class="auth-tab active" id="tab-signup" role="tab" onclick="switchTab('signup')">Create account</button>
-                    <button class="auth-tab" id="tab-login" role="tab" onclick="switchTab('login')">Sign in</button>
-                </div>
-            </div>
-
-            <div class="auth-body">
-                <!-- SIGN UP PANEL -->
-                <div class="auth-panel active" id="panel-signup">
-                    <div id="signup-form-view">
-                        <div class="auth-field">
-                            <label for="su-name">Full name</label>
-                            <input type="text" id="su-name" placeholder="Dr Jane Smith" autocomplete="name">
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-email">Institutional email</label>
-                            <input type="email" id="su-email" placeholder="researcher@institute.edu.au" autocomplete="email">
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-password">Password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('su-password', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-field">
-                            <label for="su-password2">Confirm password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="su-password2" placeholder="Repeat password" autocomplete="new-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('su-password2', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary auth-submit" id="su-btn" onclick="handleSignUp()">
-                            <span class="auth-submit-text">Create account</span>
-                            <span class="auth-spinner" aria-hidden="true"></span>
-                        </button>
-                        <div class="auth-msg" id="su-msg" role="status"></div>
-                    </div>
-                    <!-- Email sent confirmation -->
-                    <div class="auth-email-sent" id="signup-email-sent">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-                        <h4>Check your inbox</h4>
-                        <p>We sent a verification link to <strong id="su-sent-email" style="color:var(--accent)"></strong>.<br>Click the link to activate your account, then sign in.</p>
-                        <span class="resend-link" onclick="switchTab('login')">Go to sign in</span>
-                    </div>
-                </div>
-
-                <!-- SIGN IN PANEL -->
-                <div class="auth-panel" id="panel-login">
-                    <div id="login-form-view">
-                        <div class="auth-field">
-                            <label for="li-email">Email</label>
-                            <input type="email" id="li-email" placeholder="researcher@institute.edu.au" autocomplete="email">
-                        </div>
-                        <div class="auth-field">
-                            <label for="li-password">Password</label>
-                            <div class="pw-wrap">
-                                <input type="password" id="li-password" placeholder="Your password" autocomplete="current-password">
-                                <button type="button" class="pw-toggle" onclick="togglePw('li-password', this)" tabindex="-1" aria-label="Show password">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="auth-forgot">
-                            <a href="#" onclick="handleForgotPassword(event)">Forgot password?</a>
-                        </div>
-                        <button class="btn btn-primary auth-submit" id="li-btn" onclick="handleSignIn()">
-                            <span class="auth-submit-text">Sign in</span>
-                            <span class="auth-spinner" aria-hidden="true"></span>
-                        </button>
-                        <div class="auth-msg" id="li-msg" role="status"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    
 <!-- ==================== COOKIE NOTICE ==================== -->
     <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
         <div class="cookie-text">This site uses cookies to analyze traffic and improve your experience, in line with our Privacy Policy.</div>
@@ -463,6 +374,6 @@
         </div>
     </div>
 
-    <script src="assets/site.js?v=3"></script>
+    <script src="assets/site.js?v=4"></script>
 </body>
 </html>
