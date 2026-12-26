@@ -54,7 +54,7 @@ main #how-it-works{scroll-margin-top:0}
 .sr .brand svg{width:32px;background:#fff;border-radius:7px;padding:3px}
 .sr .open{padding:clamp(40px,5vw,64px) 0 30px}
 .sr .open h2{color:#fff}
-.sr .open>p:not(.det-src){font-size:18px;margin-top:8px}
+.sr .open>p{font-size:18px;margin-top:8px}
 .sr .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .sr .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid transparent}
 .sr .btn.a{background:var(--mint);color:#062b2f}
@@ -252,11 +252,8 @@ main #how-it-works{scroll-margin-top:0}
 .sr .det dt{font-size:14px;color:#a9c9c8}
 .sr .det dd{margin:2px 0 0;font-size:16px;color:#fff;overflow-wrap:anywhere}
 .sr .det dd span{display:block;font-size:14px;color:#cfe3e2}
-.sr .det-src{font-size:14px;color:#cfe3e2;margin:20px 0 0;max-width:80ch}
-.sr .det-src a,.sr .det dd a{color:#8fe0bd}
 .sr .maph{color:#fff;font-size:24px;margin:14px 0 18px}
-@media(max-width:900px){.sr .det{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.sr .det{grid-template-columns:1fr}}
+@media(max-width:700px){.sr .det{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -312,11 +309,10 @@ main #how-it-works{scroll-margin-top:0}
 
 <div class="sr">
 <header class="sr-band top" id="sample">
-<div class="open"><h2>Sample report</h2><p>NA12878, a public reference genome</p><div class="det"><div><h3>The sample</h3><dl><div><dt>Sample ID</dt><dd>NA12878</dd></div><div><dt>Sample type</dt><dd>DNA from a cell line<span>Lymphoblastoid line GM12878, Coriell Institute</span></dd></div><div><dt>Collection</dt><dd>1000 Genomes Project, group CEU<span>Utah residents with Northern and Western European ancestry</span></dd></div><div><dt>Sex chromosomes</dt><dd>XX<span>Read from the genome</span></dd></div><div><dt>Name and date of birth</dt><dd>Not applicable<span>Public reference sample</span></dd></div><div><dt>Doctor and reason for testing</dt><dd>Not applicable<span>Example report</span></dd></div></dl></div>
-<div><h3>Sequencing</h3><dl><div><dt>Sequenced by</dt><dd>New York Genome Center</dd></div><div><dt>Instrument</dt><dd>Illumina NovaSeq 6000<span>TruSeq DNA PCR-Free library</span></dd></div><div><dt>Reads</dt><dd>758,135,204<span>Read in pairs, 150 bases each</span></dd></div><div><dt>Public data file</dt><dd><a href="https://www.ebi.ac.uk/ena/browser/view/ERR3239334">ERR3239334</a><span>Submitted 2019-03-22</span></dd></div><div><dt>Read depth</dt><dd>33x<span>Median. 95.2% of bases are read 20 times or more</span></dd></div><div><dt>Contamination</dt><dd>0.00%<span>The limit is 2.00%</span></dd></div></dl></div>
-<div><h3>The report</h3><dl><div><dt>Report made</dt><dd>2026-12-20, 22:01</dd></div><div><dt>Reference genome</dt><dd>GRCh38</dd></div><div><dt>Variant calling</dt><dd>DeepVariant 1.10.0</dd></div><div><dt>Quality checks</dt><dd>Passed, with one warning<span>Duplicate reads are 10.93%. The limit is below 10%</span></dd></div><div><dt>Not tested, because not asked for</dt><dd>APOE type and adult-onset repeat conditions<span>Such as Huntington disease</span></dd></div><div><dt>Signed by</dt><dd>Not signed<span>Example report, not a medical report or a diagnosis</span></dd></div></dl></div>
+<div class="open"><h2>Sample report</h2><p>NA12878, a public reference genome</p><div class="det"><div><h3>The sample</h3><dl><div><dt>Sample ID</dt><dd>NA12878</dd></div><div><dt>Sample type</dt><dd>DNA from a cell line<span>Lymphoblastoid line GM12878, Coriell Institute</span></dd></div></dl></div>
+<div><h3>Sequencing</h3><dl><div><dt>Sequenced by</dt><dd>New York Genome Center</dd></div><div><dt>Instrument</dt><dd>Illumina NovaSeq 6000<span>TruSeq DNA PCR-Free library</span></dd></div></dl></div>
+<div><h3>The report</h3><dl><div><dt>Report made</dt><dd>2026-12-20, 22:01</dd></div><div><dt>Reference genome</dt><dd>GRCh38</dd></div></dl></div>
 </div>
-<p class="det-src">Sample and sequencing details come from the 1000 Genomes sequence index, the <a href="https://www.encodeproject.org/biosamples/ENCBS965YSG/">ENCODE record of GM12878</a> and Byrska-Bishop et al. 2022, Cell, <a href="https://doi.org/10.1016/j.cell.2022.08.004">doi:10.1016/j.cell.2022.08.004</a>.</p>
 </div>
 <h3 class="maph">Where the results are</h3>
 <div id="map"></div>
