@@ -274,7 +274,9 @@ body{padding:0!important}
 body>:not(main), #how-it-works, .sr .jump, .sr:has(>.run), #map+.key span:last-child{display:none!important}
 .sr label[for=med], .sr #med, .sr #chips, .sr #ans{display:none!important}
 .sr, [data-theme] .sr{color-scheme:light!important;--paper:#fff;--surface:#fff;--s2:#fff;--soft:#fff;--ink:#111;--ink2:#262626;--muted:#555;--line:#d4d4d4;--strong:#a3a3a3;--accent:#111;--deep:#fff;--deep2:#fff;--mint:#e4e4e4;--carT:#8f4a00;--specT:#a3263a;--medT:#4b3fb0;font-size:10pt;line-height:1.5;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.pdf-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3mm;margin-bottom:7mm!important;border-bottom:1.5pt solid #111;font:400 17pt/1.2 var(--serif);color:#111}
+.pdf-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:3mm;margin-bottom:7mm!important;border-bottom:1.5pt solid #111;font:400 17pt/1.2 var(--serif);color:#111}
+.pdf-head b{display:flex;align-items:center;gap:2.5mm;font-weight:400}
+.pdf-head img{width:10mm;height:10mm}
 .pdf-head span{font:500 10pt/1.2 var(--sans);color:#555}
 .sr section, .sr header{min-height:0!important}
 .sr section:not(.full){break-inside:avoid}
@@ -467,13 +469,13 @@ body>:not(main), #how-it-works, .sr .jump, .sr:has(>.run), #map+.key span:last-c
                         <h2>PDF report</h2>
                         <p>The whole sample report, ready to print. A4, 11 pages.</p>
                     </div>
-                    <a class="pdf-btn" href="assets/algorome-whole-genome-sample-report.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Extract PDF report</a>
+                    <a class="pdf-btn" href="assets/algorome-whole-genome-sample-report.pdf?v=2" download="algorome-whole-genome-sample-report.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Extract PDF report</a>
                 </div>
             </div>
         </section>
 
 <div class="sr">
-<p class="pdf-head">Algorome<span>Whole Genome Screen</span></p>
+<p class="pdf-head"><b><img src="assets/logo-mark.svg" alt="" width="34" height="34">Algorome</b><span>Whole Genome Screen</span></p>
 <header class="sr-band top" id="sample">
 <div class="open"><h2>Sample report</h2><p>NA12878, a public reference genome</p><div class="det"><div><h3>The sample</h3><dl><div><dt>Sample ID</dt><dd>NA12878</dd></div><div><dt>Sample type</dt><dd>DNA from a cell line<span>Lymphoblastoid line GM12878, Coriell Institute</span></dd></div></dl></div>
 <div><h3>Sequencing</h3><dl><div><dt>Sequenced by</dt><dd>New York Genome Center</dd></div><div><dt>Instrument</dt><dd>Illumina NovaSeq 6000<span>TruSeq DNA PCR-Free library</span></dd></div></dl></div>
@@ -508,8 +510,8 @@ body>:not(main), #how-it-works, .sr .jump, .sr:has(>.run), #map+.key span:last-c
 <div class="ag"><figure><svg id="fan" viewBox="0 0 640 372" role="img" aria-label="Fan chart of six generations of ancestors. The maternal line is highlighted along one edge. The paternal line on the other edge is dashed, because this genome has no Y chromosome."></svg><figcaption>Six generations back there are 64 places in the family tree. The maternal line follows just one of them.</figcaption></figure>
 <div><h3>The whole genome</h3><div class="sim" id="sim"></div><p class="small">Probability that each 1000 Genomes group is the most similar one. These are not percentages of ancestry, and they do not describe ethnicity or nationality. NA12878 is itself part of the 1000 Genomes panel, so a clear match is expected.</p>
 <div class="hap"><h3>The maternal line</h3><p class="nm">H13a1a1a</p><ol class="pth" aria-label="Branches of the maternal tree, from broad to narrow"><li>H</li><li>H13</li><li>H13a</li><li>H13a1</li><li>H13a1a</li><li>H13a1a1</li><li>H13a1a1a</li></ol><p>This is the genome's branch of the mitochondrial family tree. Mothers pass mitochondrial DNA to all their children. The match quality is 0.9957 out of 1.</p><p style="margin-top:10px">The paternal line needs a Y chromosome, and this genome has none.</p></div></div></div>
-<p class="small" style="margin-top:28px">Neither view says anything about health. Maternal line read with HaploGrep 3 (Sch&ouml;nherr et al. 2023, Nucleic Acids Research, <a href="https://doi.org/10.1093/nar/gkad284">doi:10.1093/nar/gkad284</a>) and PhyloTree 17.</p></section>
-<section class="sr-band" id="traits"><h2>Thirteen traits</h2><p class="lead">What this genome says about taste, looks and a few body traits. They are not medical advice, and genes are only part of each story.</p><div id="tr"></div><p class="small" style="margin-top:20px">The coloured step on each scale marks this genome. The pictures illustrate each topic. They do not predict how this person looks.</p></section>
+<p class="small rep" style="margin-top:28px">Neither view says anything about health. Maternal line read with HaploGrep 3 (Sch&ouml;nherr et al. 2023, Nucleic Acids Research, <a href="https://doi.org/10.1093/nar/gkad284">doi:10.1093/nar/gkad284</a>) and PhyloTree 17.</p></section>
+<section class="sr-band" id="traits"><h2>Thirteen traits</h2><p class="lead">What this genome says about taste, looks and a few body traits. They are not medical advice, and genes are only part of each story.</p><div id="tr"></div><p class="small rep" style="margin-top:20px">The coloured step on each scale marks this genome. The pictures illustrate each topic. They do not predict how this person looks.</p></section>
 <section class="sr-band alt" id="clear"><h2>Checked, nothing found</h2><p class="lead">This lowers the chance. It does not rule it out, so each check says what it can miss.</p><div class="cl" id="cl"></div><p class="pdf-only">Spinal muscular atrophy, fragile X, four other repeat conditions and alpha thalassemia were also checked. Nothing was found, and each one is explained under "Planning a family: other checks".</p><p class="small rep" style="margin-top:18px">Not looked at, because not asked for: APOE type and adult-onset repeat conditions such as Huntington disease.</p></section>
 <section class="sr-band rep" id="quality"><h2>How good is the data?</h2><p class="lead">NA12878 has a published answer from Genome in a Bottle (GIAB), so the calls can be checked against it.</p>
 <div class="q"><div><b>99.49%</b>of known SNPs found. 99.87% of SNP calls are right.</div><div><b>99.43%</b>of known insertions and deletions found. 99.77% of those calls are right.</div><div><b>33x</b>median read depth. 95.2% of bases are read 20 times or more.</div><div><b>0.00%</b>contamination. The limit is 2.00%.</div></div>
