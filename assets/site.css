@@ -267,6 +267,7 @@
         .product-card .product-more { margin: 8px 0 20px; font-size: 15px; line-height: 1.55; color: var(--muted); }
         .product-link { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 16px; }
         .product-link::after { content: " \2192"; }
+        .product-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 26px; }
 
         /* ---------- Technology ---------- */
         .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }

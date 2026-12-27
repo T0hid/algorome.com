@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How severe is a genetic condition? | GSP Severity Studio</title>
+    <meta name="description" content="Look up the severity of 5,015 genes, or score a set of HPO terms from 0 to 100, and see the evidence behind each result. By Algorome, Sydney.">
+    <link rel="canonical" href="https://algorome.com/gsp-severity-studio">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Algorome">
+    <meta property="og:title" content="How severe is a genetic condition? | GSP Severity Studio">
+    <meta property="og:description" content="Look up the severity of 5,015 genes, or score a set of HPO terms from 0 to 100, and see the evidence behind each result. By Algorome, Sydney.">
+    <meta property="og:url" content="https://algorome.com/gsp-severity-studio">
+    <meta property="og:image" content="https://algorome.com/assets/share-severity-studio.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="GSP Severity Studio example result: 54.8 out of 100, Severe">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@algorome_au">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "GSP Severity Studio", "url": "https://severity.algorome.com/", "description": "Look up the severity of 5,015 genes, or score a set of HPO terms from 0 to 100, and see the evidence behind each result. By Algorome, Sydney.", "applicationCategory": "MedicalApplication", "operatingSystem": "Web", "creator": {"@type": "Organization", "@id": "https://algorome.com/#organization", "name": "Algorome", "url": "https://algorome.com/"}, "citation": {"@type": "ScholarlyArticle", "headline": "Large Language Model Agents for Evidence Based Genetic Disease Severity Classification", "url": "https://arxiv.org/abs/2609.19569", "datePublished": "2026-09-17", "author": [{"@type": "Person", "name": "Tohid Ghasemnejad"}, {"@type": "Person", "name": "Ahmadreza Argha"}, {"@type": "Person", "name": "Mark Grosser"}, {"@type": "Person", "name": "John Wang"}, {"@type": "Person", "name": "Min Yang"}, {"@type": "Person", "name": "Thantrira Porntaveetus"}, {"@type": "Person", "name": "Tony Roscioli"}, {"@type": "Person", "name": "Nigel H. Lovell"}, {"@type": "Person", "name": "Mahmoud Aarabi"}, {"@type": "Person", "name": "Hamid Alinejad-Rokny"}]}}]}</script>
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <script>
+        // Apply a saved theme before first paint so the page doesn't flash.
+        try { var t = localStorage.getItem('algorome-theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css?v=6">
+    <style>
+        .sv-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; align-items: center; }
+        .sv-hero .section-head { margin-bottom: 0; }
+        .sv-hero .section-head h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.06; }
+        .sv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        .sv-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 32px; box-shadow: var(--shadow-lg); }
+        .sv-card h2 { font-size: 24px; line-height: 1.25; }
+        .sv-terms { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 18px 0 26px; padding: 0; }
+        .sv-terms li { background: var(--surface-2); border-radius: 999px; padding: 7px 14px; font-size: 15px; color: var(--ink); }
+        .sv-score { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+        .sv-score b { font: 400 72px/1 var(--serif); letter-spacing: -0.03em; color: var(--ink); }
+        .sv-score span { color: var(--muted); font-size: 17px; }
+        .sv-score em { margin-left: auto; font-style: normal; font-weight: 600; font-size: 16px; padding: 7px 14px; border-radius: 8px; background: light-dark(#fbe7d9, #4a2a13); color: light-dark(#8a3a06, #ffc79c); }
+        [data-theme="light"] .sv { color-scheme: light; } [data-theme="dark"] .sv { color-scheme: dark; }
+        .sv-scale { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 26px 0 0; }
+        .sv-scale i { display: block; height: 10px; }
+        .sv-scale i:nth-child(1) { background: #4d9965; border-radius: 5px 0 0 5px; } .sv-scale i:nth-child(2) { background: #d3a312; }
+        .sv-scale i:nth-child(3) { background: #d06a1f; } .sv-scale i:nth-child(4) { background: #a83331; border-radius: 0 5px 5px 0; }
+        .sv-scale u { position: absolute; left: 54.8%; top: -7px; width: 3px; height: 24px; margin-left: -1.5px; background: var(--ink); border-radius: 2px; box-shadow: 0 0 0 2px var(--surface); }
+        .sv-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+        .sv-names strong { display: block; font-weight: 600; color: var(--ink); }
+        .sv-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; }
+        .sv-uses > div { border-top: 1px solid var(--line-strong); padding: 26px 0 38px; }
+        .sv-uses h3 { font-size: 26px; line-height: 1.25; } .sv-uses p { margin-top: 10px; font-size: 17px; }
+        .sv-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+        .sv-grade .section-head { margin-bottom: 0; }
+        .sv-list { list-style: none; margin: 0; padding: 0; } .sv-list li { padding: 17px 0; border-top: 1px solid var(--line); font-size: 19px; color: var(--ink); } .sv-list li:last-child { border-bottom: 1px solid var(--line); }
+        .sv-note { margin-top: 20px; font-size: 16px; color: var(--muted); }
+        .sv-bars { display: grid; gap: 26px; max-width: 760px; }
+        .sv-bars div > span { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 17px; color: var(--ink); }
+        .sv-bars b { font: 400 34px/1 var(--serif); }
+        .sv-bars i { display: block; height: 12px; margin-top: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+        .sv-bars i::before { content: ""; display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c); }
+        .sv-src { max-width: 760px; margin-top: 30px; font-size: 16px; color: var(--muted); }
+        .sv-faq { max-width: 820px; } .sv-faq > div { border-top: 1px solid var(--line); padding: 24px 0; } .sv-faq > div:last-child { border-bottom: 1px solid var(--line); }
+        .sv-faq h3 { font-size: 23px; line-height: 1.3; } .sv-faq p { margin-top: 8px; font-size: 17px; }
+        @media (max-width: 900px) { .sv-hero, .sv-grade { grid-template-columns: 1fr; gap: 44px; } .sv-uses { grid-template-columns: 1fr; } }
+        @media (max-width: 520px) { .sv-card { padding: 24px 20px; } .sv-score b { font-size: 60px; } .sv-actions .btn { flex: 1; } .sv-names { font-size: 14px; } }
+    </style>
+</head>
+<body>
+
+<nav id="navbar" aria-label="Main">
+        <div class="container nav-content">
+            <a href="/" class="brand" aria-label="Algorome home">
+                <img src="assets/logo-mark.svg" alt="" width="34" height="34">
+                <span>Algorome</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/#products">Products</a></li>
+                <li><a href="/#technology">Technology</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="news.html">News</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="nav-demos" id="nav-demos">
+                    <button type="button" id="demos-btn" class="btn-login" aria-expanded="false" aria-controls="demos-menu">
+                        Open demos
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="demos-menu" id="demos-menu">
+                        <a class="nav-menu-item" href="https://severity.algorome.com/" target="_blank" rel="noopener">GSP Severity Studio</a>
+                        <a class="nav-menu-item" href="https://finder.algorome.com/" target="_blank" rel="noopener">Association Finder</a>
+                        <a class="nav-menu-item" href="https://fetal.algorome.com/" target="_blank" rel="noopener">Fetal Genetic Triage</a>
+                        <a class="nav-menu-item" href="sample-report.html">Whole Genome Screen</a>
+                    </div>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Switch colour theme">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    </button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <main class="sv">
+        <section class="section" style="border-top:0">
+            <div class="container sv-hero">
+                <div class="section-head">
+                    <span class="eyebrow">GSP Severity Studio</span>
+                    <h1>How severe is a genetic <em>condition</em>?</h1>
+                    <p>GSP Severity Studio grades genes, diseases and symptoms from mild to profound, and shows the evidence behind each grade.</p>
+                    <div class="sv-actions">
+                        <a class="btn btn-primary" href="https://severity.algorome.com/" target="_blank" rel="noopener">Open the demo</a>
+                        <a class="btn btn-secondary" href="https://arxiv.org/abs/2609.19569" target="_blank" rel="noopener">Read the paper</a>
+                    </div>
+                </div>
+                <div class="sv-card" data-reveal>
+                    <h2>Three findings in, one score out</h2>
+                    <ul class="sv-terms"><li>Seizure</li><li>Intellectual disability</li><li>Microcephaly</li></ul>
+                    <div class="sv-score"><b>54.8</b><span>out of 100</span><em>Severe</em></div>
+                    <div class="sv-scale" aria-hidden="true"><i></i><i></i><i></i><i></i><u></u></div>
+                    <div class="sv-names"><span><strong>Mild</strong>from 0</span><span><strong>Moderate</strong>from 25</span><span><strong>Severe</strong>from 50</span><span><strong>Profound</strong>from 75</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head"><h2>What you can do with it</h2></div>
+                <div class="sv-uses">
+                    <div data-reveal><h3>Look up a gene</h3><p>Search 5,015 genes and 7,639 diseases. Each one shows its severity, how it is inherited and the evidence.</p></div>
+                    <div data-reveal><h3>Score a set of findings</h3><p>Enter HPO terms and get a score from 0 to 100. You can see how each term contributed, and download the result.</p></div>
+                    <div data-reveal><h3>Check a gene list</h3><p>Paste up to 2,000 genes, such as a carrier screening panel, and see the severity of every one.</p></div>
+                    <div data-reveal><h3>Compare side by side</h3><p>Put up to four genes or four diseases next to each other.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container sv-grade">
+                <div class="section-head"><h2>How a condition is <em>graded</em></h2><p>The grades follow a framework informed by ACMG and ACOG guidance on carrier screening.</p></div>
+                <div data-reveal>
+                    <ul class="sv-list"><li>Effect on quality of life</li><li>Effect on physical or cognitive function</li><li>The age when it usually starts</li><li>The need for medical care</li></ul>
+                    <p class="sv-note">A gene can be linked to several diseases. It shows the most severe grade among them, and you can open it to see each disease on its own.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head"><h2>How often it agrees with experts</h2><p>We tested our AI agent on 898 phenotypes that experts had already graded.</p></div>
+                <div class="sv-bars" data-reveal>
+                    <div><span>AI agent that reads published papers <b>90.4%</b></span><i style="--w:90.4%;--c:var(--accent-fill)"></i></div>
+                    <div><span>The same AI model without the papers <b>73.2%</b></span><i style="--w:73.2%;--c:var(--line-strong)"></i></div>
+                </div>
+                <p class="sv-src">Share of phenotypes given the correct severity category. The 95% confidence interval for 90.4% is 88.4% to 92.3%. This measures how phenotypes are graded, not the 0 to 100 score. Source: <a href="https://arxiv.org/abs/2609.19569" target="_blank" rel="noopener">Ghasemnejad et al., arXiv 2609.19569</a>, a 2026 preprint that is still under peer review.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-head"><h2>Common questions</h2></div>
+                <div class="sv-faq">
+                    <div><h3>What is an HPO term?</h3><p>A standard name for a symptom or finding, from the Human Phenotype Ontology. For example, seizure is HP:0001250.</p></div>
+                    <div><h3>Is a severe condition the same as a pathogenic variant?</h3><p>No. "Pathogenic" describes a DNA change and whether it can cause disease. Severity describes the condition and how much it can affect a person's life.</p></div>
+                    <div><h3>Does the score predict how one person will do?</h3><p>No. It grades a condition or a set of findings in general. People with the same condition can be affected very differently, so a clinician reviews every result.</p></div>
+                    <div><h3>Why can a gene's grade differ from the calculator's score?</h3><p>They use different methods. The gene's grade comes from its diseases. The calculator scores only the findings you enter.</p></div>
+                    <div><h3>How current is the data?</h3><p>The gene data is dated 25 December 2026.</p></div>
+                </div>
+                <div class="sv-actions"><a class="btn btn-primary" href="https://severity.algorome.com/" target="_blank" rel="noopener">Open the demo</a><a class="btn btn-secondary" href="contact.html">Contact us</a></div>
+            </div>
+        </section>
+    </main>
+
+<!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <a href="#home" class="brand" aria-label="Algorome home">
+                        <img src="assets/logo-mark.svg" alt="" width="30" height="30" style="width:30px;height:30px">
+                        <span>Algorome</span>
+                    </a>
+                    <p>Algorome builds decision-support software for clinical genetics, for the steps between a patient's findings and a decision a clinician can check.</p>
+                    <form class="signup" id="signup-form" novalidate>
+                        <label for="signup-email">Stay up to date with Algorome.</label>
+                        <div class="signup-row">
+                            <input type="email" id="signup-email" placeholder="Enter your email" autocomplete="email" required>
+                            <button type="submit" class="btn btn-primary" id="signup-btn">Submit</button>
+                        </div>
+                        <p class="signup-msg" id="signup-msg" role="status"></p>
+                    </form>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/company/112092163/" target="_blank" rel="noopener" aria-label="Algorome on LinkedIn"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+                        <a href="https://x.com/algorome_au" target="_blank" rel="noopener" aria-label="Algorome on X"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.84-6.32L5.46 21H2.38l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.49 4.74H5.66l11.01 14.43z"/></svg></a>
+                        <a href="https://www.youtube.com/watch?v=SUJVjErGs9I" target="_blank" rel="noopener" aria-label="Algorome on YouTube"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">API Documentation</a></li>
+                        <li><a href="#">System Status (Alpha)</a></li>
+                        <li><a href="#">Security Overview</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal and privacy</h4>
+                    <ul>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Privacy Policy</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Terms of Service</a></li>
+                        <li><a href="#" onclick="alert('Document under legal review.'); return false;">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <p class="footer-contact">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                    <span>Enquiries: <a href="mailto:info@algorome.com">info@algorome.com</a></span>
+                </p>
+            </div>
+        </div>
+        <div class="country">
+            <div class="container country-grid">
+                <div>
+                    <h4>Acknowledgement</h4>
+                    <p class="country-lead">We acknowledge the traditional owners and custodians of the land we stand on.</p>
+                </div>
+                <div>
+                    <p>We recognise the diverse needs of our community and we ensure our services are inclusive of all children, young people and their families including those who are of Aboriginal and Torres Strait Islander descent, from culturally and/or linguistically diverse backgrounds, those who identify as LGBTQIA+ and persons living with disability.</p>
+                </div>
+            </div>
+            <img class="skyline" src="assets/skyline-sydney.svg?v=2" alt="" width="1600" height="440" loading="lazy">
+            <div class="container footer-bottom">
+                <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+<!-- ==================== COOKIE NOTICE ==================== -->
+    <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie notice">
+        <div class="cookie-text">This site uses cookies to analyze traffic and improve your experience, in line with our Privacy Policy.</div>
+        <div class="cookie-buttons">
+            <button class="btn btn-primary" onclick="acceptCookies(true)">Accept</button>
+            <button class="btn btn-secondary" onclick="acceptCookies(false)">Decline</button>
+        </div>
+    </div>
+
+    <script src="assets/site.js?v=4"></script>
+</body>
+</html>
