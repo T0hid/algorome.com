@@ -92,7 +92,7 @@
 
         .section { padding: var(--section) 0; border-top: 1px solid var(--line); }
         .section-head { max-width: 720px; margin-bottom: 56px; }
-        .section-head h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.015em; margin-top: 16px; }
+        .section-head h1, .section-head h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -0.015em; margin-top: 16px; }
         .section-head p { margin-top: 16px; font-size: 19px; color: var(--muted); max-width: 620px; }
 
         /* ---------- Buttons ---------- */
