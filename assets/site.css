@@ -384,7 +384,7 @@
         .country h4 { font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7fd0da; }
         .country p { font-size: 16px; line-height: 1.65; }
         .country .country-lead { margin-top: 16px; max-width: 460px; font-family: var(--serif); font-size: 28px; line-height: 1.3; color: #eef1f3; }
-        .skyline { display: block; width: 100%; max-width: 1600px; height: auto; min-height: 230px; margin: 40px auto 0; object-fit: cover; object-position: 48% 100%; }
+        .skyline { display: block; width: 100%; max-width: 1600px; height: auto; margin: 40px auto 0; }
         .country .footer-bottom { padding-top: 20px; padding-bottom: 32px; }
         @media (min-width: 1601px) {
             .skyline { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

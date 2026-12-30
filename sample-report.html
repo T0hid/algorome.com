@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=8">
+    <link rel="stylesheet" href="assets/site.css?v=9">
 
     <style>
 html{scroll-padding-top:122px}
@@ -720,7 +720,10 @@ body>:not(main), #how-it-works, .sr .jump, .sr:has(>.run), #map+.key span:last-c
                     <p>We recognise the diverse needs of our community and we ensure our services are inclusive of all children, young people and their families including those who are of Aboriginal and Torres Strait Islander descent, from culturally and/or linguistically diverse backgrounds, those who identify as LGBTQIA+ and persons living with disability.</p>
                 </div>
             </div>
-            <img class="skyline" src="assets/skyline-sydney.svg?v=2" alt="" width="1600" height="440" loading="lazy">
+            <picture>
+                <source media="(max-width: 840px)" srcset="assets/skyline-sydney-phone.svg" width="1088" height="384">
+                <img class="skyline" src="assets/skyline-sydney.svg?v=2" alt="" width="1600" height="440" loading="lazy">
+            </picture>
             <div class="container footer-bottom">
                 <p>&copy; 2026 Algorome Pty Ltd. Sydney, NSW, Australia. All rights reserved.</p>
             </div>
