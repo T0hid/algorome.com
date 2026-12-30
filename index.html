@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css?v=7">
+    <link rel="stylesheet" href="assets/site.css?v=8">
 </head>
 <body>
 
@@ -124,10 +124,11 @@
         <div class="integrations" aria-label="Workflow integration">
             <div class="container">
                 <strong>Workflow integration</strong>
-                <span>Illumina (FASTQ)</span>
-                <span>Oxford Nanopore (POD5/FASTQ)</span>
-                <span>PacBio (HiFi)</span>
-                <span>GATK compliant</span>
+                <!-- The second list is a copy of the first, so the loop has no gap. Keep the two the same. -->
+                <div class="ticker">
+                    <ul class="ticker-row"><li>Illumina (FASTQ)</li><li>Oxford Nanopore (POD5/FASTQ)</li><li>PacBio (HiFi)</li><li>GATK compliant</li><li>VCF and CRAM files</li><li>GRCh38 reference</li><li>HPO terms</li><li>ClinVar</li><li>gnomAD</li><li>GenCC</li><li>PanelApp</li><li>PharmCAT</li></ul>
+                    <ul class="ticker-row" aria-hidden="true"><li>Illumina (FASTQ)</li><li>Oxford Nanopore (POD5/FASTQ)</li><li>PacBio (HiFi)</li><li>GATK compliant</li><li>VCF and CRAM files</li><li>GRCh38 reference</li><li>HPO terms</li><li>ClinVar</li><li>gnomAD</li><li>GenCC</li><li>PanelApp</li><li>PharmCAT</li></ul>
+                </div>
             </div>
         </div>
 

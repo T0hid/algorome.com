@@ -232,8 +232,19 @@
         .layers figcaption { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
         .integrations { border-top: 1px solid var(--line); padding: 22px 0; }
-        .integrations .container { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; font-size: 14px; color: var(--muted); }
-        .integrations strong { font-weight: 600; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+        .integrations .container { display: flex; align-items: center; gap: 10px 32px; font-size: 14px; color: var(--muted); }
+        .integrations strong { flex: none; font-weight: 600; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
+        /* Moving strip: two identical rows slide left by one row's width, then repeat. */
+        .ticker {
+            flex: 1; min-width: 0; display: flex; overflow: hidden;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 48px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 48px), transparent);
+        }
+        .ticker-row { flex: none; display: flex; align-items: center; list-style: none; white-space: nowrap; animation: ticker 40s linear infinite; }
+        .ticker-row li { display: flex; align-items: center; }
+        .ticker-row li::after { content: ""; width: 4px; height: 4px; margin: 0 20px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+        .ticker:hover .ticker-row { animation-play-state: paused; }
+        @keyframes ticker { to { transform: translateX(-100%); } }
 
         /* ---------- Explainer video ---------- */
         .explainer { padding: calc(var(--section) * 0.7) 0; }
@@ -593,6 +604,7 @@
         }
         @media (max-width: 900px) {
             :root { --section: 80px; }
+            .integrations .container { flex-direction: column; align-items: stretch; }
             .path-svg { display: none; }
             .path-steps { display: block; }
             .mobile-menu-btn { display: grid; }
@@ -645,6 +657,10 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { transition: none !important; animation: none !important; }
+            /* With the animations off, show the integrations as a plain list. */
+            .ticker { -webkit-mask-image: none; mask-image: none; }
+            .ticker-row { flex: 1; flex-wrap: wrap; row-gap: 8px; }
+            .ticker-row[aria-hidden] { display: none; }
             /* With the animations off, show the diagram at rest. */
             .path-track-live { opacity: 0.35; }
             .path-halo { opacity: 0.45; }
